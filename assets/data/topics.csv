@@ -1,0 +1,481 @@
+word,phonetic,partOfSpeech,meaning,example,topic,level
+mother,/ˈmʌðə(r)/,n,mẹ,My mother cooks dinner every day.,Gia đình,A1
+father,/ˈfɑːðə(r)/,n,bố,My father drives me to school.,Gia đình,A1
+sister,/ˈsɪstə(r)/,n,chị/em gái,I have one younger sister.,Gia đình,A1
+brother,/ˈbrʌðə(r)/,n,anh/em trai,My brother plays football.,Gia đình,A1
+grandmother,/ˈɡrænmʌðə(r)/,n,bà,My grandmother tells great stories.,Gia đình,A1
+grandfather,/ˈɡrænfɑːðə(r)/,n,ông,My grandfather lives in the countryside.,Gia đình,A1
+uncle,/ˈʌŋkl/,n,chú/bác/cậu,My uncle works in a hospital.,Gia đình,A1
+aunt,/ɑːnt/,n,cô/dì,My aunt visits us every summer.,Gia đình,A1
+cousin,/ˈkʌzn/,n,anh chị em họ,I play games with my cousin.,Gia đình,A1
+parent,/ˈpeərənt/,n,bố hoặc mẹ,Her parents are teachers.,Gia đình,A1
+husband,/ˈhʌzbənd/,n,chồng,Her husband is a doctor.,Gia đình,A1
+wife,/waɪf/,n,vợ,His wife works at a bank.,Gia đình,A1
+bread,/bred/,n,bánh mì,I eat bread for breakfast.,Thức ăn,A1
+rice,/raɪs/,n,"gạo, cơm",We eat rice every day.,Thức ăn,A1
+chicken,/ˈtʃɪkɪn/,n,thịt gà,She cooked chicken with vegetables.,Thức ăn,A1
+fish,/fɪʃ/,n,cá,We had fish for dinner.,Thức ăn,A1
+vegetable,/ˈvedʒtəbl/,n,rau củ,Eat more vegetables to stay healthy.,Thức ăn,A1
+fruit,/fruːt/,n,trái cây,I like fresh fruit.,Thức ăn,A1
+egg,/eɡ/,n,trứng,He boils an egg every morning.,Thức ăn,A1
+milk,/mɪlk/,n,sữa,Children need milk every day.,Thức ăn,A1
+soup,/suːp/,n,"súp, canh",The soup is very hot.,Thức ăn,A1
+breakfast,/ˈbrekfəst/,n,bữa sáng,I have breakfast at seven.,Thức ăn,A1
+delicious,/dɪˈlɪʃəs/,adj,ngon,This cake is delicious.,Thức ăn,A1
+hungry,/ˈhʌŋɡri/,adj,đói,I am very hungry now.,Thức ăn,A1
+ticket,/ˈtɪkɪt/,n,vé,I bought two tickets online.,Du lịch,A1
+passport,/ˈpɑːspɔːt/,n,hộ chiếu,Don't forget your passport.,Du lịch,A1
+luggage,/ˈlʌɡɪdʒ/,n,hành lý,My luggage is very heavy.,Du lịch,Mở rộng
+airport,/ˈeəpɔːt/,n,sân bay,We arrived at the airport early.,Du lịch,A1
+hotel,/həʊˈtel/,n,khách sạn,The hotel is near the beach.,Du lịch,A1
+reservation,/ˌrezəˈveɪʃn/,n,việc đặt chỗ,I made a reservation for two nights.,Du lịch,B1
+journey,/ˈdʒɜːni/,n,chuyến đi,The journey took six hours.,Du lịch,A1
+tourist,/ˈtʊərɪst/,n,khách du lịch,Many tourists visit Ha Long Bay.,Du lịch,A1
+map,/mæp/,n,bản đồ,Can you show me on the map?,Du lịch,A1
+destination,/ˌdestɪˈneɪʃn/,n,điểm đến,Our destination is Da Nang.,Du lịch,B1
+flight,/flaɪt/,n,chuyến bay,The flight was delayed.,Du lịch,A1
+souvenir,/ˌsuːvəˈnɪə(r)/,n,quà lưu niệm,I bought a souvenir for my mother.,Du lịch,Mở rộng
+job,/dʒɒb/,n,công việc,She is looking for a new job.,Công việc,A1
+salary,/ˈsæləri/,n,lương,His salary is quite high.,Công việc,A2
+meeting,/ˈmiːtɪŋ/,n,cuộc họp,We have a meeting at ten.,Công việc,A1
+manager,/ˈmænɪdʒə(r)/,n,quản lý,The manager is very friendly.,Công việc,A2
+colleague,/ˈkɒliːɡ/,n,đồng nghiệp,My colleagues helped me a lot.,Công việc,A2
+interview,/ˈɪntəvjuː/,n,buổi phỏng vấn,I have a job interview tomorrow.,Công việc,A1
+deadline,/ˈdedlaɪn/,n,hạn chót,The deadline is Friday.,Công việc,Mở rộng
+career,/kəˈrɪə(r)/,n,sự nghiệp,She wants a career in teaching.,Công việc,A1
+employee,/ɪmˈplɔɪiː/,n,nhân viên,The company has fifty employees.,Công việc,A2
+resume,/ˈrezjumeɪ/,n,sơ yếu lý lịch (CV),Please send your resume by email.,Công việc,Mở rộng
+promotion,/prəˈməʊʃn/,n,sự thăng chức,He got a promotion last year.,Công việc,Mở rộng
+project,/ˈprɒdʒekt/,n,dự án,We are working on a new project.,Công việc,A1
+doctor,/ˈdɒktə(r)/,n,bác sĩ,You should see a doctor.,Sức khỏe,A1
+medicine,/ˈmedsn/,n,thuốc,Take this medicine twice a day.,Sức khỏe,A2
+headache,/ˈhedeɪk/,n,đau đầu,I have a terrible headache.,Sức khỏe,A2
+fever,/ˈfiːvə(r)/,n,sốt,The child has a high fever.,Sức khỏe,Mở rộng
+cough,/kɒf/,n,ho,I have a cough and a sore throat.,Sức khỏe,Mở rộng
+healthy,/ˈhelθi/,adj,khỏe mạnh,Eating well keeps you healthy.,Sức khỏe,A1
+exercise,/ˈeksəsaɪz/,n,bài tập thể dục,Regular exercise is good for you.,Sức khỏe,A1
+hospital,/ˈhɒspɪtl/,n,bệnh viện,He was taken to the hospital.,Sức khỏe,A1
+pain,/peɪn/,n,cơn đau,I feel pain in my back.,Sức khỏe,A2
+symptom,/ˈsɪmptəm/,n,triệu chứng,Fever is a common symptom.,Sức khỏe,B1
+allergy,/ˈælədʒi/,n,dị ứng,She has an allergy to peanuts.,Sức khỏe,Mở rộng
+injury,/ˈɪndʒəri/,n,chấn thương,He missed the match because of an injury.,Sức khỏe,A2
+computer,/kəmˈpjuːtə(r)/,n,máy tính,I work on my computer all day.,Công nghệ,A1
+internet,/ˈɪntənet/,n,mạng internet,The internet connection is slow.,Công nghệ,A1
+software,/ˈsɒftweə(r)/,n,phần mềm,You need to update the software.,Công nghệ,B1
+password,/ˈpɑːswɜːd/,n,mật khẩu,Never share your password.,Công nghệ,Mở rộng
+download,/ˌdaʊnˈləʊd/,v,tải xuống,You can download the app for free.,Công nghệ,A2
+battery,/ˈbætri/,n,pin,My phone battery is low.,Công nghệ,B1
+screen,/skriːn/,n,màn hình,The screen is too bright.,Công nghệ,A2
+keyboard,/ˈkiːbɔːd/,n,bàn phím,This keyboard is easy to use.,Công nghệ,B1
+website,/ˈwebsaɪt/,n,trang web,Visit our website for more details.,Công nghệ,A1
+application,/ˌæplɪˈkeɪʃn/,n,ứng dụng,This application helps me learn English.,Công nghệ,B1
+data,/ˈdeɪtə/,n,dữ liệu,The data is stored in the cloud.,Công nghệ,A2
+network,/ˈnetwɜːk/,n,mạng lưới,The office network is down.,Công nghệ,A2
+teacher,/ˈtiːtʃə(r)/,n,giáo viên,Our teacher is very kind.,Trường học,A1
+student,/ˈstjuːdnt/,n,"học sinh, sinh viên",There are thirty students in my class.,Trường học,A1
+lesson,/ˈlesn/,n,bài học,Today's lesson is about grammar.,Trường học,A1
+homework,/ˈhəʊmwɜːk/,n,bài tập về nhà,I finish my homework before dinner.,Trường học,A1
+exam,/ɪɡˈzæm/,n,kỳ thi,I have an exam next week.,Trường học,A1
+library,/ˈlaɪbrəri/,n,thư viện,We study in the library.,Trường học,A1
+subject,/ˈsʌbdʒɪkt/,n,môn học,Math is my favourite subject.,Trường học,A1
+classroom,/ˈklɑːsruːm/,n,lớp học,The classroom is clean.,Trường học,A1
+notebook,/ˈnəʊtbʊk/,n,vở ghi chép,Write the new words in your notebook.,Trường học,Mở rộng
+university,/ˌjuːnɪˈvɜːsəti/,n,đại học,She studies at a university in Hanoi.,Trường học,A1
+grade,/ɡreɪd/,n,điểm số,He got a good grade in English.,Trường học,B1
+schedule,/ˈʃedjuːl/,n,thời khóa biểu,Check the schedule for tomorrow.,Trường học,A2
+price,/praɪs/,n,giá,What is the price of this shirt?,Mua sắm,A1
+discount,/ˈdɪskaʊnt/,n,giảm giá,There is a ten percent discount today.,Mua sắm,B1
+cashier,/kæˈʃɪə(r)/,n,thu ngân,Please pay at the cashier.,Mua sắm,Mở rộng
+receipt,/rɪˈsiːt/,n,hóa đơn,Keep the receipt for returns.,Mua sắm,B1
+customer,/ˈkʌstəmə(r)/,n,khách hàng,The customer asked for a refund.,Mua sắm,A1
+cheap,/tʃiːp/,adj,rẻ,These shoes are cheap.,Mua sắm,A1
+expensive,/ɪkˈspensɪv/,adj,đắt,That bag is too expensive.,Mua sắm,A1
+basket,/ˈbɑːskɪt/,n,giỏ,Put the apples in the basket.,Mua sắm,Mở rộng
+fashion,/ˈfæʃn/,n,thời trang,She works in the fashion industry.,Mua sắm,A2
+refund,/ˈriːfʌnd/,n,tiền hoàn lại,I want a refund for this item.,Mua sắm,Mở rộng
+bargain,/ˈbɑːɡən/,n,món hời,This jacket is a real bargain.,Mua sắm,Mở rộng
+wallet,/ˈwɒlɪt/,n,ví tiền,I left my wallet at home.,Mua sắm,Mở rộng
+baby,/ˈbeɪbi/,n,em bé,The baby is crying.,Gia đình,A1
+child,/tʃaɪld/,n,đứa trẻ,The child is sleeping.,Gia đình,A1
+kid,/kɪd/,n,đứa trẻ (thân mật),The kids are playing.,Gia đình,A2
+son,/sʌn/,n,con trai,My son is six.,Gia đình,A1
+daughter,/ˈdɔtɚ/,n,con gái,Their daughter is five.,Gia đình,A1
+marriage,/ˈmɛɹɪdʒ/,n,hôn nhân,A happy marriage.,Gia đình,B1
+married,/ˈmɛɹid/,adj,đã kết hôn,They are married.,Gia đình,A1
+marry,/ˈmɛɹi/,v,kết hôn,He married her.,Gia đình,A2
+relative,/ˈɹɛlətɪv/,"adj, n",họ hàng; tương đối,Visit your relatives.,Gia đình,B1
+relation,/ɹiˈleɪʃən/,n,mối quan hệ; họ hàng,A close relation.,Gia đình,B1
+couple,/ˈkʌpəl/,n,"cặp, đôi; vài",A couple came in.,Gia đình,A2
+partner,/ˈpɑɹtnɚ/,n,đối tác; bạn đời,A business partner.,Gia đình,A1
+friend,/fɹɛnd/,n,bạn bè,She is my best friend.,Gia đình,A1
+neighbour,/ˈneɪbɚ/,n,hàng xóm,My neighbour is nice.,Gia đình,A1
+adult,/əˈdʌlt/,"n, adj",người lớn; trưởng thành,Adults must pay for tickets.,Gia đình,A1
+teenager,/ˈtiˌneɪdʒɚ/,n,thiếu niên,A teenager's room.,Gia đình,A1
+elderly,/ˈɛldɚli/,adj,lớn tuổi,Help elderly people.,Gia đình,B2
+generation,/ˌdʒɛnˈɚeɪʃən/,n,thế hệ,The younger generation.,Gia đình,B1
+grandparent,/ˈɡɹændˌpɛɹənt/,n,ông bà,My grandparents live here.,Gia đình,A1
+twin,/twɪn/,"n, adj",sinh đôi,A twin sister.,Gia đình,A2
+birth,/bɝθ/,n,"sự ra đời, sự sinh",The birth of a baby is joyful.,Gia đình,A2
+born,/bɔɹn/,v,được sinh ra,I was born in 2003.,Gia đình,A1
+raise,/ɹeɪz/,v,nâng lên; nuôi,Raise your hand.,Gia đình,A2
+family,/ˈfæməli/,"n, adj",gia đình,My family is big.,Gia đình,A1
+household,/ˈhaʊsˌhoʊld/,n,hộ gia đình,Household chores.,Gia đình,B2
+home,/hoʊm/,"n, adv, adj",nhà; về nhà,Welcome home.,Gia đình,A1
+mum,/mʌm/,n,mẹ (thân mật),Mum is home.,Gia đình,A1
+dad,/dæd/,n,bố (thân mật),My dad is a driver.,Gia đình,A1
+engaged,/ɛnˈɡeɪdʒd/,adj,đã đính hôn; bận (điện thoại),She is engaged.,Gia đình,B1
+wedding,/ˈwɛdɪŋ/,n,đám cưới,A wedding party.,Gia đình,A2
+bride,/bɹaɪd/,n,cô dâu,The bride wore white.,Gia đình,B1
+single,/ˈsɪŋɡəl/,"adj, n",độc thân; đơn,A single room.,Gia đình,A2
+apple,/ˈæpəl/,n,quả táo,I eat an apple a day.,Thức ăn,A1
+banana,/bəˈnænə/,n,quả chuối,I ate a banana.,Thức ăn,A1
+orange,/ˈɔɹəndʒ/,"n, adj",quả cam; màu cam,Orange juice.,Thức ăn,A1
+cheese,/tʃiz/,n,phô mai,I like cheese pizza.,Thức ăn,A1
+butter,/ˈbʌtɚ/,n,bơ,Spread butter on bread.,Thức ăn,A1
+meat,/mit/,n,thịt,I don't eat meat.,Thức ăn,A1
+beef,/bif/,n,thịt bò,We had beef for dinner.,Thức ăn,A2
+sugar,/ˈʃʊɡɚ/,n,đường,Sugar in tea.,Thức ăn,A1
+salt,/sɔlt/,n,muối,Add some salt.,Thức ăn,A1
+pepper,/ˈpɛpɚ/,n,hạt tiêu; ớt chuông,Salt and pepper.,Thức ăn,A1
+salad,/ˈsæləd/,n,món salad,A green salad.,Thức ăn,A1
+sandwich,/ˈsændwɪtʃ/,n,bánh mì kẹp,A cheese sandwich.,Thức ăn,A1
+pizza,/ˈpitsə/,n,bánh pizza,Order a pizza.,Thức ăn,A1
+cake,/keɪk/,n,bánh ngọt,She baked a cake.,Thức ăn,A1
+chocolate,/ˈtʃɔklət/,n,sô-cô-la,I love dark chocolate.,Thức ăn,A1
+biscuit,/ˈbɪskət/,n,bánh quy,She ate a biscuit.,Thức ăn,A2
+ice,/aɪs/,n,nước đá,Ice melts.,Thức ăn,A1
+cream,/kɹim/,"n, adj",kem; màu kem,Add cream to the coffee.,Thức ăn,A1
+tea,/ti/,n,trà,A cup of tea.,Thức ăn,A1
+coffee,/ˈkɑfi/,n,cà phê,I drink coffee every morning.,Thức ăn,A1
+juice,/dʒus/,n,nước ép,Orange juice.,Thức ăn,A1
+water,/ˈwɔtɚ/,"n, v",nước; tưới,Drink water.,Thức ăn,A1
+beer,/bɪɹ/,n,bia,He ordered a beer.,Thức ăn,A1
+wine,/waɪn/,n,rượu vang,A glass of wine.,Thức ăn,A1
+lunch,/lʌntʃ/,n,bữa trưa,Have lunch.,Thức ăn,A1
+dinner,/ˈdɪnɚ/,n,bữa tối,We have dinner at seven.,Thức ăn,A1
+meal,/mil/,n,bữa ăn,A big meal.,Thức ăn,A1
+potato,/pəˈteɪˌtoʊ/,n,khoai tây,Fried potatoes.,Thức ăn,A1
+tomato,/təˈmeɪˌtoʊ/,n,quả cà chua,Fresh tomatoes.,Thức ăn,A1
+onion,/ˈʌnjən/,n,củ hành,Chop the onion.,Thức ăn,A1
+carrot,/ˈkæɹət/,n,củ cà rốt,Rabbits like carrots.,Thức ăn,A1
+bean,/bin/,n,hạt đậu,I like green beans.,Thức ăn,A2
+nut,/nʌt/,n,quả hạch,I am allergic to nuts.,Thức ăn,A2
+oil,/ɔɪl/,n,dầu,Olive oil.,Thức ăn,A2
+flour,/ˈflaʊɚ/,n,bột mì,Add two cups of flour.,Thức ăn,B1
+jam,/dʒæm/,n,mứt; sự kẹt xe,Strawberry jam.,Thức ăn,A2
+sauce,/sɔs/,n,nước sốt,Tomato sauce.,Thức ăn,A2
+dessert,/dɪˈzɝt/,n,món tráng miệng,I'll have cake for dessert.,Thức ăn,A2
+boil,/bɔɪl/,v,"đun sôi, luộc",Boil the water.,Thức ăn,A2
+fry,/fɹaɪ/,v,"chiên, rán",Fry the eggs.,Thức ăn,B1
+bake,/beɪk/,v,nướng (bánh),She bakes bread.,Thức ăn,B1
+cook,/kʊk/,"v, n",nấu ăn; đầu bếp,She cooks dinner.,Thức ăn,A1
+recipe,/ˈɹɛsəpi/,n,công thức nấu ăn,A cake recipe.,Thức ăn,A2
+ingredient,/ˌɪnˈɡɹidiənt/,n,nguyên liệu,Mix the ingredients.,Thức ăn,B1
+menu,/ˈmɛnju/,n,thực đơn,Ask for the menu.,Thức ăn,A1
+restaurant,/ˈɹɛstˌɚɑnt/,n,nhà hàng,A nice restaurant.,Thức ăn,A1
+cafe,/kəˈfeɪ/,n,quán cà phê,We met in a cafe.,Thức ăn,A1
+waiter,/ˈweɪtɚ/,n,bồi bàn,Ask the waiter.,Thức ăn,A1
+taste,/teɪst/,"n, v",vị; nếm,It tastes sweet.,Thức ăn,A2
+sweet,/swit/,"adj, n",ngọt; kẹo,Sweet tea.,Thức ăn,A2
+bitter,/ˈbɪtɚ/,adj,đắng; cay đắng,Coffee tastes bitter.,Thức ăn,B2
+spicy,/ˈspaɪsi/,adj,cay,Spicy food.,Thức ăn,B1
+fresh,/fɹɛʃ/,adj,tươi,Fresh fruit.,Thức ăn,A2
+raw,/ɹɑ/,adj,"sống, thô",Raw fish.,Thức ăn,B2
+thirsty,/ˈθɝsti/,adj,khát,I am thirsty.,Thức ăn,A1
+diet,/ˈdaɪət/,n,chế độ ăn,She is on a diet.,Thức ăn,A1
+vitamin,/ˈvaɪtəmən/,n,vitamin,Vitamin C.,Thức ăn,B2
+fat,/fæt/,"adj, n","mập, béo; chất béo",Avoid fat food.,Thức ăn,A1
+airline,/ˈɛɹˌlaɪn/,n,hãng hàng không,She works for an airline.,Du lịch,A2
+plane,/pleɪn/,n,máy bay,The plane is late.,Du lịch,A1
+train,/tɹeɪn/,"n, v",tàu hỏa; huấn luyện,Take the train.,Du lịch,A1
+bus,/bʌs/,n,xe buýt,I take the bus to school.,Du lịch,A1
+taxi,/ˈtæksi/,n,xe taxi,Take a taxi.,Du lịch,A1
+tour,/tʊɹ/,"n, v",chuyến tham quan; đi tham quan,A city tour.,Du lịch,A2
+guide,/ɡaɪd/,"n, v",hướng dẫn; người hướng dẫn,A tour guide.,Du lịch,A2
+trip,/tɹɪp/,"n, v",chuyến đi; vấp ngã,A business trip.,Du lịch,A1
+travel,/ˈtɹævəl/,"v, n",đi du lịch; chuyến du lịch,I love to travel.,Du lịch,A1
+holiday,/ˈhɑləˌdeɪ/,n,kỳ nghỉ,We went on holiday.,Du lịch,A1
+vacation,/veɪˈkeɪʃən/,n,kỳ nghỉ,A summer vacation.,Du lịch,A1
+abroad,/əˈbɹɔd/,adv,ở nước ngoài,She studied abroad.,Du lịch,A2
+border,/ˈbɔɹdɚ/,"n, v",biên giới; giáp ranh,They crossed the border.,Du lịch,B1
+passenger,/ˈpæsəndʒɚ/,n,hành khách,A bus passenger.,Du lịch,A2
+departure,/dɪˈpɑɹtʃɚ/,n,sự khởi hành,Departure is at six.,Du lịch,B1
+arrival,/ɚˈaɪvəl/,n,sự đến nơi,We await your arrival.,Du lịch,B1
+delay,/dɪˈleɪ/,"v, n",trì hoãn; sự chậm trễ,The flight was delayed.,Du lịch,B2
+cancel,/ˈkænsəl/,v,hủy bỏ,The flight was cancelled.,Du lịch,B2
+gate,/ɡeɪt/,n,cổng,Close the gate.,Du lịch,A2
+port,/pɔɹt/,n,cảng,A busy port.,Du lịch,B1
+beach,/bitʃ/,n,bãi biển,We walked on the beach.,Du lịch,A1
+island,/ˈaɪlənd/,n,hòn đảo,A small island.,Du lịch,A1
+mountain,/ˈmaʊntən/,n,ngọn núi,A high mountain.,Du lịch,A1
+resort,/ɹɪˈzɔɹt/,n,khu nghỉ dưỡng,A seaside resort.,Du lịch,B2
+camp,/kæmp/,"n, v",trại; cắm trại,The kids love summer camp.,Du lịch,A2
+camping,/ˈkæmpɪŋ/,n,việc cắm trại,We went camping.,Du lịch,A2
+currency,/ˈkɝənsi/,n,tiền tệ,The dong is Vietnam's currency.,Du lịch,B1
+exchange,/ɪksˈtʃeɪndʒ/,"n, v",trao đổi,They exchanged gifts.,Du lịch,B1
+insurance,/ˌɪnˈʃʊɹəns/,n,bảo hiểm,Car insurance.,Du lịch,B2
+accommodation,/əˌkɑməˈdeɪʃən/,n,chỗ ở,The hotel offers good accommodation.,Du lịch,B1
+route,/ɹut/,n,tuyến đường,The bus route.,Du lịch,A2
+crew,/kɹu/,n,"đội, phi hành đoàn",The ship's crew was kind.,Du lịch,B2
+pilot,/ˈpaɪlət/,n,phi công,The pilot landed the plane.,Du lịch,A2
+seat,/sit/,"n, v",chỗ ngồi,Take a seat.,Du lịch,A2
+rent,/ɹɛnt/,"n, v",tiền thuê; thuê,Pay the rent.,Du lịch,B1
+hire,/ˈhaɪɚ/,"v, n",thuê; sự thuê,They hired a new manager.,Du lịch,B1
+driver,/ˈdɹaɪvɚ/,n,tài xế,The bus driver waved.,Du lịch,A1
+tourism,/ˈtʊˌɹɪzəm/,n,ngành du lịch,Tourism is growing.,Du lịch,A2
+foreign,/ˈfɔɹən/,adj,nước ngoài,Learn a foreign language.,Du lịch,A2
+local,/ˈloʊkəl/,"adj, n",địa phương,Local food.,Du lịch,A1
+culture,/ˈkʌltʃɚ/,n,văn hóa,I love Vietnamese culture.,Du lịch,A1
+museum,/mjuˈziəm/,n,bảo tàng,We visited a museum.,Du lịch,A1
+work,/wɝk/,"v, n",làm việc; công việc,I work hard.,Công việc,A1
+worker,/ˈwɝkɚ/,n,công nhân,A factory worker.,Công việc,A1
+employ,/ɛmˈplɔɪ/,v,"thuê, sử dụng",The factory employs 200 workers.,Công việc,A2
+employer,/ɛmˈplɔɪɚ/,n,người sử dụng lao động,The employer pays monthly.,Công việc,A2
+employment,/ɛmˈplɔɪmənt/,n,việc làm,He is looking for employment.,Công việc,B1
+boss,/bɑs/,n,"ông chủ, sếp",My boss is kind.,Công việc,A2
+staff,/stæf/,n,nhân viên,The hotel staff.,Công việc,B1
+team,/tim/,n,đội,A football team.,Công việc,A1
+office,/ˈɔfɪs/,n,văn phòng,I work in an office.,Công việc,A1
+company,/ˈkʌmpəˌni/,n,công ty; bạn bè đồng hành,He works for a big company.,Công việc,A1
+business,/ˈbɪznəs/,n,"kinh doanh, doanh nghiệp",He runs a small business.,Công việc,A1
+firm,/fɝm/,n,công ty,A law firm.,Công việc,B2
+factory,/ˈfæktɚi/,n,nhà máy,He works in a factory.,Công việc,A2
+wage,/weɪdʒ/,n,tiền công,A low wage.,Công việc,B2
+pay,/peɪ/,"v, n",trả tiền; tiền lương,Pay the bill.,Công việc,A1
+income,/ˈɪnˌkʌm/,n,thu nhập,He has a high income.,Công việc,B2
+contract,/ˈkɑnˌtɹækt/,"n, v",hợp đồng; co lại,They signed a contract.,Công việc,B2
+apply,/əˈplaɪ/,v,nộp đơn; áp dụng,She applied for a job.,Công việc,A2
+candidate,/ˈkændədeɪt/,n,ứng viên,There are five candidates.,Công việc,B1
+task,/tæsk/,n,nhiệm vụ,A difficult task.,Công việc,A2
+duty,/ˈduti/,n,"nhiệm vụ, bổn phận",It is my duty to help.,Công việc,B1
+responsibility,/ɹiˌspɑnsəˈbɪləti/,n,trách nhiệm,Take responsibility.,Công việc,B1
+retire,/ɹɪˈtaɪɹ/,v,nghỉ hưu,He retired at sixty.,Công việc,B1
+unemployed,/ˌʌnɛmˈplɔɪd/,adj,thất nghiệp,An unemployed man.,Công việc,B1
+unemployment,/ˌʌnɪmˈplɔɪmənt/,n,nạn thất nghiệp,High unemployment.,Công việc,B1
+fire,/ˈfaɪɚ/,"n, v",lửa; sa thải; bắn,The house is on fire.,Công việc,A1
+profession,/pɹəˈfɛʃən/,n,nghề nghiệp,Teaching is a noble profession.,Công việc,B1
+professional,/pɹəˈfɛʃənəl/,"adj, n",chuyên nghiệp,A professional player.,Công việc,A2
+skill,/skɪl/,n,kỹ năng,A useful skill.,Công việc,A1
+experience,/ɪkˈspɪɹiəns/,"n, v",kinh nghiệm; trải qua,She has work experience.,Công việc,A2
+qualification,/ˌkwɑləfəˈkeɪʃən/,n,"bằng cấp, trình độ",A teaching qualification.,Công việc,B1
+training,/ˈtɹeɪnɪŋ/,n,sự đào tạo,Job training.,Công việc,A2
+engineer,/ˈɛndʒəˈnɪɹ/,n,kỹ sư,He is a software engineer.,Công việc,A2
+nurse,/nɝs/,n,y tá,A kind nurse.,Công việc,A1
+lawyer,/ˈlɔjɚ/,n,luật sư,My uncle is a lawyer.,Công việc,A2
+secretary,/ˈsɛkɹəˌtɛɹi/,n,thư ký,The secretary called.,Công việc,A2
+farmer,/ˈfɑɹmɚ/,n,nông dân,The farmer grows rice.,Công việc,A1
+chef,/ʃɛf/,n,đầu bếp,The chef cooks well.,Công việc,A2
+designer,/dɪˈzaɪnɚ/,n,nhà thiết kế,He is a fashion designer.,Công việc,A2
+artist,/ˈɑɹtəst/,n,"nghệ sĩ, họa sĩ",The artist painted a portrait.,Công việc,A1
+client,/ˈklaɪənt/,n,khách hàng,The client is waiting.,Công việc,B1
+service,/ˈsɝvəs/,n,dịch vụ,Good service.,Công việc,A2
+department,/dɪˈpɑɹtmənt/,n,"phòng, ban, khoa",She works in the sales department.,Công việc,A2
+industry,/ˈɪndəstɹi/,n,ngành công nghiệp,The tourist industry.,Công việc,A2
+trade,/tɹeɪd/,"n, v",buôn bán; thương mại,International trade.,Công việc,B1
+union,/ˈjunjən/,n,liên minh; công đoàn,The European Union.,Công việc,B1
+leave,/liv/,"v, n",rời đi; kỳ nghỉ phép,He left early.,Công việc,A1
+shift,/ʃɪft/,"n, v",ca làm việc; chuyển,A night shift.,Công việc,B1
+tax,/tæks/,"n, v",thuế; đánh thuế,Pay your tax.,Công việc,B1
+budget,/ˈbʌdʒɪt/,n,ngân sách,We have a small budget.,Công việc,B2
+profit,/ˈpɹɑfət/,n,lợi nhuận,They made a profit.,Công việc,B1
+assistant,/əˈsɪstənt/,"n, adj",trợ lý; phụ tá,She is a shop assistant.,Công việc,A2
+director,/dˈɚɛktɚ/,n,"giám đốc, đạo diễn",The film director is famous.,Công việc,A2
+executive,/ɪɡˈzɛkjətɪv/,"n, adj",giám đốc điều hành; điều hành,A senior executive.,Công việc,B2
+health,/hɛlθ/,n,sức khỏe,Health is important.,Sức khỏe,A1
+ill,/ɪl/,adj,ốm,He is ill.,Sức khỏe,A2
+illness,/ˈɪlnəs/,n,bệnh tật,A serious illness.,Sức khỏe,A2
+sick,/sɪk/,adj,ốm,He is sick.,Sức khỏe,A1
+disease,/dɪˈziz/,n,bệnh tật,Heart disease is serious.,Sức khỏe,A2
+cold,/koʊld/,"adj, n",lạnh; cảm lạnh,It is cold today.,Sức khỏe,A1
+flu,/flu/,n,bệnh cúm,I have the flu.,Sức khỏe,A2
+injure,/ˈɪndʒɚ/,v,làm bị thương,He injured his leg.,Sức khỏe,B1
+wound,/waʊnd/,"n, v",vết thương; làm bị thương,A deep wound.,Sức khỏe,B2
+drug,/dɹʌɡ/,n,thuốc; ma túy,The doctor gave me a drug.,Sức khỏe,A2
+tablet,/ˈtæblət/,n,máy tính bảng; viên thuốc,A new tablet.,Sức khỏe,A2
+treatment,/ˈtɹitmənt/,n,sự điều trị,Medical treatment.,Sức khỏe,B1
+cure,/kjʊɹ/,"v, n",chữa khỏi; phương thuốc,There is no cure yet.,Sức khỏe,B2
+recover,/ɹɪˈkʌvɚ/,v,hồi phục,He recovered quickly.,Sức khỏe,B2
+surgery,/ˈsɝdʒɚi/,n,phẫu thuật,Heart surgery.,Sức khỏe,B2
+operation,/ˌɑpˈɚeɪʃən/,n,ca phẫu thuật; hoạt động,A heart operation.,Sức khỏe,B1
+patient,/ˈpeɪʃənt/,"n, adj",bệnh nhân; kiên nhẫn,The patient is resting.,Sức khỏe,A2
+infection,/ˌɪnˈfɛkʃən/,n,sự nhiễm trùng,An ear infection.,Sức khỏe,B2
+virus,/ˈvaɪɹəs/,n,vi-rút,A computer virus.,Sức khỏe,A2
+bacteria,/bækˈtɪɹiə/,n,vi khuẩn,Bacteria can cause disease.,Sức khỏe,B2
+vaccine,/ˌvækˈsin/,n,vắc-xin,A flu vaccine.,Sức khỏe,B2
+fitness,/ˈfɪtnəs/,n,thể lực,Fitness is important.,Sức khỏe,B1
+gym,/dʒɪm/,n,phòng tập gym,I go to the gym.,Sức khỏe,A1
+sleep,/slip/,"v, n",ngủ; giấc ngủ,I sleep eight hours.,Sức khỏe,A1
+rest,/ɹɛst/,n,phần còn lại,The rest of the day.,Sức khỏe,A2
+stress,/stɹɛs/,"n, v",căng thẳng; nhấn mạnh,Work stress.,Sức khỏe,A2
+tired,/ˈtaɪɚd/,adj,mệt,I am tired.,Sức khỏe,A1
+weight,/weɪt/,n,trọng lượng,Lose weight.,Sức khỏe,A2
+thin,/θɪn/,adj,"gầy, mỏng",A thin man.,Sức khỏe,A2
+muscle,/ˈmʌsəl/,n,cơ bắp,Strong muscles.,Sức khỏe,B1
+heart,/hɑɹt/,n,trái tim,A kind heart.,Sức khỏe,A2
+blood,/blʌd/,n,máu,Blood is red.,Sức khỏe,A2
+bone,/boʊn/,n,xương,He broke a bone.,Sức khỏe,A2
+skin,/skɪn/,n,da,Dry skin.,Sức khỏe,A2
+stomach,/ˈstʌmək/,n,"bụng, dạ dày",A stomach ache.,Sức khỏe,A2
+throat,/θɹoʊt/,n,cổ họng,A sore throat.,Sức khỏe,B1
+tooth,/tuθ/,n,cái răng,Brush your teeth.,Sức khỏe,A1
+dentist,/ˈdɛntəst/,n,nha sĩ,I visited the dentist.,Sức khỏe,A2
+eye,/aɪ/,n,con mắt,Close your eyes.,Sức khỏe,A1
+ear,/iɹ/,n,cái tai,I have a pain in my ear.,Sức khỏe,A1
+nose,/noʊz/,n,cái mũi,A runny nose.,Sức khỏe,A1
+lung,/lʌŋ/,n,lá phổi,Healthy lungs.,Sức khỏe,B2
+brain,/bɹeɪn/,n,bộ não,The brain controls the body.,Sức khỏe,A2
+breathe,/bɹið/,v,thở,Breathe slowly.,Sức khỏe,B1
+breath,/bɹɛθ/,n,hơi thở,Take a deep breath.,Sức khỏe,B2
+pressure,/ˈpɹɛʃɚ/,n,áp lực,Work pressure.,Sức khỏe,B1
+emergency,/ɪˈmɝdʒənsi/,n,tình huống khẩn cấp,Call in an emergency.,Sức khỏe,B1
+first,/fɝst/,"det/number, adv, n",đầu tiên,The first day of school.,Sức khỏe,A1
+aid,/eɪd/,"n, v",viện trợ; giúp đỡ,They sent aid to the town.,Sức khỏe,B2
+mental,/ˈmɛntəl/,adj,thuộc tinh thần,Mental health.,Sức khỏe,B1
+smoke,/smoʊk/,"n, v",khói; hút thuốc,Don't smoke.,Sức khỏe,A2
+smoking,/ˈsmoʊkɪŋ/,n,việc hút thuốc,No smoking.,Sức khỏe,A2
+laptop,/ˈlæpˌtɑp/,n,máy tính xách tay,My laptop is new.,Công nghệ,A2
+monitor,/ˈmɑnətɚ/,"n, v",màn hình; theo dõi,A computer monitor.,Công nghệ,B2
+printer,/ˈpɹɪntɚ/,n,máy in,The printer is broken.,Công nghệ,A2
+phone,/foʊn/,"n, v",điện thoại; gọi điện,Answer the phone.,Công nghệ,A1
+mobile,/ˈmoʊbəl/,"adj, n",di động; điện thoại,A mobile phone.,Công nghệ,A2
+camera,/ˈkæmɚə/,n,máy ảnh,He bought a new camera.,Công nghệ,A1
+online,/ˈɔnˌlaɪn/,"adj, adv",trực tuyến,Online shopping.,Công nghệ,A1
+email,/iˈmeɪl/,"n, v",thư điện tử; gửi email,Send me an email.,Công nghệ,A1
+message,/ˈmɛsədʒ/,n,tin nhắn,Send a message.,Công nghệ,A1
+text,/tɛkst/,n,văn bản; tin nhắn,Read the text.,Công nghệ,A1
+account,/əˈkaʊnt/,"n, v",tài khoản; giải thích,I opened a bank account.,Công nghệ,B1
+file,/faɪl/,"n, v",tập tin; hồ sơ,Save the file.,Công nghệ,B1
+program,/ˈpɹoʊˌɡɹæm/,"n, v",chương trình; lập trình,A computer program.,Công nghệ,A2
+code,/koʊd/,n,mã; quy tắc,Enter the code.,Công nghệ,A2
+signal,/ˈsɪɡnəl/,"n, v",tín hiệu,A weak signal.,Công nghệ,B1
+cable,/ˈkeɪbəl/,n,dây cáp,Plug in the cable.,Công nghệ,B2
+device,/dɪˈvaɪs/,n,thiết bị,An electronic device.,Công nghệ,A2
+machine,/məˈʃin/,n,cái máy,A washing machine.,Công nghệ,A1
+robot,/ˈɹoʊˌbɑt/,n,người máy,A cleaning robot.,Công nghệ,B1
+digital,/ˈdɪdʒətəl/,adj,kỹ thuật số,A digital camera.,Công nghệ,A2
+electronic,/ˌɪˌlɛkˈtɹɑnɪk/,adj,điện tử,Electronic devices.,Công nghệ,A2
+technology,/tɛkˈnɑlədʒi/,n,công nghệ,Modern technology.,Công nghệ,A2
+invention,/ˌɪnˈvɛnʃən/,n,phát minh,A great invention.,Công nghệ,A2
+system,/ˈsɪstəm/,n,hệ thống,A computer system.,Công nghệ,A2
+cloud,/klaʊd/,n,đám mây,There is a cloud in the sky.,Công nghệ,A2
+security,/sɪˈkjʊɹəti/,n,an ninh,Airport security.,Công nghệ,B1
+search,/sɝtʃ/,"n, v",tìm kiếm,Search online.,Công nghệ,A2
+engine,/ˈɛndʒən/,n,động cơ,The car engine is loud.,Công nghệ,A2
+click,/klɪk/,"v, n",nhấp chuột; tiếng tách,Click the button.,Công nghệ,B1
+button,/ˈbʌtən/,n,"nút bấm, cúc áo",Press the button.,Công nghệ,A2
+link,/lɪŋk/,"n, v",liên kết,Click the link.,Công nghệ,A2
+video,/ˈvɪdioʊ/,n,video,Watch a video.,Công nghệ,A1
+audio,/ˈɑdˌioʊ/,"n, adj",âm thanh; thuộc âm thanh,I listen to audio books.,Công nghệ,A2
+speaker,/ˈspikɚ/,n,người nói; loa,A native speaker.,Công nghệ,A2
+social,/ˈsoʊʃəl/,adj,thuộc xã hội,Social media.,Công nghệ,A2
+blog,/blɔɡ/,n,nhật ký trực tuyến (blog),She writes a travel blog.,Công nghệ,A1
+post,/poʊst/,"n, v",bưu điện; đăng; cột,Post a letter.,Công nghệ,A1
+share,/ʃɛɹ/,"v, n",chia sẻ; phần chia,Share your ideas.,Công nghệ,A1
+update,/əpˈdeɪt/,"v, n",cập nhật,Update the app.,Công nghệ,B1
+install,/ˌɪnˈstɔl/,v,cài đặt,Install the software.,Công nghệ,B2
+save,/seɪv/,v,tiết kiệm; cứu,Save money.,Công nghệ,A2
+copy,/ˈkɑpi/,"n, v",bản sao; sao chép,Make a copy.,Công nghệ,A2
+connect,/kəˈnɛkt/,v,kết nối,Connect to Wi-Fi.,Công nghệ,A2
+connection,/kəˈnɛkʃən/,n,sự kết nối,There is no internet connection.,Công nghệ,B1
+satellite,/ˈsætəˌlaɪt/,n,vệ tinh,A weather satellite.,Công nghệ,B2
+artificial,/ˌɑɹtəˈfɪʃəl/,adj,nhân tạo,This is artificial light.,Công nghệ,B2
+intelligence,/ˌɪnˈtɛlədʒəns/,n,trí thông minh,Artificial intelligence.,Công nghệ,B1
+virtual,/ˈvɝtʃuəl/,adj,ảo,Virtual reality.,Công nghệ,B2
+touch,/tʌtʃ/,"v, n",chạm; sự chạm,Don't touch it.,Công nghệ,A2
+school,/skul/,n,trường học,I go to school.,Trường học,A1
+pupil,/ˈpjupəl/,n,học sinh,A good pupil.,Trường học,B2
+professor,/pɹəˈfɛsɚ/,n,giáo sư,The professor teaches law.,Trường học,A2
+class,/klæs/,n,"lớp học, giai cấp",The class starts at eight.,Trường học,A1
+course,/kɔɹs/,n,khóa học; món ăn; hướng đi,I take an English course.,Trường học,A1
+test,/tɛst/,"n, v",bài kiểm tra; kiểm tra,A math test.,Trường học,A1
+assignment,/əˈsaɪnmənt/,n,"bài tập, nhiệm vụ",I finished my assignment.,Trường học,B1
+essay,/ɛˈseɪ/,n,bài luận,Write an essay.,Trường học,A2
+mark,/mɑɹk/,"v, n",dấu; chấm điểm,Teachers mark exams.,Trường học,A2
+score,/skɔɹ/,"v, n",ghi điểm; điểm số,She scored a goal.,Trường học,A2
+pass,/pæs/,"v, n",đi qua; vượt qua; đưa,Pass the salt.,Trường học,A2
+fail,/feɪl/,v,thất bại; trượt,He failed the test.,Trường học,A2
+degree,/dɪˈɡɹi/,n,mức độ; bằng cấp,She has a degree in law.,Trường học,A2
+college,/ˈkɑlɪdʒ/,n,"trường cao đẳng, đại học",She goes to college.,Trường học,A1
+campus,/ˈkæmpəs/,n,khuôn viên trường,The campus is large.,Trường học,B1
+laboratory,/ˈlæbɹəˌtɔɹi/,n,phòng thí nghiệm,A science laboratory.,Trường học,B1
+lab,/læb/,n,phòng thí nghiệm (viết tắt),A computer lab.,Trường học,A2
+desk,/dɛsk/,n,bàn làm việc,Put it on my desk.,Trường học,A1
+board,/bɔɹd/,"n, v","tấm bảng; lên (tàu, máy bay)",Write on the board.,Trường học,A2
+pen,/pɛn/,n,cái bút,Write with a pen.,Trường học,A1
+pencil,/ˈpɛnsəl/,n,bút chì,A sharp pencil.,Trường học,A1
+dictionary,/ˈdɪkʃəˌnɛɹi/,n,từ điển,Look it up in a dictionary.,Trường học,A1
+bag,/bæɡ/,n,cái túi,My bag is heavy.,Trường học,A1
+uniform,/ˈjunəˌfɔɹm/,n,đồng phục,A school uniform.,Trường học,A2
+term,/tɝm/,"n, v",thuật ngữ; học kỳ,A new term.,Trường học,A2
+attend,/əˈtɛnd/,v,tham dự,She attends school daily.,Trường học,A2
+graduate,/ˈɡɹædʒəwət/,"n, v",tốt nghiệp; người tốt nghiệp,He graduated last year.,Trường học,B1
+education,/ˌɛdʒəˈkeɪʃən/,n,giáo dục,Education is important.,Trường học,A2
+educate,/ˈɛdʒəˌkeɪt/,v,giáo dục,Schools educate children.,Trường học,B1
+learn,/lɝn/,v,học,I learn English.,Trường học,A1
+study,/ˈstʌdi/,"n, v",việc học; học,Study hard.,Trường học,A1
+revise,/ɹɪˈvaɪz/,v,ôn tập; sửa đổi,Revise for the exam.,Trường học,B1
+research,/ɹiˈsɝtʃ/,"n, v",nghiên cứu,Medical research.,Trường học,A2
+lecture,/ˈlɛktʃɚ/,"n, v",bài giảng; giảng bài,A long lecture.,Trường học,A2
+primary,/ˈpɹaɪˌmɛɹi/,adj,chính; tiểu học,A primary school.,Trường học,B1
+secondary,/ˈsɛkənˌdɛɹi/,adj,thứ cấp; trung học,Secondary school.,Trường học,B1
+mathematics,/ˌmæθəˈmætɪks/,n,toán học,Mathematics is hard.,Trường học,A2
+maths,/mæθs/,n,môn toán (viết tắt),I like maths.,Trường học,A2
+science,/ˈsaɪəns/,n,khoa học,I study science.,Trường học,A1
+history,/ˈhɪstɚi/,n,lịch sử,I love history.,Trường học,A1
+geography,/dʒˈiɑɡɹəfi/,n,địa lý,I like geography.,Trường học,A1
+literature,/ˈlɪtɚətʃɚ/,n,văn học,English literature.,Trường học,B1
+chemistry,/ˈkɛməstɹi/,n,môn hóa học,Chemistry is difficult.,Trường học,A2
+physics,/ˈfɪzɪks/,n,vật lý,Physics is hard.,Trường học,A2
+biology,/bˈaɪɑlədʒi/,n,môn sinh học,Biology is my favourite subject.,Trường học,A2
+art,/ɑɹt/,n,nghệ thuật,She studies art.,Trường học,A1
+music,/ˈmjuzɪk/,n,âm nhạc,I love music.,Trường học,A1
+shop,/ʃɑp/,"n, v",cửa hàng; mua sắm,A small shop.,Mua sắm,A1
+shopping,/ˈʃɑpɪŋ/,n,việc mua sắm,Go shopping.,Mua sắm,A1
+store,/stɔɹ/,"n, v",cửa hàng; lưu trữ,A grocery store.,Mua sắm,A2
+supermarket,/ˈsupɚˌmɑɹkɪt/,n,siêu thị,Go to the supermarket.,Mua sắm,A1
+market,/ˈmɑɹkət/,"n, v",chợ; thị trường,A busy market.,Mua sắm,A1
+mall,/mɔl/,n,trung tâm mua sắm,We went to the mall.,Mua sắm,B1
+cost,/kɑst/,"n, v",chi phí; tốn (tiền),The cost is low.,Mua sắm,A1
+afford,/əˈfɔɹd/,v,có đủ khả năng (chi trả),I can't afford a new phone.,Mua sắm,B1
+sale,/seɪl/,n,việc bán; giảm giá,The shoes are on sale.,Mua sắm,A2
+offer,/ˈɔfɚ/,"v, n",đề nghị; lời đề nghị,They offered me a job.,Mua sắm,A2
+deal,/dil/,"v, n",giải quyết; thỏa thuận,We must deal with it.,Mua sắm,A2
+return,/ɹɪˈtɝn/,"v, n",trở lại; trả lại,Return the book.,Mua sắm,A1
+change,/tʃeɪndʒ/,"v, n",thay đổi,Things change quickly.,Mua sắm,A1
+cash,/kæʃ/,n,tiền mặt,Do you pay by cash?,Mua sắm,A2
+credit,/ˈkɹɛdət/,"n, v",tín dụng; ghi công,Pay by credit card.,Mua sắm,A2
+card,/kɑɹd/,n,"thẻ, thiệp",I sent a birthday card.,Mua sắm,A1
+payment,/ˈpeɪmənt/,n,sự thanh toán,Make a payment.,Mua sắm,B1
+purchase,/ˈpɝtʃəs/,"n, v",mua; sự mua,A big purchase.,Mua sắm,B2
+buy,/baɪ/,v,mua,I want to buy a book.,Mua sắm,A1
+sell,/sɛl/,v,bán,They sell fruit.,Mua sắm,A1
+brand,/bɹænd/,"n, v","nhãn hiệu, thương hiệu",Nike is a famous brand.,Mua sắm,B1
+product,/ˈpɹɑdəkt/,n,sản phẩm,A new product.,Mua sắm,A1
+item,/ˈaɪtəm/,n,"món đồ, mục",An item on the list.,Mua sắm,A2
+size,/saɪz/,n,kích cỡ,What size?,Mua sắm,A2
+fit,/fɪt/,"v, adj",vừa vặn; khỏe mạnh,The shoes fit well.,Mua sắm,A2
+try,/tɹaɪ/,"v, n",thử; sự cố gắng,Try again.,Mua sắm,A1
+wear,/wɛɹ/,v,mặc,Wear a coat.,Mua sắm,A1
+clothes,/kloʊðz/,n,quần áo,Put on your clothes.,Mua sắm,A1
+shirt,/ʃɝt/,n,áo sơ mi,A white shirt.,Mua sắm,A1
+trousers,/ˈtɹaʊzɚz/,n,quần dài,Black trousers.,Mua sắm,A1
+dress,/dɹɛs/,"n, v",váy đầm; mặc quần áo,She wore a blue dress.,Mua sắm,A1
+jacket,/ˈdʒækət/,n,áo khoác ngắn,A leather jacket.,Mua sắm,A1
+coat,/koʊt/,n,áo khoác,Wear your coat.,Mua sắm,A1
+gift,/ɡɪft/,n,món quà,A birthday gift.,Mua sắm,A2
+present,/ˈpɹɛzənt/,"adj, n, v",hiện tại; quà; trình bày,The present time.,Mua sắm,A1
+wrap,/ɹæp/,v,"gói, bọc",Wrap the gift.,Mua sắm,B2
+delivery,/dɪˈlɪvɚi/,n,việc giao hàng,The delivery was late.,Mua sắm,B2
+order,/ˈɔɹdɚ/,"n, v",thứ tự; đặt hàng,Order a pizza.,Mua sắm,A1
+stock,/stɑk/,n,hàng tồn kho; cổ phiếu,The shop has no stock.,Mua sắm,B2
+available,/əˈveɪləbəl/,adj,"có sẵn, rảnh",Is this seat available?,Mua sắm,A2
+queue,/kju/,"n, v",hàng; xếp hàng,A long queue.,Mua sắm,B1
+bill,/bɪl/,"n, v",hóa đơn; tờ tiền,Please pay the bill.,Mua sắm,A1
+fee,/fi/,n,phí,There is an entry fee.,Mua sắm,B2
+charge,/tʃɑɹdʒ/,"n, v","phí; tính phí, buộc tội",There is no charge for entry.,Mua sắm,B1
+total,/ˈtoʊtəl/,"adj, n",tổng; tổng cộng,The total is ten.,Mua sắm,B1
+spend,/spɛnd/,v,tiêu; dành (thời gian),Spend money.,Mua sắm,A1
+spending,/ˈspɛndɪŋ/,n,chi tiêu,Public spending.,Mua sắm,B1
+money,/ˈmʌni/,n,tiền,I need money.,Mua sắm,A1
+coin,/kɔɪn/,n,đồng xu,He found a coin.,Mua sắm,B1
+note,/noʊt/,"n, v",ghi chú,Take notes.,Mua sắm,A1

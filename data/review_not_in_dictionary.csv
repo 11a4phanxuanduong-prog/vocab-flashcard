@@ -1,0 +1,93 @@
+﻿level,word,partOfSpeech,nghia_hien_tai(AI)
+A2,according to,prep,theo như
+A2,against,prep,"chống lại, phản đối"
+A2,ah,exclam,"à, ồ (thán từ)"
+A2,although,conj,mặc dù
+A2,among,prep,"giữa, trong số"
+A1,and,conj,và
+A2,anybody,pron,bất kỳ ai
+A2,any more,adv,nữa (không còn nữa)
+A1,anyone,pron,bất kỳ ai
+A1,anything,pron,bất cứ điều gì
+A2,app,n,ứng dụng (điện thoại)
+B2,associated,adj,có liên quan
+A1,because,conj,bởi vì
+A1,because of,prep,bởi vì (do)
+A1,cannot,v,không thể
+A1,could,modal v,đã có thể; có thể (khả năng)
+A1,during,prep,trong suốt
+A1,else,adv,"khác, nữa"
+A1,everybody,pron,mọi người
+A1,everyone,pron,mọi người
+A1,everything,pron,mọi thứ
+A1,for,prep,"cho, vì, trong (thời gian)"
+A1,from,prep,từ
+B1,goods,n,hàng hóa
+A1,have to,modal v,phải
+A1,her,"pron, det",cô ấy; của cô ấy
+A2,hers,pron,của cô ấy
+A2,herself,pron,chính cô ấy
+A1,hey,exclam,"này, ê"
+A1,him,pron,anh ấy (tân ngữ)
+A2,himself,pron,chính anh ấy
+A1,his,"det, pron",của anh ấy
+A1,how,adv,như thế nào
+A1,if,conj,nếu
+A2,including,prep,bao gồm cả
+A2,instead of,prep,thay vì
+A1,into,prep,vào trong
+A1,its,det,của nó
+A2,itself,pron,chính nó
+A2,media,n,truyền thông
+A1,my,det,của tôi
+A2,myself,pron,chính tôi
+A1,next to,prep,bên cạnh
+A1,no one,pron,không ai
+B1,nor,conj/adv,cũng không
+A1,of,prep,của
+A2,onto,prep,lên trên
+B1,ought,modal v,nên
+A1,our,det,của chúng tôi
+B1,ours,pron,của chúng tôi
+A2,ourselves,pron,chính chúng tôi
+A2,per,prep,mỗi
+A2,"per cent noun.,",adj/adv,phần trăm
+A2,shall,modal v,sẽ (trang trọng)
+A1,she,pron,cô ấy
+A1,should,modal v,nên
+A2,since,"prep, conj, adv",kể từ
+A2,smartphone,n,điện thoại thông minh
+A1,something,pron,cái gì đó
+A1,than,conj,hơn
+A1,that,"det, pron, conj, adv","đó, kia; rằng"
+A1,the,definite article,(mạo từ xác định)
+A1,their,det,của họ
+B1,theirs,pron,của họ
+A1,them,pron,họ (tân ngữ)
+A2,themselves,pron,chính họ
+A1,they,pron,họ
+A1,this,"det/pron, adv",này
+A1,to,"prep, infinitive marker",đến; để
+A2,towards,prep,về phía
+B1,unless,conj,trừ khi
+A1,until,conj/prep,cho đến khi
+B2,upon,prep,trên
+B2,via,prep,"qua, thông qua"
+A1,we,pron,chúng tôi
+A1,what,pron/det,cái gì
+A1,when,"adv, pron, conj",khi nào
+B1,whenever,conj,bất cứ khi nào
+A1,where,"adv, conj",ở đâu
+B2,whereas,conj,trong khi đó
+B1,whether,conj,liệu rằng
+A1,which,pron/det,cái nào
+B2,whom,pron,ai (tân ngữ)
+A2,whose,det/pron,của ai
+B1,Wi-Fi,n,Wi-Fi
+A1,with,prep,"với, cùng"
+A1,without,prep,không có
+A1,would,modal v,sẽ (quá khứ/lịch sự)
+A1,you,pron,bạn
+A1,your,det,của bạn
+A2,yours,pron,của bạn
+A1,yourself,pron,chính bạn
