@@ -2,17 +2,19 @@
 
 Ứng dụng di động học từ vựng tiếng Anh bằng **flashcard** và thuật toán **lặp lại ngắt quãng SM-2**, viết bằng Flutter. Đồ án môn CMP177 – Lập trình trên thiết bị di động.
 
-Ứng dụng có sẵn khoảng **3.470 từ** (Oxford 3000 chia theo cấp CEFR A1–B2 và các chủ đề nhỏ như Gia đình, Thức ăn, Du lịch), học được cả khi không có mạng, và **bắt buộc đăng nhập bằng tài khoản Google**.
+Ứng dụng có sẵn **3.009 từ**: toàn bộ Oxford 3000 chia theo cấp CEFR A1–B2, mỗi cấp chia tiếp thành các chủ đề (Con người & gia đình, Thức ăn, Du lịch...) rồi thành các **bài khoảng 10 từ**. Học được cả khi không có mạng và **bắt buộc đăng nhập bằng tài khoản Google**.
 
 ## Ảnh chụp màn hình
 
 Ảnh chụp trên máy ảo Android (Pixel 9).
 
-| Đăng nhập Google | Bộ từ theo nhóm cấp độ | Nhóm mở rộng thành các chủ đề |
+| Đăng nhập Google | Bộ từ theo nhóm cấp độ | Nhóm mở ra các chủ đề |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/01-dang-nhap.png" width="240" alt="Màn hình đăng nhập Google"> | <img src="docs/screenshots/02-bo-tu-nhom.png" width="240" alt="Danh sách bộ từ chia nhóm Từ vựng A1, A2, B1, B2"> | <img src="docs/screenshots/03-nhom-mo-rong.png" width="240" alt="Nhóm Từ vựng A1 mở ra các chủ đề nhỏ"> |
-| **Chi tiết một bộ từ** | **Thống kê học tập** | **Cài đặt** |
-| <img src="docs/screenshots/04-chi-tiet-bo-tu.png" width="240" alt="Danh sách từ trong bộ Từ vựng A1 › Thức ăn"> | <img src="docs/screenshots/05-thong-ke.png" width="240" alt="Biểu đồ thống kê và mục tiêu hôm nay"> | <img src="docs/screenshots/06-cai-dat.png" width="240" alt="Màn hình cài đặt: giao diện, nhắc học, dữ liệu"> |
+| <img src="docs/screenshots/01-dang-nhap.png" width="220" alt="Màn hình đăng nhập Google"> | <img src="docs/screenshots/02-bo-tu-nhom.png" width="220" alt="Màn Bộ từ: banner chuỗi, thẻ ôn hôm nay và các nhóm Từ vựng A1 đến B2"> | <img src="docs/screenshots/03-nhom-mo-rong.png" width="220" alt="Nhóm Từ vựng A1 mở ra các chủ đề"> |
+| **Chủ đề chia thành các bài** | **Flashcard: mặt trước** | **Flashcard: mặt sau, chấm mức nhớ** |
+| <img src="docs/screenshots/04-chu-de-va-bai.png" width="220" alt="Chủ đề Con người và gia đình có Bài 1 đến Bài 4"> | <img src="docs/screenshots/05-flashcard-mat-truoc.png" width="220" alt="Thẻ flashcard mặt trước với từ và phiên âm"> | <img src="docs/screenshots/06-flashcard-mat-sau.png" width="220" alt="Thẻ flashcard mặt sau với nghĩa, ví dụ và nút Quên Khó Tốt Dễ"> |
+| **Quiz** | **Thống kê học tập** | **Cài đặt** |
+| <img src="docs/screenshots/07-quiz.png" width="220" alt="Màn Quiz chọn phạm vi cấp độ, dạng câu hỏi, số câu"> | <img src="docs/screenshots/08-thong-ke.png" width="220" alt="Thống kê: chuỗi ngày, mục tiêu hôm nay, biểu đồ"> | <img src="docs/screenshots/09-cai-dat.png" width="220" alt="Cài đặt: giao diện, nhắc học, thông báo chuỗi ngày học"> |
 
 ## Chức năng
 
@@ -20,23 +22,24 @@
 - Đăng nhập bằng **tài khoản Google** (Firebase Authentication); chưa đăng nhập thì không vào được ứng dụng. Không có mã PIN, không có đăng nhập bằng email/mật khẩu.
 - Đăng xuất trong Cài đặt. Dữ liệu học trên máy vẫn được giữ.
 
-**Bộ từ vựng**
-- Quản lý bộ từ và từ vựng: thêm, sửa, xóa; ảnh minh họa; phiên âm, loại từ, nghĩa, ví dụ.
-- Bộ từ **chia nhóm lớn theo cấp độ**, bên trong là các chủ đề nhỏ. Ví dụ: `Từ vựng A1` › `Gia đình`, `Thức ăn`, `Du lịch`...
-- Sẵn **Oxford 3000** (4 bộ theo cấp A1–B2) và 8 chủ đề nhỏ (480 từ) có cấp độ theo Oxford 3000.
-- Tìm kiếm theo tên bộ và theo từ vựng; lọc theo mức độ thuộc, từ yêu thích; nghe phát âm (Text-to-Speech).
-
-**Học flashcard**
-- Thẻ lật 3D; đánh giá **Quên / Khó / Tốt / Dễ**; SM-2 tính ngày ôn tiếp theo; danh sách từ cần ôn hôm nay.
+**Bộ từ và flashcard (gộp làm một)**
+- Bộ từ chia ba tầng: nhóm cấp độ (`Từ vựng A1`...) › chủ đề (`Con người & gia đình`...) › bài (`Bài 1`, khoảng 10 từ). Mọi từ Oxford 3000 đều nằm trong một bài.
+- **Chạm một bài là vào ngay bộ flashcard**: thẻ lật có phiên âm, nút nghe phát âm, "Đã mở x/N thẻ", nút Lật thẻ, Trước và Sau, đánh dấu từ yêu thích.
+- Sau khi lật thẻ, chấm mức nhớ **Quên / Khó / Tốt / Dễ**; thuật toán **SM-2** tính ngày ôn tiếp theo. Thẻ "Ôn hôm nay" trên màn Bộ từ gom các từ đã đến hạn ôn.
+- Tạo bộ riêng, thêm/sửa/xóa từ, ảnh minh họa; tìm kiếm theo tên bộ và từ vựng.
 
 **Quiz**
-- Bốn dạng: chọn nghĩa, chọn từ, điền từ theo nghĩa, điền từ theo phát âm. Chấm điểm, lưu lịch sử và cập nhật mức độ nhớ.
+- Bốn dạng: chọn nghĩa, chọn từ, điền từ theo nghĩa, điền từ theo phát âm. Chọn phạm vi ra đề: tất cả, một cấp độ (kèm chủ đề) hoặc một bộ của bạn. Chấm điểm, lưu lịch sử và cập nhật mức độ nhớ.
 
 **Thống kê**
 - Biểu đồ cột/đường theo ngày, tuần, tháng; biểu đồ tròn (đã thuộc / đang học / chưa học); chuỗi ngày học và mục tiêu mỗi ngày.
 
+**Chuỗi ngày học**
+- Banner chuỗi ngày liên tiếp ở đầu màn Bộ từ; học xong một bài hiện hộp chúc mừng với chuỗi hiện tại.
+- Thông báo: báo chuỗi sau bài học đầu tiên trong ngày (kèm mốc 3, 7, 14, 30 ngày...), nhắc lúc 21:00 khi chuỗi sắp mất và báo sáng hôm sau nếu bỏ lỡ. Bỏ lỡ một ngày là mất chuỗi.
+
 **Khác**
-- Thông báo nhắc học hằng ngày, nhắc khi có từ đến hạn ôn, nhắc giữ chuỗi ngày.
+- Thông báo nhắc học hằng ngày, nhắc khi có từ đến hạn ôn, thông báo chuỗi ngày học.
 - Sao lưu và khôi phục dữ liệu lên Firestore.
 - Lưu trữ cục bộ bằng SQLite, giao diện sáng/tối.
 
@@ -64,7 +67,7 @@ lib/
     screens/       decks, words, study, quiz, stats, settings, auth, splash
     widgets/       FlipCard, biểu đồ vẽ bằng CustomPainter...
   app.dart, app_providers.dart, main.dart
-assets/data/       oxford3000.csv, topics.csv
+assets/data/       oxford3000.csv (từ, chủ đề, bài)
 test/              unit test và widget test (dùng repository giả, không cần máy ảo)
 docs/screenshots/  ảnh chụp màn hình
 ```
@@ -124,7 +127,7 @@ Chất lượng q: Quên = 1, Khó = 3, Tốt = 4, Dễ = 5.
 
 Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ liệu học tập".
 
-- **Danh sách từ:** The Oxford 3000 (Oxford University Press), 2.994 từ chia thành 4 bộ theo cấp CEFR A1–B2.
+- **Danh sách từ:** The Oxford 3000 (Oxford University Press), 2.994 từ chia theo cấp CEFR A1–B2.
 - **Phiên âm (IPA):** Từ điển Anh–Việt thichhoc.com (thichhoc-dict) v0.9.0,
   https://github.com/thichhoc-org/thichhoc-dict, giấy phép **CC BY-SA 4.0**.
   Nguồn gốc của từ điển này: WordNet 3.1 (Princeton), CMUdict (CMU), Wiktionary. Dữ liệu đã được chỉnh sửa (chọn lọc, ghép theo từ).
@@ -132,12 +135,13 @@ Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ
 - **Nghĩa tiếng Việt và câu ví dụ:** do AI tạo, có đối chiếu với từ điển trên (khoảng 200 từ lệch nhau được lập danh sách để rà soát,
   xem `data/review_differences.csv`). Chưa được kiểm duyệt đầy đủ bởi con người.
 
-### Từ vựng theo chủ đề (`assets/data/topics.csv`)
+### Chủ đề và bài học
 
-- 8 chủ đề nhỏ (Gia đình, Thức ăn, Du lịch, Công việc, Sức khỏe, Công nghệ, Trường học, Mua sắm), **480 từ**.
-- **96 từ đầu** (phiên âm kiểu Anh, nghĩa, ví dụ) do AI soạn. **384 từ bổ sung** lấy dữ liệu từ `oxford3000.csv`; AI chỉ chọn từ và xếp vào chủ đề.
-- **Cấp độ** của từng từ (cột `level`) lấy từ Oxford 3000. Từ không có trong danh sách nằm ở nhóm "Từ vựng mở rộng".
-- Chưa được con người kiểm duyệt.
+- Mọi từ có thêm hai cột trong `assets/data/oxford3000.csv`: `topic` (chủ đề) và `lesson` (số bài). Trong cùng cấp và chủ đề, từ xếp A-Z rồi chia đều thành các bài khoảng 10 từ.
+- **Chủ đề** được suy ra tự động từ nhóm nghĩa (lexicographer file) của **nghĩa phổ biến nhất** của từ trong **WordNet 3.0** (© Princeton University; giấy phép đầy đủ trong `docs/WORDNET_LICENSE.txt`). Ví dụ nhóm "person" thành "Con người & gia đình", "food" thành "Thức ăn & đồ uống". Tính từ, trạng từ và từ chức năng xếp theo loại từ. Cách này **có thể xếp sai** với từ nhiều nghĩa.
+- **8 chủ đề do tác giả chọn trước** (Con người & gia đình, Thức ăn & đồ uống, Du lịch & địa điểm, Công việc, Sức khỏe & cơ thể, Công nghệ, Trường học, Mua sắm & tiền bạc) giữ nguyên cho 466 từ đã được AI xếp vào đó; AI chỉ chọn từ, dữ liệu lấy từ Oxford 3000.
+- 15 từ **ngoài Oxford 3000** (nhóm "Từ vựng mở rộng") do AI soạn, chưa được con người kiểm duyệt.
+- Cấp độ của từng từ lấy từ Oxford 3000.
 
 ## Kiểm thử
 
@@ -145,15 +149,16 @@ Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ
 flutter test
 ```
 
-40 test: SM-2, dựng quiz, thống kê, sao lưu, nhập dữ liệu Oxford và chủ đề, gom bộ từ theo nhóm, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
+62 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
 
 ## Hạn chế đã biết
 
 - Mới thử trên **máy ảo Android**; chưa thử trên điện thoại thật, iOS hay web.
-- Màn **Học** và **Quiz** liệt kê mọi bộ từ trong một danh sách chip (khoảng 50 bộ sau khi chia nhóm) nên khá dài; chưa gom theo nhóm như màn Bộ từ.
+- Phân loại chủ đề tự động nên có từ xếp chưa hợp lý (ví dụ từ nhiều nghĩa). Một số chủ đề ở cấp cao có ít từ.
+- Thông báo chuỗi ngày chỉ hoạt động khi bạn bật "Thông báo chuỗi ngày học" và cấp quyền thông báo; chưa thử trên điện thoại thật.
 - Sao lưu/khôi phục Firestore chưa được thử đầy đủ với dữ liệu thật.
-- Dữ liệu do AI soạn (nghĩa, ví dụ, chủ đề) cần người có chuyên môn rà soát trước khi dùng chính thức. Một số bộ chủ đề ở cấp cao có rất ít từ.
-- Bộ từ chủ đề cũ ("Chủ đề: X") trên máy đã cài bản trước sẽ được thay bằng cấu trúc mới chỉ khi chưa học từ nào trong đó.
+- Dữ liệu do AI soạn (nghĩa, ví dụ, chủ đề) cần người có chuyên môn rà soát trước khi dùng chính thức. 
+- Máy đã cài bản trước: các bộ cũ ("Oxford 3000 - A1", "Chủ đề: X") được thay bằng cấu trúc bài học mới, trừ bộ nào bạn đã học hoặc đánh dấu yêu thích từ.
 
 ## Xử lý sự cố thường gặp
 

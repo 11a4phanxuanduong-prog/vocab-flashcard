@@ -50,6 +50,9 @@ class StatsProvider extends ChangeNotifier {
 
   int get streak => StatsCalculator.streak(_daily.keys.toSet(), _clock());
 
+  /// Hôm nay đã học ít nhất một từ (đã chấm mức nhớ).
+  bool get studiedToday => todayCount > 0;
+
   List<ChartBucket> get buckets =>
       StatsCalculator.buckets(_daily, period, _clock());
 

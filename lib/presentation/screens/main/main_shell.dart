@@ -4,7 +4,6 @@ import '../decks/decks_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../settings/settings_screen.dart';
 import '../stats/stats_screen.dart';
-import '../study/study_screen.dart';
 
 /// Khung chính với thanh điều hướng dưới cùng. Giữ trạng thái từng tab bằng IndexedStack.
 class MainShell extends StatefulWidget {
@@ -19,7 +18,6 @@ class _MainShellState extends State<MainShell> {
 
   static const List<Widget> _tabs = [
     DecksScreen(),
-    StudyScreen(),
     QuizScreen(),
     StatsScreen(),
     SettingsScreen(),
@@ -37,11 +35,6 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.collections_bookmark_outlined),
             selectedIcon: Icon(Icons.collections_bookmark),
             label: 'Bộ từ',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.style_outlined),
-            selectedIcon: Icon(Icons.style),
-            label: 'Học',
           ),
           NavigationDestination(
             icon: Icon(Icons.quiz_outlined),

@@ -109,6 +109,8 @@ List<SingleChildWidget> buildAppProviders({
     ChangeNotifierProvider<AuthProvider>.value(value: auth),
     ChangeNotifierProvider<SyncProvider>.value(value: sync),
     Provider<DeckRepository>.value(value: deps.deckRepository),
+    Provider<StudyRepository>.value(value: deps.studyRepository),
+    Provider<ReminderService>.value(value: deps.reminderService),
     Provider<WordRepository>.value(value: deps.wordRepository),
     Provider<TtsService>.value(value: deps.ttsService),
     Provider<ImageService>.value(value: deps.imageService),

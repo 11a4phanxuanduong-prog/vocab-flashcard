@@ -32,4 +32,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/oxford3000.csv
-    - assets/data/topics.csv

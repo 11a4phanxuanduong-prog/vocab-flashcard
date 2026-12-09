@@ -7,6 +7,7 @@ class Deck {
     this.colorIndex = 0,
     this.language = 'en-US',
     this.groupName = '',
+    this.topic = '',
     required this.createdAt,
     this.wordCount = 0,
   });
@@ -19,13 +20,20 @@ class Deck {
 
   /// Nhóm lớn chứa bộ này (ví dụ "Từ vựng A1"). Rỗng nếu không thuộc nhóm nào.
   final String groupName;
+
+  /// Chủ đề nhỏ trong nhóm (ví dụ "Con người & gia đình"); tên bộ khi đó là "Bài 1", "Bài 2"...
+  final String topic;
   final DateTime createdAt;
 
   /// Số từ trong bộ (chỉ để hiển thị, không lưu thành cột).
   final int wordCount;
 
   /// Tên đầy đủ để phân biệt các chủ đề cùng tên ở nhóm khác: "Từ vựng A1 › Gia đình".
-  String get fullName => groupName.isEmpty ? name : '$groupName › $name';
+  String get fullName =>
+      [groupName, topic, name].where((s) => s.isNotEmpty).join(' › ');
+
+  /// Tên ngắn gọn cho thanh tiêu đề: "Chủ đề · Bài 1" hoặc chỉ tên bộ.
+  String get title => topic.isEmpty ? name : '$topic · $name';
 
   Deck copyWith({
     int? id,
@@ -34,6 +42,7 @@ class Deck {
     int? colorIndex,
     String? language,
     String? groupName,
+    String? topic,
     DateTime? createdAt,
     int? wordCount,
   }) {
@@ -44,6 +53,7 @@ class Deck {
       colorIndex: colorIndex ?? this.colorIndex,
       language: language ?? this.language,
       groupName: groupName ?? this.groupName,
+      topic: topic ?? this.topic,
       createdAt: createdAt ?? this.createdAt,
       wordCount: wordCount ?? this.wordCount,
     );
@@ -56,6 +66,7 @@ class Deck {
         'color': colorIndex,
         'language': language,
         'group_name': groupName,
+        'topic': topic,
         'created_at': createdAt.millisecondsSinceEpoch,
       };
 
@@ -66,6 +77,7 @@ class Deck {
         colorIndex: (map['color'] as int?) ?? 0,
         language: (map['language'] as String?) ?? 'en-US',
         groupName: (map['group_name'] as String?) ?? '',
+        topic: (map['topic'] as String?) ?? '',
         createdAt:
             DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
         wordCount: (map['word_count'] as int?) ?? 0,

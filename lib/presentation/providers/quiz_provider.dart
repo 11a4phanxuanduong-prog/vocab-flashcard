@@ -38,15 +38,29 @@ class QuizProvider extends ChangeNotifier {
 
   // ---- Thiết lập
   int? deckId;
+  String? groupName;
+  String? topic;
   String deckName = 'Tất cả bộ từ';
   QuizMode mode = QuizMode.chooseMeaning;
   int count = 10;
   String? setupError;
   List<QuizResult> history = [];
 
+  /// Chọn một bộ cụ thể (bộ của người dùng) hoặc tất cả bộ từ khi [id] null.
   void setDeck(int? id, String name) {
     deckId = id;
+    groupName = null;
+    topic = null;
     deckName = name;
+    _safeNotify();
+  }
+
+  /// Chọn cả một nhóm cấp độ ([group]), có thể thu hẹp theo chủ đề [topicName].
+  void setGroup(String group, {String? topicName}) {
+    deckId = null;
+    groupName = group;
+    topic = (topicName == null || topicName.isEmpty) ? null : topicName;
+    deckName = topic == null ? group : '$group › $topic';
     _safeNotify();
   }
 
@@ -97,7 +111,11 @@ class QuizProvider extends ChangeNotifier {
   Future<bool> start() async {
     setupError = null;
     try {
-      final pool = await _quizzes.getWordsForQuiz(deckId: deckId);
+      final pool = await _quizzes.getWordsForQuiz(
+        deckId: deckId,
+        groupName: groupName,
+        topic: topic,
+      );
       if (pool.isEmpty) {
         setupError = 'Chưa có từ nào để kiểm tra. Hãy thêm từ vựng trước.';
         _safeNotify();

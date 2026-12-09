@@ -94,14 +94,24 @@ class FakeStudyRepository implements StudyRepository {
 }
 
 class FakeQuizRepository implements QuizRepository {
-  FakeQuizRepository(this.words);
+  FakeQuizRepository(this.words, {this.decks});
 
   final FakeWordRepository words;
+
+  /// Danh sách bộ từ để lọc theo nhóm/chủ đề (tùy chọn).
+  final List<Deck> Function()? decks;
   final List<QuizResult> results = [];
 
   @override
-  Future<List<Word>> getWordsForQuiz({int? deckId}) async =>
-      words.items.where((w) => deckId == null || w.deckId == deckId).toList();
+  Future<List<Word>> getWordsForQuiz({int? deckId, String? groupName, String? topic}) async {
+    if (deckId != null) return words.items.where((w) => w.deckId == deckId).toList();
+    if (groupName == null) return words.items.toList();
+    final ids = {
+      for (final d in (decks?.call() ?? const <Deck>[]))
+        if (d.groupName == groupName && (topic == null || d.topic == topic)) d.id,
+    };
+    return words.items.where((w) => ids.contains(w.deckId)).toList();
+  }
 
   @override
   Future<void> saveResult(QuizResult result) async => results.insert(0, result);
@@ -174,6 +184,11 @@ class FakeReminderService implements ReminderService {
 
   @override
   Future<void> reschedule() async => rescheduleCount++;
+
+  final List<int> streakNotifications = [];
+
+  @override
+  Future<void> notifyStreak(int days) async => streakNotifications.add(days);
 }
 
 class FakeImageService implements ImageService {
@@ -208,7 +223,7 @@ class TestEnv {
   TestEnv({List<Deck>? decks, bool signedIn = true, this.authAvailable = true}) {
     deckRepository = FakeDeckRepository(words, decks: decks);
     studyRepository = FakeStudyRepository(words);
-    quizRepository = FakeQuizRepository(words);
+    quizRepository = FakeQuizRepository(words, decks: () => deckRepository.decks);
     auth = FakeAuthService(signedIn: signedIn, available: authAvailable);
   }
 

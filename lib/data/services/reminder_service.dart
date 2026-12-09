@@ -2,6 +2,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/utils/stats_calculator.dart';
+import '../../core/utils/streak.dart';
 import '../repositories/settings_repository.dart';
 import '../repositories/study_repository.dart';
 
@@ -13,6 +15,10 @@ abstract class ReminderService {
 
   /// Hủy và lên lịch lại các nhắc nhở theo cài đặt + số từ đến hạn hiện tại.
   Future<void> reschedule();
+
+  /// Báo ngay chuỗi [days] ngày học liên tiếp (khi vừa học xong bài đầu tiên trong ngày).
+  /// Chỉ hiện nếu người dùng bật "Nhắc giữ chuỗi ngày học".
+  Future<void> notifyStreak(int days);
 }
 
 /// Local Notification: nhắc học hằng ngày, nhắc khi có từ đến hạn, nhắc giữ streak.
@@ -26,6 +32,8 @@ class LocalReminderService implements ReminderService {
   static const int _streakHour = 21;
   static const int _idDaily = 1000;
   static const int _idStreak = 2000;
+  static const int _idLost = 3000;
+  static const int _idNow = 4000;
 
   final SettingsRepository _settings;
   final StudyRepository _study;
@@ -80,6 +88,10 @@ class LocalReminderService implements ReminderService {
 
       final now = DateTime.now();
       final studiedToday = await _study.countStudiedOn(now) > 0;
+      final daily = await _study.dailyWordCounts(
+        since: DateTime(now.year, now.month, now.day - 400),
+      );
+      final streak = StatsCalculator.streak(daily.keys.toSet(), now);
 
       for (var i = 0; i < _daysAhead; i++) {
         if (cfg.dailyEnabled || cfg.dueEnabled) {
@@ -113,15 +125,45 @@ class LocalReminderService implements ReminderService {
             await _schedule(
               _idStreak + i,
               at,
-              'Giữ chuỗi ngày học',
-              'Chỉ cần vài phút hôm nay để không mất streak!',
+              i == 0 && streak > 0 ? 'Chuỗi $streak ngày sắp mất' : 'Giữ chuỗi ngày học',
+              i == 0 && streak > 0
+                  ? 'Bạn chưa học hôm nay. Học ngay vài phút để giữ chuỗi $streak ngày liên tiếp!'
+                  : 'Chỉ cần vài phút hôm nay để giữ chuỗi ngày học liên tiếp!',
             );
           }
         }
       }
+
+      // Hôm nay không học thì sáng mai báo mất chuỗi. Học xong sẽ lên lịch lại nên thông báo này bị hủy.
+      if (cfg.streakEnabled && streak > 0 && !studiedToday) {
+        final lostAt = DateTime(now.year, now.month, now.day + 1, 8);
+        await _schedule(
+          _idLost,
+          lostAt,
+          'Bạn đã mất chuỗi $streak ngày',
+          'Đừng buồn, bắt đầu một chuỗi mới ngay hôm nay nhé!',
+        );
+      }
     } catch (_) {
       // Lỗi thông báo không được làm hỏng ứng dụng.
     }
+  }
+
+  @override
+  Future<void> notifyStreak(int days) async {
+    if (!_ready || days <= 0) return;
+    try {
+      final cfg = await _settings.getReminderConfig();
+      if (!cfg.streakEnabled) return;
+      await _plugin.show(
+        _idNow,
+        'Chuỗi $days ngày liên tiếp',
+        Streak.isMilestone(days)
+            ? 'Mốc $days ngày học liên tiếp! Bạn thật kiên trì, hãy giữ vững nhé.'
+            : 'Bạn đã học $days ngày liên tiếp. Mai nhớ học tiếp, bỏ lỡ một ngày là mất chuỗi.',
+        _details,
+      );
+    } catch (_) {}
   }
 
   Future<void> _schedule(int id, DateTime at, String title, String body) {

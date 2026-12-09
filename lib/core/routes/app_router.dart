@@ -8,7 +8,7 @@ import '../../presentation/screens/quiz/quiz_session_screen.dart';
 import '../../presentation/screens/settings/data_sources_screen.dart';
 import '../../presentation/screens/settings/profile_screen.dart';
 import '../../presentation/screens/splash/splash_screen.dart';
-import '../../presentation/screens/study/study_session_screen.dart';
+import '../../presentation/screens/study/flashcard_screen.dart';
 import '../../presentation/screens/words/word_form_screen.dart';
 import '../constants/app_constants.dart';
 import 'app_routes.dart';
@@ -38,8 +38,9 @@ class AppRouter {
           WordFormScreen(deck: args.deck, word: args.word),
           settings,
         );
-      case AppRoutes.studySession:
-        return _page(const StudySessionScreen(), settings);
+      case AppRoutes.flashcard:
+        final args = settings.arguments as FlashcardArgs;
+        return _page(FlashcardScreen(title: args.title, deck: args.deck), settings);
       case AppRoutes.quizSession:
         return _page(const QuizSessionScreen(), settings);
       case AppRoutes.profile:

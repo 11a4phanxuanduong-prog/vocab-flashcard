@@ -14,6 +14,7 @@ class DeckBackup {
         'color': deck.colorIndex,
         'language': deck.language,
         'group': deck.groupName,
+        'topic': deck.topic,
         'createdAt': deck.createdAt.millisecondsSinceEpoch,
         'words': [
           for (final w in words)
@@ -44,6 +45,7 @@ class DeckBackup {
       colorIndex: toInt(j['color']),
       language: (j['language'] as String?) ?? 'en-US',
       groupName: (j['group'] as String?) ?? '',
+      topic: (j['topic'] as String?) ?? '',
       createdAt: DateTime.fromMillisecondsSinceEpoch(
         toInt(j['createdAt'], DateTime.now().millisecondsSinceEpoch),
       ),

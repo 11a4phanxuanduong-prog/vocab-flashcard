@@ -7,7 +7,7 @@ class AppRoutes {
   static const String deckDetail = '/deck-detail';
   static const String deckForm = '/deck-form';
   static const String wordForm = '/word-form';
-  static const String studySession = '/study-session';
+  static const String flashcard = '/flashcard';
   static const String quizSession = '/quiz-session';
   static const String profile = '/profile';
   static const String dataSources = '/data-sources';

@@ -44,13 +44,18 @@ class DataSourcesScreen extends StatelessWidget {
                     'nguồn gốc WordNet 3.1 (Princeton), CMUdict (CMU), Wiktionary; đã chỉnh sửa.'),
                 text('Nghĩa tiếng Việt và câu ví dụ: do AI tạo, có đối chiếu với từ điển trên, chưa được con người kiểm duyệt đầy đủ.'),
               ]),
-              block('Từ vựng theo chủ đề', [
-                text('8 chủ đề nhỏ (Gia đình, Thức ăn, Du lịch...), 480 từ. 96 từ đầu (phiên âm UK, nghĩa, ví dụ) do AI soạn; '
-                    '384 từ bổ sung lấy dữ liệu từ danh sách Oxford 3000 ở trên (phiên âm kiểu Mỹ), '
-                    'chỉ việc xếp từ vào chủ đề là do AI. Chưa được con người kiểm duyệt.'),
-                text('Mỗi chủ đề nhỏ nằm trong nhóm lớn theo cấp độ, ví dụ "Từ vựng A1" > "Gia đình". '
-                    'Cấp độ của từng từ lấy từ danh sách Oxford 3000; từ không có trong danh sách '
-                    'nằm ở nhóm "Từ vựng mở rộng".'),
+              block('Chủ đề và bài học', [
+                text('Mọi từ được xếp vào một chủ đề và một bài khoảng 10 từ (cấp độ › chủ đề › bài). '
+                    'Trong cùng cấp và chủ đề, các từ xếp theo A-Z rồi chia đều thành các bài.'),
+                text('Chủ đề của từ được suy ra tự động từ nhóm nghĩa của nghĩa phổ biến nhất của từ trong '
+                    'WordNet 3.0 (Princeton University), ví dụ nhóm "người", "thức ăn", "động vật". '
+                    'Cách này có thể xếp sai với từ nhiều nghĩa. Từ loại tính từ, trạng từ và từ chức năng '
+                    'được xếp theo loại từ.'),
+                text('Tám chủ đề do bạn chọn từ trước (Con người & gia đình, Thức ăn & đồ uống, Du lịch, Công việc, '
+                    'Sức khỏe, Công nghệ, Trường học, Mua sắm) được giữ nguyên cho các từ đã được AI xếp vào đó.'),
+                text('15 từ ngoài Oxford 3000 (nhóm "Từ vựng mở rộng") do AI soạn, chưa được con người kiểm duyệt.'),
+                text('WordNet Release 3.0 © Princeton University. Giấy phép cho phép dùng, sao chép, sửa đổi và phân phối '
+                    'miễn phí với điều kiện giữ nguyên thông báo bản quyền (xem docs/WORDNET_LICENSE.txt trong mã nguồn).'),
               ]),
             ],
           ),

@@ -10,7 +10,7 @@ class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const String _dbName = 'vocab_flashcard.db';
-  static const int _dbVersion = 3;
+  static const int _dbVersion = 4;
 
   static const String tableDecks = 'decks';
   static const String tableWords = 'words';
@@ -41,6 +41,7 @@ class DatabaseHelper {
         color INTEGER NOT NULL DEFAULT 0,
         language TEXT NOT NULL DEFAULT 'en-US',
         group_name TEXT NOT NULL DEFAULT '',
+        topic TEXT NOT NULL DEFAULT '',
         created_at INTEGER NOT NULL
       )
     ''');
@@ -88,6 +89,12 @@ class DatabaseHelper {
           whereArgs: ['Oxford 3000 - $level'],
         );
       }
+    }
+    if (oldVersion < 4) {
+      // Chủ đề nhỏ cho bộ từ (phiên bản 4): nhóm › chủ đề › bài.
+      await db.execute(
+        "ALTER TABLE $tableDecks ADD COLUMN topic TEXT NOT NULL DEFAULT ''",
+      );
     }
   }
 

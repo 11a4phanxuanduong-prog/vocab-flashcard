@@ -9,14 +9,25 @@ import '../../data/repositories/deck_repository.dart';
 import '../../data/repositories/word_repository.dart';
 import 'progress_tracker.dart';
 
-/// Một nhóm lớn (ví dụ "Từ vựng A1") chứa nhiều bộ từ theo chủ đề nhỏ.
-class DeckGroup {
-  const DeckGroup(this.name, this.decks);
+/// Một chủ đề nhỏ (ví dụ "Con người & gia đình") gồm các bài học ("Bài 1", "Bài 2"...).
+class DeckTopic {
+  const DeckTopic(this.name, this.decks);
 
   final String name;
   final List<Deck> decks;
 
   int get wordCount => decks.fold(0, (s, d) => s + d.wordCount);
+}
+
+/// Một nhóm lớn (ví dụ "Từ vựng A1") gồm nhiều chủ đề.
+class DeckGroup {
+  const DeckGroup(this.name, this.topics);
+
+  final String name;
+  final List<DeckTopic> topics;
+
+  List<Deck> get decks => [for (final t in topics) ...t.decks];
+  int get wordCount => topics.fold(0, (s, t) => s + t.wordCount);
 }
 
 /// Trạng thái danh sách bộ từ + tìm kiếm (theo tên bộ và theo từ vựng).
@@ -52,8 +63,8 @@ class DeckProvider extends ChangeNotifier {
         .toList();
   }
 
-  /// Các nhóm lớn (theo thứ tự A1 → B2, rồi mở rộng, rồi nhóm khác) kèm bộ nhỏ bên trong.
-  /// Bộ chưa thuộc nhóm nào không có trong kết quả này, xem [ungroupedDecks].
+  /// Các nhóm lớn (theo thứ tự A1 → B2, rồi mở rộng, rồi nhóm khác), mỗi nhóm chia theo chủ đề,
+  /// mỗi chủ đề gồm các bài theo thứ tự nạp. Bộ chưa thuộc nhóm nào xem [ungroupedDecks].
   List<DeckGroup> get groups {
     final byGroup = <String, List<Deck>>{};
     for (final d in decks) {
@@ -71,13 +82,20 @@ class DeckProvider extends ChangeNotifier {
         final c = rank(a).compareTo(rank(b));
         return c != 0 ? c : a.compareTo(b);
       });
+
     return [
       for (final n in names)
-        DeckGroup(
-          n,
-          byGroup[n]!..sort((a, b) => (a.id ?? 0).compareTo(b.id ?? 0)),
-        ),
+        DeckGroup(n, _topicsOf(byGroup[n]!)),
     ];
+  }
+
+  static List<DeckTopic> _topicsOf(List<Deck> decks) {
+    final sorted = [...decks]..sort((a, b) => (a.id ?? 0).compareTo(b.id ?? 0));
+    final byTopic = <String, List<Deck>>{};
+    for (final d in sorted) {
+      byTopic.putIfAbsent(d.topic, () => []).add(d);
+    }
+    return [for (final e in byTopic.entries) DeckTopic(e.key, e.value)];
   }
 
   List<Deck> get ungroupedDecks =>

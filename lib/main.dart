@@ -16,7 +16,6 @@ import 'data/services/auth_service.dart';
 import 'data/services/cloud_sync_service.dart';
 import 'data/services/image_service.dart';
 import 'data/services/oxford_importer.dart';
-import 'data/services/topic_importer.dart';
 import 'data/services/reminder_service.dart';
 import 'data/services/tts_service.dart';
 import 'firebase_options.dart';
@@ -52,9 +51,6 @@ Future<void> main() async {
   final initialImport = () async {
     try {
       await oxfordImporter.importIfFirstRun();
-    } catch (_) {}
-    try {
-      await TopicImporter(SqliteImportRepository(db)).importIfFirstRun();
     } catch (_) {}
   }();
 

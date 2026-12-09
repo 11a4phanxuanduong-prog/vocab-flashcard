@@ -7,7 +7,10 @@ import '../../../core/routes/route_args.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/deck.dart';
 import '../../../data/models/word.dart';
+import '../../../core/utils/streak.dart';
 import '../../providers/deck_provider.dart';
+import '../../providers/stats_provider.dart';
+import '../../providers/study_provider.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/feature_placeholder.dart';
 import '../../widgets/search_field.dart';
@@ -89,6 +92,8 @@ class _Content extends StatelessWidget {
       );
     }
 
+    final searching = provider.query.trim().isNotEmpty;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppConstants.pagePadding,
@@ -97,12 +102,9 @@ class _Content extends StatelessWidget {
         88, // chừa chỗ cho nút nổi
       ),
       children: [
+        if (!searching) ...const [_StreakBanner(), _DueCard()],
         for (final deck in provider.ungroupedDecks) _DeckCard(deck: deck),
-        for (final g in provider.groups)
-          _GroupTile(
-            group: g,
-            initiallyExpanded: provider.query.trim().isNotEmpty,
-          ),
+        for (final g in provider.groups) _GroupTile(group: g, expanded: searching),
         if (words.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text('Từ vựng khớp', style: Theme.of(context).textTheme.titleMedium),
@@ -114,30 +116,129 @@ class _Content extends StatelessWidget {
   }
 }
 
-/// Nhóm lớn (ví dụ "Từ vựng A1") gập/mở được, bên trong là các chủ đề nhỏ.
-class _GroupTile extends StatelessWidget {
-  const _GroupTile({required this.group, required this.initiallyExpanded});
-
-  final DeckGroup group;
-  final bool initiallyExpanded;
+/// Banner chuỗi ngày học liên tiếp ở đầu màn hình.
+class _StreakBanner extends StatelessWidget {
+  const _StreakBanner();
 
   @override
   Widget build(BuildContext context) {
+    final stats = context.watch<StatsProvider>();
+    final theme = Theme.of(context);
+    final days = stats.streak;
+    final active = days > 0;
+
+    return Card(
+      color: active ? Colors.deepOrange.withValues(alpha: 0.12) : null,
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(
+          Icons.local_fire_department,
+          size: 36,
+          color: active ? Colors.deepOrange : theme.colorScheme.outline,
+        ),
+        title: Text(active ? 'Chuỗi $days ngày liên tiếp' : 'Chưa có chuỗi ngày học'),
+        subtitle: Text(Streak.bannerText(days, studiedToday: stats.studiedToday)),
+      ),
+    );
+  }
+}
+
+/// Thẻ "Ôn hôm nay": các từ đã đến hạn ôn theo SM-2.
+class _DueCard extends StatelessWidget {
+  const _DueCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final due = context.watch<StudyProvider>().dueCount;
+    if (due <= 0) return const SizedBox.shrink();
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: const CircleAvatar(child: Icon(Icons.replay)),
+        title: const Text('Ôn hôm nay'),
+        subtitle: Text('$due từ đến hạn ôn'),
+        trailing: FilledButton(
+          onPressed: () => Navigator.of(context).pushNamed(
+            AppRoutes.flashcard,
+            arguments: const FlashcardArgs(title: 'Ôn hôm nay'),
+          ),
+          child: const Text('Ôn ngay'),
+        ),
+      ),
+    );
+  }
+}
+
+/// Nhóm lớn (ví dụ "Từ vựng A1") gập/mở được; bên trong là các chủ đề, mỗi chủ đề gồm các bài.
+class _GroupTile extends StatelessWidget {
+  const _GroupTile({required this.group, required this.expanded});
+
+  final DeckGroup group;
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final lessons = group.decks.length;
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         // Khóa theo trạng thái tìm kiếm để nhóm tự mở khi có kết quả khớp.
-        key: PageStorageKey('${group.name}|$initiallyExpanded'),
-        initiallyExpanded: initiallyExpanded,
+        key: PageStorageKey('${group.name}|$expanded'),
+        initiallyExpanded: expanded,
         shape: const Border(),
         collapsedShape: const Border(),
         leading: const CircleAvatar(child: Icon(Icons.folder_outlined)),
         title: Text(group.name),
-        subtitle: Text('${group.decks.length} chủ đề • ${group.wordCount} từ'),
-        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-        children: [for (final d in group.decks) _DeckCard(deck: d)],
+        subtitle: Text('${group.topics.length} chủ đề • $lessons bài • ${group.wordCount} từ'),
+        childrenPadding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+        children: [
+          for (final t in group.topics)
+            _TopicTile(topic: t, groupName: group.name, expanded: expanded),
+        ],
       ),
+    );
+  }
+}
+
+class _TopicTile extends StatelessWidget {
+  const _TopicTile({required this.topic, required this.groupName, required this.expanded});
+
+  final DeckTopic topic;
+  final String groupName;
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    // Bộ do người dùng tạo trong nhóm cũ (không có chủ đề) hiện thẳng như các bài.
+    final title = topic.name.isEmpty ? 'Bộ từ' : topic.name;
+    return ExpansionTile(
+      key: PageStorageKey('$groupName|${topic.name}|$expanded'),
+      initiallyExpanded: expanded,
+      shape: const Border(),
+      collapsedShape: const Border(),
+      title: Text(title),
+      subtitle: Text('${topic.decks.length} bài • ${topic.wordCount} từ'),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      expandedAlignment: Alignment.centerLeft,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final d in topic.decks)
+              ActionChip(
+                avatar: const Icon(Icons.style, size: 18),
+                label: Text('${d.name} · ${d.wordCount} từ'),
+                onPressed: () => Navigator.of(context).pushNamed(
+                  AppRoutes.flashcard,
+                  arguments: FlashcardArgs(title: d.title, deck: d),
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -155,8 +256,8 @@ class _DeckCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         onTap: () => Navigator.of(context).pushNamed(
-          AppRoutes.deckDetail,
-          arguments: DeckDetailArgs(deck),
+          AppRoutes.flashcard,
+          arguments: FlashcardArgs(title: deck.title, deck: deck),
         ),
         leading: CircleAvatar(
           backgroundColor: color,
@@ -175,6 +276,7 @@ class _DeckCard extends StatelessWidget {
         trailing: PopupMenuButton<String>(
           onSelected: (value) => _onMenu(context, value),
           itemBuilder: (_) => const [
+            PopupMenuItem(value: 'words', child: Text('Xem và sửa danh sách từ')),
             PopupMenuItem(value: 'edit', child: Text('Sửa')),
             PopupMenuItem(value: 'delete', child: Text('Xóa')),
           ],
@@ -186,6 +288,14 @@ class _DeckCard extends StatelessWidget {
   Future<void> _onMenu(BuildContext context, String value) async {
     final provider = context.read<DeckProvider>();
     final messenger = ScaffoldMessenger.of(context);
+
+    if (value == 'words') {
+      Navigator.of(context).pushNamed(
+        AppRoutes.deckDetail,
+        arguments: DeckDetailArgs(deck),
+      );
+      return;
+    }
 
     if (value == 'edit') {
       Navigator.of(context).pushNamed(

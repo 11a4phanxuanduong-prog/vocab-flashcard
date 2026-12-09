@@ -151,8 +151,11 @@ class _ReminderSection extends StatelessWidget {
             onChanged: (v) => apply(cfg.copyWith(dueEnabled: v)),
           ),
           SwitchListTile(
-            title: const Text('Nhắc giữ chuỗi ngày học'),
-            subtitle: const Text('Lúc 21:00 nếu hôm nay bạn chưa học'),
+            title: const Text('Thông báo chuỗi ngày học'),
+            subtitle: const Text(
+              'Báo chuỗi ngày liên tiếp khi học xong, nhắc lúc 21:00 nếu hôm nay chưa học '
+              'và báo khi mất chuỗi',
+            ),
             value: cfg.streakEnabled,
             onChanged: (v) => apply(cfg.copyWith(streakEnabled: v)),
           ),
@@ -315,7 +318,7 @@ class _DataSectionState extends State<_DataSection> {
             leading: const Icon(Icons.library_add_outlined),
             title: const Text('Nạp bộ từ Oxford 3000'),
             subtitle: const Text(
-              'Thêm 4 bộ từ theo cấp A1–B2 (bộ nào đã có sẽ được bỏ qua)',
+              'Thêm lại các bài học theo cấp A1–B2 (bài nào đã có sẽ được bỏ qua)',
             ),
             enabled: !_busy,
             onTap: _import,

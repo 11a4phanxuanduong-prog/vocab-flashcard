@@ -33,7 +33,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final quiz = context.watch<QuizProvider>();
-    final decks = context.watch<DeckProvider>().decks;
+    final deckProvider = context.watch<DeckProvider>();
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -45,25 +45,9 @@ class _QuizScreenState extends State<QuizScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppConstants.pagePadding),
             children: [
-              Text('Bộ từ', style: theme.textTheme.titleSmall),
+              Text('Phạm vi', style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  ChoiceChip(
-                    label: const Text('Tất cả'),
-                    selected: quiz.deckId == null,
-                    onSelected: (_) => quiz.setDeck(null, 'Tất cả bộ từ'),
-                  ),
-                  for (final d in decks)
-                    ChoiceChip(
-                      label: Text(d.fullName),
-                      selected: quiz.deckId == d.id,
-                      onSelected: (_) => quiz.setDeck(d.id, d.fullName),
-                    ),
-                ],
-              ),
+              _ScopePicker(quiz: quiz, deckProvider: deckProvider),
               const SizedBox(height: 20),
               Text('Dạng câu hỏi', style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
@@ -163,6 +147,98 @@ class _HistoryTile extends StatelessWidget {
           'Đúng ${result.correct}/${result.total} • ${formatDateTime(result.takenAt)}',
         ),
       ),
+    );
+  }
+}
+
+
+/// Chọn phạm vi ra đề: tất cả, một nhóm cấp độ (kèm chủ đề) hoặc một bộ của người dùng.
+class _ScopePicker extends StatefulWidget {
+  const _ScopePicker({required this.quiz, required this.deckProvider});
+
+  final QuizProvider quiz;
+  final DeckProvider deckProvider;
+
+  @override
+  State<_ScopePicker> createState() => _ScopePickerState();
+}
+
+class _ScopePickerState extends State<_ScopePicker> {
+  bool _mine = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final quiz = widget.quiz;
+    final groups = widget.deckProvider.groups;
+    final mine = widget.deckProvider.ungroupedDecks;
+    final selectedGroup = groups.where((g) => g.name == quiz.groupName).firstOrNull;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ChoiceChip(
+              label: const Text('Tất cả'),
+              selected: !_mine && quiz.deckId == null && quiz.groupName == null,
+              onSelected: (_) {
+                setState(() => _mine = false);
+                quiz.setDeck(null, 'Tất cả bộ từ');
+              },
+            ),
+            for (final g in groups)
+              ChoiceChip(
+                label: Text(g.name),
+                selected: !_mine && quiz.groupName == g.name,
+                onSelected: (_) {
+                  setState(() => _mine = false);
+                  quiz.setGroup(g.name);
+                },
+              ),
+            if (mine.isNotEmpty)
+              ChoiceChip(
+                label: const Text('Bộ của tôi'),
+                selected: _mine,
+                onSelected: (_) => setState(() => _mine = true),
+              ),
+          ],
+        ),
+        if (selectedGroup != null) ...[
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            initialValue: quiz.topic ?? '',
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Chủ đề',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+            items: [
+              const DropdownMenuItem(value: '', child: Text('Tất cả chủ đề')),
+              for (final t in selectedGroup.topics)
+                if (t.name.isNotEmpty) DropdownMenuItem(value: t.name, child: Text(t.name)),
+            ],
+            onChanged: (v) => quiz.setGroup(selectedGroup.name, topicName: v),
+          ),
+        ],
+        if (_mine) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final d in mine)
+                ChoiceChip(
+                  label: Text(d.name),
+                  selected: quiz.deckId == d.id,
+                  onSelected: (_) => quiz.setDeck(d.id, d.name),
+                ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }
