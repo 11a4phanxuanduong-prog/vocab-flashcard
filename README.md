@@ -6,15 +6,15 @@
 
 ## Ảnh chụp màn hình
 
-Ảnh chụp trên máy ảo Android (Pixel 9).
+Ảnh chụp trên máy ảo Android (Pixel 9); thông tin tài khoản đã được che.
 
-| Đăng nhập Google | Bộ từ theo nhóm cấp độ | Nhóm mở ra các chủ đề |
+| **Trang chủ** | **Học: nhóm cấp độ** | **Nhóm mở ra các chủ đề** |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/01-dang-nhap.png" width="220" alt="Màn hình đăng nhập Google"> | <img src="docs/screenshots/02-bo-tu-nhom.png" width="220" alt="Màn Bộ từ: banner chuỗi, thẻ ôn hôm nay và các nhóm Từ vựng A1 đến B2"> | <img src="docs/screenshots/03-nhom-mo-rong.png" width="220" alt="Nhóm Từ vựng A1 mở ra các chủ đề"> |
-| **Chủ đề chia thành các bài** | **Flashcard: mặt trước** | **Flashcard: mặt sau, chấm mức nhớ** |
-| <img src="docs/screenshots/04-chu-de-va-bai.png" width="220" alt="Chủ đề Con người và gia đình có Bài 1 đến Bài 4"> | <img src="docs/screenshots/05-flashcard-mat-truoc.png" width="220" alt="Thẻ flashcard mặt trước với từ và phiên âm"> | <img src="docs/screenshots/06-flashcard-mat-sau.png" width="220" alt="Thẻ flashcard mặt sau với nghĩa, ví dụ và nút Quên Khó Tốt Dễ"> |
-| **Quiz** | **Thống kê học tập** | **Cài đặt** |
-| <img src="docs/screenshots/07-quiz.png" width="220" alt="Màn Quiz chọn phạm vi cấp độ, dạng câu hỏi, số câu"> | <img src="docs/screenshots/08-thong-ke.png" width="220" alt="Thống kê: chuỗi ngày, mục tiêu hôm nay, biểu đồ"> | <img src="docs/screenshots/09-cai-dat.png" width="220" alt="Cài đặt: giao diện, nhắc học, thông báo chuỗi ngày học"> |
+| <img src="docs/screenshots/01-trang-chu.png" width="220" alt="Trang chủ: thẻ chuỗi ngày, mục tiêu và tiếp tục học"> | <img src="docs/screenshots/02-hoc.png" width="220" alt="Tab Học: Ôn tập, Quiz và các nhóm Từ vựng A1 đến B2"> | <img src="docs/screenshots/03-nhom-mo-rong.png" width="220" alt="Nhóm Từ vựng A1 mở ra các chủ đề"> |
+| **Chủ đề chia thành các bài** | **Flashcard: mặt trước** | **Flashcard: mặt sau** |
+| <img src="docs/screenshots/04-chu-de-va-bai.png" width="220" alt="Chủ đề Chuyển động và di chuyển có Bài 1, Bài 2"> | <img src="docs/screenshots/05-flashcard-mat-truoc.png" width="220" alt="Thẻ flashcard mặt trước với từ và phiên âm"> | <img src="docs/screenshots/06-flashcard-mat-sau.png" width="220" alt="Thẻ flashcard mặt sau với nghĩa và hai nút Cần luyện thêm, Đã biết"> |
+| **Quiz** | **Thống kê** | **Cài đặt** |
+| <img src="docs/screenshots/07-quiz.png" width="220" alt="Màn Kiểm tra với 5 dạng câu hỏi"> | <img src="docs/screenshots/08-thong-ke.png" width="220" alt="Thống kê chuỗi ngày và số từ đã học"> | <img src="docs/screenshots/09-cai-dat.png" width="220" alt="Cài đặt ngôn ngữ, màu chủ đề và chế độ sáng tối"> |
 
 ## Chức năng
 
