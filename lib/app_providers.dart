@@ -14,6 +14,7 @@ import 'data/services/reminder_service.dart';
 import 'data/services/tts_service.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/deck_provider.dart';
+import 'presentation/providers/locale_provider.dart';
 import 'presentation/providers/progress_tracker.dart';
 import 'presentation/providers/quiz_provider.dart';
 import 'presentation/providers/settings_provider.dart';
@@ -58,6 +59,7 @@ List<SingleChildWidget> buildAppProviders({
   Future<void>? initialImport,
 }) {
   final tracker = ProgressTracker();
+  final locale = LocaleProvider(deps.settingsRepository)..load();
 
   final settings = SettingsProvider(deps.settingsRepository, deps.reminderService)
     ..load();
@@ -100,6 +102,7 @@ List<SingleChildWidget> buildAppProviders({
 
   return [
     ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
+    ChangeNotifierProvider<LocaleProvider>.value(value: locale),
     ChangeNotifierProvider<ProgressTracker>.value(value: tracker),
     ChangeNotifierProvider<SettingsProvider>.value(value: settings),
     ChangeNotifierProvider<DeckProvider>.value(value: decks),
@@ -108,6 +111,7 @@ List<SingleChildWidget> buildAppProviders({
     ChangeNotifierProvider<StatsProvider>.value(value: stats),
     ChangeNotifierProvider<AuthProvider>.value(value: auth),
     ChangeNotifierProvider<SyncProvider>.value(value: sync),
+    Provider<SettingsRepository>.value(value: deps.settingsRepository),
     Provider<DeckRepository>.value(value: deps.deckRepository),
     Provider<StudyRepository>.value(value: deps.studyRepository),
     Provider<ReminderService>.value(value: deps.reminderService),

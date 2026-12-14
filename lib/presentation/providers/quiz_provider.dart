@@ -121,8 +121,9 @@ class QuizProvider extends ChangeNotifier {
         _safeNotify();
         return false;
       }
-      final needsChoices =
-          mode == QuizMode.chooseMeaning || mode == QuizMode.chooseWord;
+      final needsChoices = mode == QuizMode.chooseMeaning ||
+          mode == QuizMode.chooseWord ||
+          mode == QuizMode.matching;
       if (needsChoices && pool.length < QuizBuilder.minWordsForChoices) {
         setupError =
             'Dạng trắc nghiệm cần ít nhất ${QuizBuilder.minWordsForChoices} từ. '
@@ -170,6 +171,32 @@ class QuizProvider extends ChangeNotifier {
       );
     } catch (_) {
       // Không chặn người dùng nếu lưu lịch sử lỗi.
+    }
+  }
+
+  /// Dạng ghép cặp: chấm cả bảng. [perfect] là true nếu ghép đúng hết, không sai lần nào.
+  Future<void> submitMatching({required bool perfect}) async {
+    final q = current;
+    if (q == null || isAnswered) return;
+
+    _answers.add(QuizAnswerRecord(
+      question: q,
+      given: perfect ? 'matched' : 'mistakes',
+      isCorrect: perfect,
+    ));
+    _safeNotify();
+
+    final now = _clock();
+    final rating = perfect ? ReviewRating.good : ReviewRating.forgot;
+    for (final w in q.pairs) {
+      try {
+        await _study.applyReview(
+          Sm2.apply(w, rating, now),
+          rating: rating,
+          source: 'quiz',
+          at: now,
+        );
+      } catch (_) {}
     }
   }
 

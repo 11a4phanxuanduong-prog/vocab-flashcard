@@ -7,9 +7,8 @@ import '../../../core/routes/route_args.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/deck.dart';
 import '../../../data/models/word.dart';
-import '../../../core/utils/streak.dart';
 import '../../providers/deck_provider.dart';
-import '../../providers/stats_provider.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/study_provider.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/feature_placeholder.dart';
@@ -23,23 +22,35 @@ class DecksScreen extends StatelessWidget {
     final provider = context.watch<DeckProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Bộ từ vựng')),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppConstants.pagePadding,
-              8,
-              AppConstants.pagePadding,
-              8,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  context.tr('Học', 'Learn'),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 28),
+                ),
+              ),
             ),
-            child: SearchField(
-              hint: 'Tìm bộ từ hoặc từ vựng...',
-              onChanged: provider.setQuery,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppConstants.pagePadding,
+                8,
+                AppConstants.pagePadding,
+                8,
+              ),
+              child: SearchField(
+                hint: context.tr('Tìm bộ từ hoặc từ vựng...', 'Search decks or words...'),
+                onChanged: provider.setQuery,
+              ),
             ),
-          ),
-          Expanded(child: _Content(provider: provider)),
-        ],
+            Expanded(child: _Content(provider: provider)),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.of(context).pushNamed(
@@ -47,7 +58,7 @@ class DecksScreen extends StatelessWidget {
           arguments: const DeckFormArgs(),
         ),
         icon: const Icon(Icons.add),
-        label: const Text('Thêm bộ từ'),
+        label: Text(context.tr('Thêm bộ từ', 'New deck')),
       ),
     );
   }
@@ -102,7 +113,7 @@ class _Content extends StatelessWidget {
         88, // chừa chỗ cho nút nổi
       ),
       children: [
-        if (!searching) ...const [_StreakBanner(), _DueCard()],
+        if (!searching) const _ActionCards(),
         for (final deck in provider.ungroupedDecks) _DeckCard(deck: deck),
         for (final g in provider.groups) _GroupTile(group: g, expanded: searching),
         if (words.isNotEmpty) ...[
@@ -116,54 +127,93 @@ class _Content extends StatelessWidget {
   }
 }
 
-/// Banner chuỗi ngày học liên tiếp ở đầu màn hình.
-class _StreakBanner extends StatelessWidget {
-  const _StreakBanner();
+/// Hai lối tắt đầu màn Học: Ôn tập (từ đến hạn) và Quiz.
+class _ActionCards extends StatelessWidget {
+  const _ActionCards();
 
   @override
   Widget build(BuildContext context) {
-    final stats = context.watch<StatsProvider>();
-    final theme = Theme.of(context);
-    final days = stats.streak;
-    final active = days > 0;
-
-    return Card(
-      color: active ? Colors.deepOrange.withValues(alpha: 0.12) : null,
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: Icon(
-          Icons.local_fire_department,
-          size: 36,
-          color: active ? Colors.deepOrange : theme.colorScheme.outline,
-        ),
-        title: Text(active ? 'Chuỗi $days ngày liên tiếp' : 'Chưa có chuỗi ngày học'),
-        subtitle: Text(Streak.bannerText(days, studiedToday: stats.studiedToday)),
+    final due = context.watch<StudyProvider>().dueCount;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, top: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: _ActionCard(
+              icon: Icons.replay_rounded,
+              title: context.tr('Ôn tập', 'Review'),
+              subtitle: context.tr('$due từ đến hạn', '$due words due'),
+              onTap: () => Navigator.of(context).pushNamed(AppRoutes.review),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _ActionCard(
+              icon: Icons.quiz_outlined,
+              title: 'Quiz',
+              subtitle: context.tr('Kiểm tra nhanh', 'Quick test'),
+              onTap: () => Navigator.of(context).pushNamed(AppRoutes.quiz),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Thẻ "Ôn hôm nay": các từ đã đến hạn ôn theo SM-2.
-class _DueCard extends StatelessWidget {
-  const _DueCard();
+class _ActionCard extends StatelessWidget {
+  const _ActionCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final due = context.watch<StudyProvider>().dueCount;
-    if (due <= 0) return const SizedBox.shrink();
-
+    final theme = Theme.of(context);
     return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.replay)),
-        title: const Text('Ôn hôm nay'),
-        subtitle: Text('$due từ đến hạn ôn'),
-        trailing: FilledButton(
-          onPressed: () => Navigator.of(context).pushNamed(
-            AppRoutes.flashcard,
-            arguments: const FlashcardArgs(title: 'Ôn hôm nay'),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: theme.colorScheme.primary, size: 21),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleMedium?.copyWith(fontSize: 15)),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          child: const Text('Ôn ngay'),
         ),
       ),
     );

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/routes/app_routes.dart';
-import '../../../core/routes/route_args.dart';
 import '../../../core/utils/sm2.dart';
 import '../../../core/utils/streak.dart';
 import '../../../data/models/deck.dart';
@@ -13,13 +11,15 @@ import '../../../data/repositories/word_repository.dart';
 import '../../../data/services/reminder_service.dart';
 import '../../../data/services/tts_service.dart';
 import '../../providers/flashcard_session.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/progress_tracker.dart';
 import '../../providers/stats_provider.dart';
 import '../../widgets/flip_card.dart';
+import '../words/word_details_screen.dart';
 
-/// Học một bài bằng flashcard: lật thẻ, nghe phát âm, đi tới/lui, chấm mức nhớ (SM-2).
+/// Học một bài bằng flashcard: lật thẻ, nghe phát âm, chấm "Cần luyện thêm" / "Đã biết" (SM-2).
 ///
-/// Nếu [deck] là null thì đây là phiên "Ôn hôm nay" gồm các từ đã đến hạn ôn.
+/// Nếu [deck] là null thì đây là phiên "Ôn tập" gồm các từ đã đến hạn ôn.
 class FlashcardScreen extends StatefulWidget {
   const FlashcardScreen({super.key, required this.title, this.deck});
 
@@ -71,7 +71,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         );
       });
     } catch (_) {
-      if (mounted) setState(() => _loadError = 'Không tải được thẻ. Vui lòng thử lại.');
+      if (!mounted) return;
+      setState(() => _loadError = context.tr(
+            'Không tải được thẻ. Vui lòng thử lại.',
+            'Could not load the cards. Please try again.',
+          ));
     }
   }
 
@@ -88,17 +92,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
 
   String get _language => widget.deck?.language ?? 'en-GB';
 
-  Future<void> _rate(FlashcardSession s, int rating) async {
-    final ok = await s.rate(rating);
-    if (!ok || !mounted) return;
-    if (s.isLast) {
-      await _complete(s);
-    } else {
-      s.next();
+  /// Chấm thẻ hiện tại (nếu chưa chấm) rồi sang thẻ kế; thẻ cuối thì kết thúc bài.
+  Future<void> _answer(FlashcardSession s, int rating) async {
+    if (s.currentRating == null) {
+      final ok = await s.rate(rating);
+      if (!ok || !mounted) return;
     }
-  }
-
-  Future<void> _next(FlashcardSession s) async {
     if (s.isLast) {
       await _complete(s);
     } else {
@@ -122,7 +121,6 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     await showDialog<void>(
       context: context,
       builder: (c) => _CompleteDialog(
-        opened: s.openedCount,
         total: s.total,
         counts: s.ratingCounts,
         rated: s.ratedCount,
@@ -134,76 +132,33 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     Navigator.of(context).pop();
   }
 
-  void _openList() {
-    final deck = widget.deck;
-    if (deck == null) return;
-    Navigator.of(context).pushNamed(AppRoutes.deckDetail, arguments: DeckDetailArgs(deck));
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final s = _session;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Đóng',
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(widget.title, maxLines: 1, style: theme.textTheme.titleMedium),
-        ),
-        centerTitle: true,
-        actions: s == null || s.isEmpty
-            ? null
-            : [
-                ListenableBuilder(
-                  listenable: s,
-                  builder: (context, _) => IconButton(
-                    tooltip: 'Đánh dấu từ này',
-                    icon: Icon(
-                      s.current!.isFavorite ? Icons.bookmark : Icons.bookmark_border,
-                      color: s.current!.isFavorite ? theme.colorScheme.primary : null,
-                    ),
-                    onPressed: s.toggleFavorite,
-                  ),
-                ),
-                PopupMenuButton<String>(
-                  onSelected: (v) {
-                    switch (v) {
-                      case 'list':
-                        _openList();
-                      case 'shuffle':
-                        s.shuffle();
-                      case 'restart':
-                        s.restart();
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    if (widget.deck != null)
-                      const PopupMenuItem(value: 'list', child: Text('Xem và sửa danh sách từ')),
-                    const PopupMenuItem(value: 'shuffle', child: Text('Xáo trộn thẻ')),
-                    const PopupMenuItem(value: 'restart', child: Text('Về thẻ đầu tiên')),
-                  ],
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppConstants.maxContentWidth),
+            child: Column(
+              children: [
+                const _TopBar(),
+                Expanded(
+                  child: _loadError != null
+                      ? Center(child: Text(_loadError!))
+                      : s == null
+                          ? const Center(child: CircularProgressIndicator())
+                          : s.isEmpty
+                              ? _Empty(isReview: widget.deck == null)
+                              : ListenableBuilder(
+                                  listenable: s,
+                                  builder: (context, _) => _body(context, s),
+                                ),
                 ),
               ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppConstants.maxContentWidth),
-          child: _loadError != null
-              ? Center(child: Text(_loadError!))
-              : s == null
-                  ? const Center(child: CircularProgressIndicator())
-                  : s.isEmpty
-                      ? _Empty(isReview: widget.deck == null)
-                      : ListenableBuilder(
-                          listenable: s,
-                          builder: (context, _) => _body(context, s),
-                        ),
+            ),
+          ),
         ),
       ),
     );
@@ -211,91 +166,346 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
 
   Widget _body(BuildContext context, FlashcardSession s) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final word = s.current!;
+    final topic = (widget.deck?.topic.isNotEmpty ?? false)
+        ? widget.deck!.topic
+        : widget.title;
+    final left = s.total - s.ratedCount;
+
+    void speak() => _tts.speak(word.word, language: _language);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
       child: Column(
         children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Stack(
-                children: [
-                  // Lớp thẻ phía sau ló ra ở dưới, như ảnh mẫu.
-                  Positioned.fill(
-                    top: 14,
-                    left: 28,
-                    right: 28,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(28),
-                      ),
-                    ),
-                  ),
-                  Positioned.fill(
-                    bottom: 14,
-                    child: FlipCard(
-                      showBack: s.flipped,
-                      onTap: s.flip,
-                      front: _CardFace(
-                        counter: '${s.index + 1}/${s.total}',
-                        onSpeak: () => _tts.speak(word.word, language: _language),
-                        child: _front(theme, word),
-                      ),
-                      back: _CardFace(
-                        counter: '${s.index + 1}/${s.total}',
-                        onSpeak: () => _tts.speak(word.word, language: _language),
-                        child: _back(theme, word),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Text(
-            'Đã mở ${s.openedCount}/${s.total} thẻ',
-            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 12),
-          if (s.flipped && s.currentRating == null)
-            _RatingRow(session: s, onRate: (r) => _rate(s, r))
-          else
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-                onPressed: s.flip,
-                icon: const Icon(Icons.flip),
-                label: Text(
-                  s.currentRating != null && s.flipped
-                      ? 'Đã chấm: ${ReviewRating.label(s.currentRating!)}. Lật lại'
-                      : 'Lật thẻ',
-                ),
-              ),
-            ),
-          if (s.error != null) ...[
-            const SizedBox(height: 6),
-            Text(s.error!, style: TextStyle(color: theme.colorScheme.error)),
-          ],
-          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                  onPressed: s.isFirst ? null : s.previous,
-                  child: const Text('Trước'),
+                child: Text(
+                  topic.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.4,
+                    color: scheme.primary,
+                  ),
+                ),
+              ),
+              Text(
+                '${(s.index + 1).toString().padLeft(2, '0')} / ${s.total.toString().padLeft(2, '0')}',
+                style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: (s.index + 1) / s.total,
+              minHeight: 6,
+              backgroundColor: scheme.primaryContainer,
+              valueColor: AlwaysStoppedAnimation(scheme.primary),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Expanded(
+            child: GestureDetector(
+              onHorizontalDragEnd: (d) {
+                final v = d.primaryVelocity ?? 0;
+                if (v < -300 && !s.isLast) s.next();
+                if (v > 300 && !s.isFirst) s.previous();
+              },
+              child: FlipCard(
+                showBack: s.flipped,
+                onTap: s.flip,
+                front: _CardFace(
+                  label: context.tr(
+                    'TỪ ${(s.index + 1).toString().padLeft(2, '0')}',
+                    'WORD ${(s.index + 1).toString().padLeft(2, '0')}',
+                  ),
+                  favorite: word.isFavorite,
+                  onFavorite: s.toggleFavorite,
+                  footer: context.tr('Chạm vào thẻ để xem nghĩa', 'Tap card to reveal meaning'),
+                  child: _front(theme, word, speak),
+                ),
+                back: _CardFace(
+                  label: context.tr('NGHĨA', 'MEANING'),
+                  favorite: word.isFavorite,
+                  onFavorite: s.toggleFavorite,
+                  footer: context.tr('Chạm vào thẻ để xem lại từ', 'Tap card to see the word'),
+                  child: _back(theme, word, speak),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            context.tr('Bạn nhớ từ này đến đâu?', 'How well did you know this word?'),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _AnswerButton(
+                  label: context.tr('Cần luyện thêm', 'Need Practice'),
+                  selected: s.currentRating == ReviewRating.forgot,
+                  filled: false,
+                  onTap: () => _answer(s, ReviewRating.forgot),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                  onPressed: () => _next(s),
-                  child: Text(s.isLast ? 'Hoàn thành' : 'Sau'),
+                child: _AnswerButton(
+                  label: context.tr('Đã biết', 'I Know It'),
+                  selected: s.currentRating == ReviewRating.good,
+                  filled: true,
+                  onTap: () => _answer(s, ReviewRating.good),
+                ),
+              ),
+            ],
+          ),
+          if (s.error != null) ...[
+            const SizedBox(height: 8),
+            Text(s.error!, style: TextStyle(color: scheme.error)),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            context.tr('Còn $left thẻ trong phiên này', '$left cards left in this session'),
+            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _front(ThemeData theme, Word w, VoidCallback speak) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            w.word,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.displaySmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              fontSize: 40,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          if (w.phonetic.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              w.phonetic,
+              style: TextStyle(fontSize: 16, color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ],
+          const SizedBox(height: 22),
+          _SpeakButton(onTap: speak),
+        ],
+      );
+
+  Widget _back(ThemeData theme, Word w, VoidCallback speak) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            w.word,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontSize: 18),
+          ),
+          if (w.partOfSpeech.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                w.partOfSpeech,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            w.meaning,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              fontSize: 26,
+            ),
+          ),
+          if (w.example.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              w.example,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontStyle: FontStyle.italic,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          _SpeakButton(onTap: speak),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => WordDetailsScreen(word: w)),
+            ),
+            child: Text(context.tr('Xem chi tiết', 'View details')),
+          ),
+        ],
+      );
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: context.tr('Quay lại', 'Back'),
+            icon: const Icon(Icons.chevron_left_rounded, size: 30),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          Expanded(
+            child: Text(
+              'Flashcards',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(fontSize: 17),
+            ),
+          ),
+          IconButton(
+            tooltip: context.tr('Đóng', 'Close'),
+            icon: const Icon(Icons.close_rounded),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SpeakButton extends StatelessWidget {
+  const _SpeakButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: context.tr('Nghe phát âm', 'Listen'),
+      child: Material(
+        color: scheme.primaryContainer,
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            width: 52,
+            height: 52,
+            child: Icon(Icons.volume_up_rounded, color: scheme.primary, size: 24),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CardFace extends StatelessWidget {
+  const _CardFace({
+    required this.label,
+    required this.footer,
+    required this.favorite,
+    required this.onFavorite,
+    required this.child,
+  });
+
+  final String label;
+  final String footer;
+  final bool favorite;
+  final VoidCallback onFavorite;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: scheme.outline),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const SizedBox(width: 40),
+              Expanded(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                    color: scheme.primary,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 40,
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  tooltip: context.tr('Đánh dấu từ này', 'Bookmark this word'),
+                  icon: Icon(
+                    favorite ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                    color: favorite ? scheme.primary : scheme.onSurfaceVariant,
+                  ),
+                  onPressed: onFavorite,
+                ),
+              ),
+            ],
+          ),
+          Expanded(
+            child: Center(child: SingleChildScrollView(child: child)),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.refresh_rounded, size: 16, color: scheme.onSurfaceVariant),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  footer,
+                  style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
                 ),
               ),
             ],
@@ -304,142 +514,67 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       ),
     );
   }
-
-  Widget _front(ThemeData theme, Word w) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            w.word,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.displaySmall?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          if (w.phonetic.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(w.phonetic, style: theme.textTheme.titleMedium),
-          ],
-        ],
-      );
-
-  Widget _back(ThemeData theme, Word w) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            w.word,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.outline),
-          ),
-          if (w.partOfSpeech.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Chip(label: Text(w.partOfSpeech), visualDensity: VisualDensity.compact),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            w.meaning,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          if (w.example.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(
-              w.example,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(fontStyle: FontStyle.italic),
-            ),
-          ],
-        ],
-      );
 }
 
-class _CardFace extends StatelessWidget {
-  const _CardFace({required this.counter, required this.onSpeak, required this.child});
+class _AnswerButton extends StatelessWidget {
+  const _AnswerButton({
+    required this.label,
+    required this.selected,
+    required this.filled,
+    required this.onTap,
+  });
 
-  final String counter;
-  final VoidCallback onSpeak;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.all(22),
-      child: Stack(
-        children: [
-          Align(
-            alignment: Alignment.topLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: Text(
-                counter,
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-              ),
-            ),
-          ),
-          Align(
-            alignment: Alignment.topRight,
-            child: IconButton.filledTonal(
-              tooltip: 'Nghe phát âm',
-              iconSize: 28,
-              onPressed: onSpeak,
-              icon: const Icon(Icons.volume_up),
-            ),
-          ),
-          Center(child: SingleChildScrollView(child: child)),
-        ],
-      ),
-    );
-  }
-}
-
-class _RatingRow extends StatelessWidget {
-  const _RatingRow({required this.session, required this.onRate});
-
-  final FlashcardSession session;
-  final void Function(int rating) onRate;
+  final String label;
+  final bool selected;
+  final bool filled;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final colors = [scheme.error, Colors.orange.shade800, scheme.primary, Colors.green.shade700];
-
-    return Row(
-      children: [
-        for (final r in ReviewRating.all)
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(right: r == ReviewRating.easy ? 0 : 8),
-              child: FilledButton.tonal(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(54),
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  foregroundColor: colors[r],
-                ),
-                onPressed: () => onRate(r),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(ReviewRating.label(r), style: const TextStyle(fontWeight: FontWeight.w700)),
-                    Text('${session.previewDays(r)} ngày', style: const TextStyle(fontSize: 11)),
+    final bg = filled ? scheme.primary : scheme.surfaceContainerLowest;
+    final fg = filled ? Colors.white : scheme.onSurface;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Material(
+        color: bg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected
+                ? (filled ? scheme.onPrimaryContainer : scheme.primary)
+                : (filled ? scheme.primary : scheme.outline),
+            width: selected ? 2.5 : 1.5,
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: SizedBox(
+            height: 54,
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (selected) ...[
+                    Icon(Icons.check_rounded, size: 18, color: fg),
+                    const SizedBox(width: 6),
                   ],
-                ),
+                  Flexible(
+                    child: Text(
+                      label,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: fg),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-      ],
+        ),
+      ),
     );
   }
 }
@@ -455,8 +590,14 @@ class _Empty extends StatelessWidget {
         child: Center(
           child: Text(
             isReview
-                ? 'Hôm nay không có từ nào đến hạn ôn. Hãy học thêm một bài mới.'
-                : 'Bài này chưa có từ nào. Mở menu để thêm từ.',
+                ? context.tr(
+                    'Hôm nay không có từ nào đến hạn ôn. Hãy học thêm một bài mới.',
+                    'No words are due today. Study a new lesson.',
+                  )
+                : context.tr(
+                    'Bài này chưa có từ nào.',
+                    'This lesson has no words yet.',
+                  ),
             textAlign: TextAlign.center,
           ),
         ),
@@ -465,7 +606,6 @@ class _Empty extends StatelessWidget {
 
 class _CompleteDialog extends StatelessWidget {
   const _CompleteDialog({
-    required this.opened,
     required this.total,
     required this.counts,
     required this.rated,
@@ -473,7 +613,6 @@ class _CompleteDialog extends StatelessWidget {
     required this.extended,
   });
 
-  final int opened;
   final int total;
   final List<int> counts;
   final int rated;
@@ -483,47 +622,71 @@ class _CompleteDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AlertDialog(
-      title: const Text('Hoàn thành bài học'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Đã mở $opened/$total thẻ, chấm $rated thẻ.'),
-          if (rated > 0) ...[
-            const SizedBox(height: 6),
-            Text(
-              [
-                for (final r in ReviewRating.all)
-                  if (counts[r] > 0) '${ReviewRating.label(r)} ${counts[r]}',
-              ].join(' · '),
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Icon(
-                Icons.local_fire_department,
-                size: 36,
-                color: streak > 0 ? Colors.deepOrange : theme.colorScheme.outline,
+    final en = !context.watch<LocaleProvider>().isVietnamese;
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 36),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                shape: BoxShape.circle,
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  rated == 0
-                      ? 'Chấm mức nhớ (Quên/Khó/Tốt/Dễ) để bài học được tính vào chuỗi ngày học.'
-                      : Streak.celebration(streak, extendedToday: extended),
-                  style: theme.textTheme.titleSmall,
-                ),
+              child: Icon(
+                Icons.local_fire_department_rounded,
+                size: 34,
+                color: streak > 0 ? Colors.deepOrange : theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              context.tr('Hoàn thành bài học', 'Lesson complete'),
+              style: theme.textTheme.titleLarge?.copyWith(fontSize: 20),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              context.tr(
+                'Đã chấm $rated/$total thẻ.',
+                'Rated $rated of $total cards.',
+              ),
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            if (rated > 0) ...[
+              const SizedBox(height: 4),
+              Text(
+                [
+                  if (counts[ReviewRating.forgot] > 0)
+                    '${context.tr('Cần luyện thêm', 'Need practice')} ${counts[ReviewRating.forgot]}',
+                  if (counts[ReviewRating.good] > 0)
+                    '${context.tr('Đã biết', 'Knew it')} ${counts[ReviewRating.good]}',
+                ].join(' · '),
+                style: theme.textTheme.bodySmall,
               ),
             ],
-          ),
-        ],
+            const SizedBox(height: 16),
+            Text(
+              rated == 0
+                  ? context.tr(
+                      'Chọn "Cần luyện thêm" hoặc "Đã biết" để bài học được tính vào chuỗi ngày học.',
+                      'Choose "Need Practice" or "I Know It" so the lesson counts toward your streak.',
+                    )
+                  : Streak.celebration(streak, extendedToday: extended, en: en),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.tr('Xong', 'Done')),
+            ),
+          ],
+        ),
       ),
-      actions: [
-        FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Xong')),
-      ],
     );
   }
 }

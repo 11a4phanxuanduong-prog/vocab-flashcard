@@ -2,7 +2,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Từ Vựng Flashcard';
+  static const String appName = 'VocabUp';
 
   static const Duration splashDuration = Duration(milliseconds: 1500);
   static const Duration pageTransition = Duration(milliseconds: 400);

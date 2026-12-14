@@ -48,6 +48,27 @@ class FakeStudyRepository implements StudyRepository {
       _filter(deckId).where((w) => w.nextReview == null).take(limit).toList();
 
   @override
+  Future<ContinueLesson?> continueLearning() async => null;
+
+  @override
+  Future<List<Word>> getReviewWords({int limit = 300}) async =>
+      (words.items.where((w) => w.nextReview != null).toList()
+            ..sort((a, b) => a.nextReview!.compareTo(b.nextReview!)))
+          .take(limit)
+          .toList();
+
+  @override
+  Future<void> markMemorized(int wordId, DateTime now) async {
+    final i = words.items.indexWhere((w) => w.id == wordId);
+    if (i < 0) return;
+    words.items[i] = words.items[i].copyWith(
+      mastery: MasteryLevel.mastered,
+      intervalDays: 30,
+      nextReview: DateTime(now.year, now.month, now.day + 30),
+    );
+  }
+
+  @override
   Future<int> countDue({int? deckId, required DateTime before}) async =>
       (await getDueWords(deckId: deckId, before: before)).length;
 
@@ -159,6 +180,22 @@ class FakeAuthService implements AuthService {
     googleCalls++;
     if (failWith != null) throw AuthException(failWith!);
     _user = const AppUser(uid: 'u1', email: 'hocvien@gmail.com');
+    _changes.add(_user);
+    return _user!;
+  }
+
+  @override
+  Future<AppUser> signInWithEmail(String email, String password) async {
+    if (failWith != null) throw AuthException(failWith!);
+    _user = AppUser(uid: 'u1', email: email);
+    _changes.add(_user);
+    return _user!;
+  }
+
+  @override
+  Future<AppUser> signUpWithEmail(String email, String password, String name) async {
+    if (failWith != null) throw AuthException(failWith!);
+    _user = AppUser(uid: 'u1', email: email, displayName: name);
     _changes.add(_user);
     return _user!;
   }

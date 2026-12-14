@@ -31,6 +31,12 @@ class AuthProvider extends ChangeNotifier {
   /// Các hàm dưới đây trả về null nếu thành công, hoặc thông báo lỗi tiếng Việt.
   Future<String?> signInWithGoogle() => _run(() => _service.signInWithGoogle());
 
+  Future<String?> signInWithEmail(String email, String password) =>
+      _run(() => _service.signInWithEmail(email, password));
+
+  Future<String?> signUpWithEmail(String email, String password, String name) =>
+      _run(() => _service.signUpWithEmail(email, password, name));
+
   Future<void> signOut() => _service.signOut();
 
   Future<String?> updateDisplayName(String name) =>

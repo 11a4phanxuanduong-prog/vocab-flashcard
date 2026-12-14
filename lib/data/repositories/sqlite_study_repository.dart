@@ -153,4 +153,62 @@ class SqliteStudyRepository implements StudyRepository {
     }
     return counts;
   }
+
+  @override
+  Future<ContinueLesson?> continueLearning() async {
+    final db = await _helper.database;
+    final rows = await db.rawQuery(
+      'SELECT d.group_name AS g, d.topic AS t, COUNT(w.id) AS total, '
+      'SUM(CASE WHEN w.next_review IS NOT NULL THEN 1 ELSE 0 END) AS studied '
+      'FROM ${DatabaseHelper.tableDecks} d '
+      'JOIN ${DatabaseHelper.tableWords} w ON w.deck_id = d.id '
+      "WHERE d.topic <> '' "
+      'GROUP BY d.group_name, d.topic '
+      'HAVING studied < total '
+      'ORDER BY (studied > 0) DESC, studied DESC, d.group_name, d.topic '
+      'LIMIT 1',
+    );
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    final lesson = await db.rawQuery(
+      'SELECT d.id AS id FROM ${DatabaseHelper.tableDecks} d '
+      'WHERE d.group_name = ? AND d.topic = ? AND EXISTS ('
+      'SELECT 1 FROM ${DatabaseHelper.tableWords} w '
+      'WHERE w.deck_id = d.id AND w.next_review IS NULL) '
+      'ORDER BY d.id LIMIT 1',
+      [r['g'], r['t']],
+    );
+    if (lesson.isEmpty) return null;
+    return ContinueLesson(
+      deckId: lesson.first['id'] as int,
+      groupName: (r['g'] as String?) ?? '',
+      topic: (r['t'] as String?) ?? '',
+      studied: (r['studied'] as int?) ?? 0,
+      total: (r['total'] as int?) ?? 0,
+    );
+  }
+
+  @override
+  Future<List<Word>> getReviewWords({int limit = 300}) async {
+    final db = await _helper.database;
+    final rows = await db.query(
+      DatabaseHelper.tableWords,
+      where: 'next_review IS NOT NULL',
+      orderBy: 'next_review ASC, id ASC',
+      limit: limit,
+    );
+    return rows.map(Word.fromMap).toList();
+  }
+
+  @override
+  Future<void> markMemorized(int wordId, DateTime now) async {
+    final db = await _helper.database;
+    final next = DateTime(now.year, now.month, now.day + 30);
+    await db.rawUpdate(
+      'UPDATE ${DatabaseHelper.tableWords} SET mastery = ?, '
+      'repetitions = MAX(repetitions, 3), interval_days = MAX(interval_days, 30), '
+      'next_review = ? WHERE id = ?',
+      [MasteryLevel.mastered, next.millisecondsSinceEpoch, wordId],
+    );
+  }
 }

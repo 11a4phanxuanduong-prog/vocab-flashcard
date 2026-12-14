@@ -6,6 +6,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/format.dart';
 import '../../../data/models/quiz_models.dart';
 import '../../providers/deck_provider.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/quiz_provider.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -57,7 +58,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 children: [
                   for (final m in QuizMode.values)
                     ChoiceChip(
-                      label: Text(m.label),
+                      label: Text(context.watch<LocaleProvider>().isVietnamese ? m.label : m.labelEn),
                       selected: quiz.mode == m,
                       onSelected: (_) => quiz.setMode(m),
                     ),

@@ -50,6 +50,10 @@ class StatsProvider extends ChangeNotifier {
 
   int get streak => StatsCalculator.streak(_daily.keys.toSet(), _clock());
 
+  /// Ngày [day] có học ít nhất một từ.
+  bool studiedOn(DateTime day) =>
+      (_daily[StatsCalculator.dateOnly(day)] ?? 0) > 0;
+
   /// Hôm nay đã học ít nhất một từ (đã chấm mức nhớ).
   bool get studiedToday => todayCount > 0;
 

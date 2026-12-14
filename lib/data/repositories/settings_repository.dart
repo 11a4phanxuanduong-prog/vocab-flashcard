@@ -6,6 +6,9 @@ import '../models/reminder_config.dart';
 /// UI và Provider không truy cập SharedPreferences trực tiếp mà đi qua lớp này.
 class SettingsRepository {
   static const String _kThemeMode = 'theme_mode';
+  static const String _kPalette = 'theme_palette';
+  static const String _kLanguage = 'app_language';
+  static const String _kOnboarded = 'onboarding_done';
   static const String _kDailyGoal = 'daily_goal';
   static const String _kDisplayName = 'display_name';
   static const String _kAvatarPath = 'avatar_path';
@@ -23,6 +26,22 @@ class SettingsRepository {
 
   Future<void> setThemeMode(String value) async =>
       (await _prefs).setString(_kThemeMode, value);
+
+  Future<String?> getPalette() async => (await _prefs).getString(_kPalette);
+
+  Future<void> setPalette(String value) async =>
+      (await _prefs).setString(_kPalette, value);
+
+  Future<String?> getLanguage() async => (await _prefs).getString(_kLanguage);
+
+  Future<void> setLanguage(String value) async =>
+      (await _prefs).setString(_kLanguage, value);
+
+  Future<bool> getOnboardingDone() async =>
+      (await _prefs).getBool(_kOnboarded) ?? false;
+
+  Future<void> setOnboardingDone() async =>
+      (await _prefs).setBool(_kOnboarded, true);
 
   // ---- Mục tiêu học
   Future<int> getDailyGoal() async => (await _prefs).getInt(_kDailyGoal) ?? 10;

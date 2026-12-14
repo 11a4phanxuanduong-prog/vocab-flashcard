@@ -22,10 +22,15 @@
 - Đăng nhập bằng **tài khoản Google** (Firebase Authentication); chưa đăng nhập thì không vào được ứng dụng. Không có mã PIN, không có đăng nhập bằng email/mật khẩu.
 - Đăng xuất trong Cài đặt. Dữ liệu học trên máy vẫn được giữ.
 
+**Giao diện VocabUp (theo thiết kế Figma)**
+- 4 tab: Trang chủ, Học, Thống kê, Cài đặt; có onboarding, đăng nhập Google hoặc email.
+- Song ngữ Việt/Anh và 4 bảng màu, chế độ sáng/tối, chọn trong Cài đặt.
+- Quiz 5 dạng: chọn nghĩa, chọn từ, điền từ theo nghĩa, điền từ theo phát âm, ghép cặp.
+
 **Bộ từ và flashcard (gộp làm một)**
 - Bộ từ chia ba tầng: nhóm cấp độ (`Từ vựng A1`...) › chủ đề (`Con người & gia đình`...) › bài (`Bài 1`, khoảng 10 từ). Mọi từ Oxford 3000 đều nằm trong một bài.
 - **Chạm một bài là vào ngay bộ flashcard**: thẻ lật có phiên âm, nút nghe phát âm, "Đã mở x/N thẻ", nút Lật thẻ, Trước và Sau, đánh dấu từ yêu thích.
-- Sau khi lật thẻ, chấm mức nhớ **Quên / Khó / Tốt / Dễ**; thuật toán **SM-2** tính ngày ôn tiếp theo. Thẻ "Ôn hôm nay" trên màn Bộ từ gom các từ đã đến hạn ôn.
+- Sau khi lật thẻ, chấm **Cần luyện thêm / Đã biết**; thuật toán **SM-2** tính ngày ôn tiếp theo. Mục **Ôn tập** ở tab Học liệt kê từ đến hạn, cho đánh dấu "Đã thuộc" và bắt đầu phiên ôn.
 - Tạo bộ riêng, thêm/sửa/xóa từ, ảnh minh họa; tìm kiếm theo tên bộ và từ vựng.
 
 **Quiz**
@@ -35,7 +40,7 @@
 - Biểu đồ cột/đường theo ngày, tuần, tháng; biểu đồ tròn (đã thuộc / đang học / chưa học); chuỗi ngày học và mục tiêu mỗi ngày.
 
 **Chuỗi ngày học**
-- Banner chuỗi ngày liên tiếp ở đầu màn Bộ từ; học xong một bài hiện hộp chúc mừng với chuỗi hiện tại.
+- Thẻ chuỗi ngày (7 ngày trong tuần) ở Trang chủ; học xong một bài hiện hộp chúc mừng với chuỗi hiện tại.
 - Thông báo: báo chuỗi sau bài học đầu tiên trong ngày (kèm mốc 3, 7, 14, 30 ngày...), nhắc lúc 21:00 khi chuỗi sắp mất và báo sáng hôm sau nếu bỏ lỡ. Bỏ lỡ một ngày là mất chuỗi.
 
 **Khác**
@@ -149,7 +154,7 @@ Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ
 flutter test
 ```
 
-62 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
+71 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
 
 ## Hạn chế đã biết
 

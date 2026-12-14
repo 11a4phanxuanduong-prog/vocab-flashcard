@@ -10,6 +10,9 @@ class QuizBuilder {
   /// Số từ tối thiểu để tạo được 4 lựa chọn.
   static const int minWordsForChoices = 4;
 
+  /// Số cặp trong một câu ghép cặp.
+  static const int pairsPerRound = 4;
+
   static List<QuizQuestion> build({
     required List<Word> pool,
     required QuizMode mode,
@@ -17,6 +20,29 @@ class QuizBuilder {
     required Random random,
   }) {
     final shuffled = [...pool]..shuffle(random);
+
+    if (mode == QuizMode.matching) {
+      // Mỗi câu là một bảng 4 cặp từ - nghĩa; số câu bằng khoảng count / 5.
+      final rounds = (count / 5).ceil().clamp(1, 10);
+      final size = pool.length < pairsPerRound ? pool.length : pairsPerRound;
+      return [
+        for (var r = 0; r < rounds; r++)
+          () {
+            final chunk = [
+              for (var i = 0; i < size; i++)
+                shuffled[(r * size + i) % shuffled.length],
+            ];
+            return QuizQuestion(
+              word: chunk.first,
+              mode: mode,
+              prompt: '',
+              correct: chunk.map((w) => w.word).join(', '),
+              pairs: chunk,
+            );
+          }(),
+      ];
+    }
+
     final picked = shuffled.take(count).toList();
 
     return picked.map((w) {
@@ -51,6 +77,8 @@ class QuizBuilder {
             prompt: '',
             correct: w.word,
           );
+        case QuizMode.matching:
+          throw StateError('unreachable');
       }
     }).toList();
   }

@@ -4,7 +4,8 @@ enum QuizMode {
   chooseMeaning,
   chooseWord,
   typeWord,
-  typeByAudio;
+  typeByAudio,
+  matching;
 
   String get label {
     switch (this) {
@@ -16,6 +17,23 @@ enum QuizMode {
         return 'Điền từ theo nghĩa';
       case QuizMode.typeByAudio:
         return 'Điền từ theo phát âm';
+      case QuizMode.matching:
+        return 'Ghép cặp từ và nghĩa';
+    }
+  }
+
+  String get labelEn {
+    switch (this) {
+      case QuizMode.chooseMeaning:
+        return 'Choose the meaning';
+      case QuizMode.chooseWord:
+        return 'Choose the word';
+      case QuizMode.typeWord:
+        return 'Fill in the word';
+      case QuizMode.typeByAudio:
+        return 'Listening';
+      case QuizMode.matching:
+        return 'Matching';
     }
   }
 
@@ -29,6 +47,7 @@ class QuizQuestion {
     required this.prompt,
     required this.correct,
     this.options = const [],
+    this.pairs = const [],
   });
 
   final Word word;
@@ -38,6 +57,9 @@ class QuizQuestion {
   final String prompt;
   final String correct;
   final List<String> options;
+
+  /// Dạng ghép cặp: các từ cần ghép với nghĩa của chúng.
+  final List<Word> pairs;
 }
 
 class QuizAnswerRecord {

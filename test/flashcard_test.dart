@@ -15,6 +15,7 @@ import 'package:vocab_flashcard/data/repositories/settings_repository.dart';
 import 'package:vocab_flashcard/presentation/providers/flashcard_session.dart';
 import 'package:vocab_flashcard/presentation/providers/progress_tracker.dart';
 import 'package:vocab_flashcard/presentation/providers/theme_provider.dart';
+import 'package:vocab_flashcard/presentation/widgets/app_bottom_nav.dart';
 
 import 'support/fakes.dart';
 
@@ -142,9 +143,17 @@ void main() {
     });
   });
 
+  group('Streak song ngữ', () {
+    test('có bản tiếng Anh cho banner và lời chúc', () {
+      expect(Streak.bannerText(0, studiedToday: false, en: true), contains('start your streak'));
+      expect(Streak.celebration(7, extendedToday: true, en: true), contains('7 days in a row'));
+      expect(Streak.celebration(4, extendedToday: true, en: true), contains('grew to 4'));
+    });
+  });
+
   group('màn hình', () {
     Future<TestEnv> openApp(WidgetTester tester, {int due = 0}) async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'onboarding_done': true});
       final env = TestEnv(decks: [
         Deck(
           id: 1,
@@ -176,21 +185,29 @@ void main() {
       return env;
     }
 
-    testWidgets('chỉ còn 4 tab, không còn tab Học', (tester) async {
+    testWidgets('thanh tab có đúng 4 mục: Trang chủ, Học, Thống kê, Cài đặt', (tester) async {
       await openApp(tester);
-      expect(find.byType(NavigationDestination), findsNWidgets(4));
-      expect(find.widgetWithText(NavigationDestination, 'Học'), findsNothing);
+      expect(find.byType(AppBottomNav), findsOneWidget);
+      for (final label in ['Trang chủ', 'Học', 'Thống kê', 'Cài đặt']) {
+        expect(find.text(label), findsOneWidget);
+      }
+      expect(find.text('Quiz'), findsNothing);
     });
 
-    testWidgets('banner chuỗi ngày hiện ở màn Bộ từ', (tester) async {
+    testWidgets('Trang chủ hiện chuỗi ngày học, mục tiêu và số liệu', (tester) async {
       await openApp(tester);
-      expect(find.text('Chưa có chuỗi ngày học'), findsOneWidget);
-      expect(find.textContaining('bắt đầu chuỗi'), findsOneWidget);
+      expect(find.text('Chuỗi 0 ngày'), findsOneWidget);
+      expect(find.text('Hãy bắt đầu chuỗi hôm nay'), findsOneWidget);
+      expect(find.text('Mục tiêu học hôm nay'), findsOneWidget);
+      expect(find.text('Tổng số từ'), findsOneWidget);
+      expect(find.text('Cần ôn'), findsOneWidget);
     });
 
-    testWidgets('nhóm › chủ đề › bài: chạm bài mở flashcard, lật, chấm và hoàn thành', (tester) async {
+    testWidgets('nhóm › chủ đề › bài: chạm bài mở flashcard, chấm và hoàn thành', (tester) async {
       final env = await openApp(tester);
 
+      await tester.tap(find.text('Học'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Từ vựng A1'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Con người & gia đình'));
@@ -198,46 +215,74 @@ void main() {
       await tester.tap(find.text('Bài 1 · 3 từ'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Con người & gia đình · Bài 1'), findsOneWidget);
-      expect(find.text('1/3'), findsWidgets);
-      expect(find.text('Đã mở 0/3 thẻ'), findsOneWidget);
-      expect(find.text('Lật thẻ'), findsOneWidget);
-      expect(find.text('Trước'), findsOneWidget);
-      expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Trước')).onPressed,
-          isNull);
+      expect(find.text('Flashcards'), findsOneWidget);
+      expect(find.text('CON NGƯỜI & GIA ĐÌNH'), findsOneWidget);
+      expect(find.text('01 / 03'), findsOneWidget);
+      expect(find.text('TỪ 01'), findsOneWidget);
+      expect(find.text('Cần luyện thêm'), findsOneWidget);
+      expect(find.text('Còn 3 thẻ trong phiên này'), findsOneWidget);
 
-      // Lật thẻ rồi chấm Tốt: sang thẻ kế.
-      await tester.tap(find.text('Lật thẻ'));
+      // Lật thẻ để xem nghĩa.
+      await tester.tap(find.text('mother'));
       await tester.pumpAndSettle();
-      expect(find.text('Đã mở 1/3 thẻ'), findsOneWidget);
-      await tester.tap(find.text('Tốt'));
-      await tester.pumpAndSettle();
-      expect(find.text('2/3'), findsWidgets);
+      expect(find.text('nghĩa mother'), findsOneWidget);
 
-      // Hai thẻ còn lại: lật và chấm; thẻ cuối chấm xong thì hiện tổng kết và chuỗi ngày.
-      for (var i = 0; i < 2; i++) {
-        await tester.tap(find.text('Lật thẻ'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(i == 0 ? 'Dễ' : 'Khó'));
-        await tester.pumpAndSettle();
-      }
+      // Chấm "Đã biết": sang thẻ kế.
+      await tester.tap(find.text('Đã biết'));
+      await tester.pumpAndSettle();
+      expect(find.text('02 / 03'), findsOneWidget);
+      expect(find.text('Còn 2 thẻ trong phiên này'), findsOneWidget);
+
+      // Hai thẻ còn lại; thẻ cuối chấm xong thì hiện tổng kết và chuỗi ngày.
+      await tester.tap(find.text('Đã biết'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cần luyện thêm'));
+      await tester.pumpAndSettle();
       expect(find.text('Hoàn thành bài học'), findsOneWidget);
       expect(find.textContaining('Chuỗi tăng lên 1 ngày'), findsOneWidget);
       expect(env.reminders.streakNotifications, [1]);
 
       await tester.tap(find.text('Xong'));
       await tester.pumpAndSettle();
-      expect(find.text('Chuỗi 1 ngày liên tiếp'), findsOneWidget);
+
+      await tester.tap(find.text('Trang chủ'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chuỗi 1 ngày'), findsOneWidget);
     });
 
-    testWidgets('thẻ Ôn hôm nay mở phiên ôn các từ đến hạn', (tester) async {
+    testWidgets('Ôn tập: danh sách từ đến hạn, bắt đầu ôn mở flashcard', (tester) async {
       await openApp(tester, due: 1);
-      expect(find.text('Ôn hôm nay'), findsOneWidget);
-      expect(find.text('1 từ đến hạn ôn'), findsOneWidget);
-      await tester.tap(find.text('Ôn ngay'));
+
+      await tester.tap(find.text('Học'));
       await tester.pumpAndSettle();
-      expect(find.text('1/1'), findsWidgets);
-      expect(find.text('Hoàn thành'), findsOneWidget);
+      expect(find.text('1 từ đến hạn'), findsOneWidget);
+      await tester.tap(find.text('Ôn tập'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Lịch ôn'), findsOneWidget);
+      expect(find.text('mother'), findsOneWidget);
+      expect(find.text('Bắt đầu ôn (1)'), findsOneWidget);
+
+      await tester.tap(find.text('Bắt đầu ôn (1)'));
+      await tester.pumpAndSettle();
+      expect(find.text('01 / 01'), findsOneWidget);
+    });
+
+    testWidgets('Ôn tập: đánh dấu đã thuộc dời lịch ôn', (tester) async {
+      final env = await openApp(tester, due: 1);
+
+      await tester.tap(find.text('Học'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ôn tập'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Đánh dấu đã thuộc').first);
+      await tester.pumpAndSettle();
+
+      final w = (await env.words.getByDeck(1)).firstWhere((x) => x.word == 'mother');
+      expect(w.mastery, MasteryLevel.mastered);
+      expect(w.nextReview!.isAfter(DateTime.now().add(const Duration(days: 20))), isTrue);
+      expect(find.text('Bắt đầu ôn'), findsOneWidget);
     });
   });
 }

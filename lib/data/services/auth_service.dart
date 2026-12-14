@@ -31,6 +31,12 @@ abstract class AuthService {
   /// Đăng nhập bằng tài khoản Google (qua Firebase Auth).
   Future<AppUser> signInWithGoogle();
 
+  /// Đăng nhập bằng email và mật khẩu.
+  Future<AppUser> signInWithEmail(String email, String password);
+
+  /// Tạo tài khoản mới bằng email và mật khẩu, đặt luôn tên hiển thị.
+  Future<AppUser> signUpWithEmail(String email, String password, String name);
+
   Future<void> signOut();
 
   Future<void> updateDisplayName(String name);
@@ -51,6 +57,18 @@ class NoopAuthService implements AuthService {
   Future<AppUser> signInWithGoogle() async => throw const AuthException(
         'Chưa cấu hình Firebase nên chưa thể đăng nhập Google. '
         'Xem README.md, mục "Cấu hình Firebase và đăng nhập Google".',
+      );
+
+  @override
+  Future<AppUser> signInWithEmail(String email, String password) async =>
+      throw const AuthException(
+        'Chưa cấu hình Firebase nên chưa thể đăng nhập. Xem README.md, mục "Cấu hình Firebase".',
+      );
+
+  @override
+  Future<AppUser> signUpWithEmail(String email, String password, String name) async =>
+      throw const AuthException(
+        'Chưa cấu hình Firebase nên chưa thể tạo tài khoản. Xem README.md, mục "Cấu hình Firebase".',
       );
 
   @override
@@ -109,6 +127,40 @@ class FirebaseAuthService implements AuthService {
       throw AuthException(_message(e.code));
     } on PlatformException catch (e) {
       throw AuthException(_googleMessage(e));
+    }
+  }
+
+  @override
+  Future<AppUser> signInWithEmail(String email, String password) async {
+    try {
+      final cred = await _auth.signInWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      final user = cred.user;
+      if (user == null) throw const AuthException('Không đăng nhập được. Vui lòng thử lại.');
+      return _map(user)!;
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_message(e.code));
+    }
+  }
+
+  @override
+  Future<AppUser> signUpWithEmail(String email, String password, String name) async {
+    try {
+      final cred = await _auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      final user = cred.user;
+      if (user == null) throw const AuthException('Không tạo được tài khoản. Vui lòng thử lại.');
+      if (name.trim().isNotEmpty) {
+        await user.updateDisplayName(name.trim());
+        await user.reload();
+      }
+      return _map(_auth.currentUser ?? user)!;
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_message(e.code));
     }
   }
 

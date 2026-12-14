@@ -32,6 +32,7 @@ class StudyProvider extends ChangeNotifier {
 
   // ---- Tóm tắt
   int? _deckId;
+  ContinueLesson? _continue;
   int _dueCount = 0;
   int _newCount = 0;
   int _todayCount = 0;
@@ -40,6 +41,7 @@ class StudyProvider extends ChangeNotifier {
 
   int? get deckId => _deckId;
   int get dueCount => _dueCount;
+  ContinueLesson? get continueLesson => _continue;
 
   /// Số từ mới sẽ học hôm nay (giới hạn bởi mục tiêu mỗi ngày).
   int get newCount => _newCount < _dailyGoal() ? _newCount : _dailyGoal();
@@ -59,6 +61,7 @@ class StudyProvider extends ChangeNotifier {
       _dueCount = await _repository.countDue(deckId: _deckId, before: _endOfToday);
       _newCount = await _repository.countNew(deckId: _deckId);
       _todayCount = await _repository.countStudiedOn(_clock());
+      _continue = await _repository.continueLearning();
       _error = null;
     } catch (_) {
       _error = 'Không tải được dữ liệu học. Vui lòng thử lại.';

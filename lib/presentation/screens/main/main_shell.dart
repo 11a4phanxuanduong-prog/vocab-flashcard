@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/app_bottom_nav.dart';
 import '../decks/decks_screen.dart';
-import '../quiz/quiz_screen.dart';
+import '../home/home_screen.dart';
 import '../settings/settings_screen.dart';
 import '../stats/stats_screen.dart';
 
@@ -9,16 +10,30 @@ import '../stats/stats_screen.dart';
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
+  static const int home = 0;
+  static const int learn = 1;
+  static const int stats = 2;
+  static const int settings = 3;
+
+  /// Chuyển tab từ màn con (ví dụ nút "Xem tất cả" ở Trang chủ).
+  static void goTo(BuildContext context, int index) {
+    context.findAncestorStateOfType<MainShellState>()?.select(index);
+  }
+
   @override
-  State<MainShell> createState() => _MainShellState();
+  State<MainShell> createState() => MainShellState();
 }
 
-class _MainShellState extends State<MainShell> {
+class MainShellState extends State<MainShell> {
   int _index = 0;
 
+  void select(int i) {
+    if (i != _index) setState(() => _index = i);
+  }
+
   static const List<Widget> _tabs = [
+    HomeScreen(),
     DecksScreen(),
-    QuizScreen(),
     StatsScreen(),
     SettingsScreen(),
   ];
@@ -27,32 +42,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(index: _index, children: _tabs),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.collections_bookmark_outlined),
-            selectedIcon: Icon(Icons.collections_bookmark),
-            label: 'Bộ từ',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.quiz_outlined),
-            selectedIcon: Icon(Icons.quiz),
-            label: 'Quiz',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart),
-            label: 'Thống kê',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Cài đặt',
-          ),
-        ],
-      ),
+      bottomNavigationBar: AppBottomNav(index: _index, onChanged: select),
     );
   }
 }
