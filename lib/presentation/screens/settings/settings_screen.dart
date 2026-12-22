@@ -730,8 +730,8 @@ class _DataCardState extends State<_DataCard> {
                 context,
                 title: context.tr('Khôi phục dữ liệu?', 'Restore data?'),
                 message: context.tr(
-                  'Toàn bộ bộ từ và từ vựng trên máy sẽ bị thay bằng bản sao lưu trên đám mây.',
-                  'All decks and words on this device will be replaced by the cloud backup.',
+                  'Toàn bộ bộ từ, từ vựng, lịch sử học và quiz trên máy sẽ bị thay bằng bản sao lưu trên đám mây.',
+                  'All decks, words, study and quiz history on this device will be replaced by the cloud backup.',
                 ),
                 confirmLabel: context.tr('Khôi phục', 'Restore'),
               );

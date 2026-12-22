@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../core/utils/stats_calculator.dart';
 import '../../data/repositories/study_repository.dart';
 import 'progress_tracker.dart';
@@ -64,9 +65,7 @@ class StatsProvider extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      final today = StatsCalculator.dateOnly(_clock());
-      final since = DateTime(today.year, today.month, today.day - 200);
-      _daily = await _repository.dailyWordCounts(since: since);
+      _daily = await _repository.dailyWordCounts(since: AppConstants.historyStart);
       _mastery = await _repository.masteryCounts();
       _error = null;
     } catch (_) {

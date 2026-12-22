@@ -144,6 +144,11 @@ void main() {
 
     test('làm hết bài, chấm điểm, lưu lịch sử và cập nhật SM-2', () async {
       final env = await _envWithWords(5);
+      // Chỉ từ đã đến hạn mới được quiz cập nhật lịch ôn.
+      final yesterday = _now.subtract(const Duration(days: 1));
+      for (var i = 0; i < env.words.items.length; i++) {
+        env.words.items[i] = env.words.items[i].copyWith(nextReview: yesterday);
+      }
       final quiz = build(env)
         ..setMode(QuizMode.chooseMeaning)
         ..setCount(5);
@@ -160,7 +165,26 @@ void main() {
       expect(quiz.result!.total, 5);
       expect(quiz.history.length, 1);
       expect(env.quizRepository.results.single.correct, 4);
-      expect(env.words.items.where((w) => w.nextReview != null).length, 5);
+      expect(env.words.items.where((w) => w.nextReview!.isAfter(yesterday)).length, 5);
+    });
+
+    test('quiz không đổi lịch ôn của từ chưa học hoặc chưa đến hạn', () async {
+      final env = await _envWithWords(5);
+      final later = _now.add(const Duration(days: 10));
+      env.words.items[0] = env.words.items[0].copyWith(nextReview: later);
+      final quiz = build(env)
+        ..setMode(QuizMode.chooseMeaning)
+        ..setCount(5);
+
+      await quiz.start();
+      for (var i = 0; i < 5; i++) {
+        await quiz.submit(quiz.current!.correct);
+        await quiz.next();
+      }
+
+      expect(env.words.items[0].nextReview, later);
+      expect(env.words.items[0].repetitions, 0);
+      expect(env.words.items.skip(1).every((w) => w.nextReview == null), isTrue);
     });
 
     test('điền từ: chấm đúng không phân biệt hoa thường', () async {

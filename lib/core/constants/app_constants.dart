@@ -4,6 +4,9 @@ class AppConstants {
 
   static const String appName = 'VocabUp';
 
+  /// Mốc đầu khi đọc lịch sử học: đọc toàn bộ để chuỗi ngày không bị cắt ngắn.
+  static final DateTime historyStart = DateTime(2000);
+
   static const Duration splashDuration = Duration(milliseconds: 1500);
   static const Duration pageTransition = Duration(milliseconds: 400);
   static const Duration searchDebounce = Duration(milliseconds: 300);

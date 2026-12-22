@@ -9,6 +9,7 @@ class DeckBackup {
   final List<Word> words;
 
   Map<String, Object?> toJson() => {
+        'id': deck.id,
         'name': deck.name,
         'description': deck.description,
         'color': deck.colorIndex,
@@ -19,6 +20,7 @@ class DeckBackup {
         'words': [
           for (final w in words)
             {
+              'id': w.id,
               'word': w.word,
               'phonetic': w.phonetic,
               'partOfSpeech': w.partOfSpeech,
@@ -40,6 +42,7 @@ class DeckBackup {
     int toInt(Object? v, [int fallback = 0]) => (v as num?)?.toInt() ?? fallback;
 
     final deck = Deck(
+      id: (j['id'] as num?)?.toInt(),
       name: (j['name'] as String?) ?? '',
       description: (j['description'] as String?) ?? '',
       colorIndex: toInt(j['color']),
@@ -56,6 +59,7 @@ class DeckBackup {
       final m = Map<String, dynamic>.from(e as Map);
       final next = m['nextReview'];
       return Word(
+        id: (m['id'] as num?)?.toInt(),
         deckId: 0,
         word: (m['word'] as String?) ?? '',
         phonetic: (m['phonetic'] as String?) ?? '',
@@ -78,5 +82,42 @@ class DeckBackup {
     }).toList();
 
     return DeckBackup(deck: deck, words: words);
+  }
+}
+
+/// Lịch sử học và kết quả quiz. Mỗi dòng là một hàng của bảng `study_logs`
+/// hoặc `quiz_results` (không kèm cột `id`), giữ id từ/bộ của máy đã sao lưu.
+class HistoryBackup {
+  const HistoryBackup({this.logs = const [], this.quizzes = const []});
+
+  final List<Map<String, Object?>> logs;
+  final List<Map<String, Object?>> quizzes;
+
+  /// Đổi id từ/bộ cũ sang id mới sau khi khôi phục. Lịch sử của từ hoặc bộ
+  /// đã bị xóa nhận id âm: vẫn được tính vào chuỗi ngày và thống kê,
+  /// nhưng không bao giờ trùng với id của từ mới.
+  HistoryBackup remapped({
+    required Map<int, int> wordIds,
+    required Map<int, int> deckIds,
+  }) {
+    Object? map(Object? old, Map<int, int> ids) {
+      if (old == null) return null;
+      final id = (old as num).toInt();
+      return ids[id] ?? -id.abs();
+    }
+
+    return HistoryBackup(
+      logs: [
+        for (final l in logs)
+          {
+            ...l,
+            'word_id': map(l['word_id'], wordIds),
+            'deck_id': map(l['deck_id'], deckIds),
+          },
+      ],
+      quizzes: [
+        for (final q in quizzes) {...q, 'deck_id': map(q['deck_id'], deckIds)},
+      ],
+    );
   }
 }

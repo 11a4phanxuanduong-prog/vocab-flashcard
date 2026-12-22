@@ -19,7 +19,7 @@
 ## Chức năng
 
 **Tài khoản**
-- Đăng nhập bằng **tài khoản Google** (Firebase Authentication); chưa đăng nhập thì không vào được ứng dụng. Không có mã PIN, không có đăng nhập bằng email/mật khẩu.
+- Đăng nhập bằng **tài khoản Google** (Firebase Authentication); chưa đăng nhập thì không vào được ứng dụng. Ngoài ra có đăng ký và đăng nhập bằng email/mật khẩu (cần bật **Email/Password** trong Firebase Console). Không có mã PIN.
 - Đăng xuất trong Cài đặt. Dữ liệu học trên máy vẫn được giữ.
 
 **Giao diện VocabUp (theo thiết kế Figma)**
@@ -34,7 +34,7 @@
 - Tạo bộ riêng, thêm/sửa/xóa từ, ảnh minh họa; tìm kiếm theo tên bộ và từ vựng.
 
 **Quiz**
-- Bốn dạng: chọn nghĩa, chọn từ, điền từ theo nghĩa, điền từ theo phát âm. Chọn phạm vi ra đề: tất cả, một cấp độ (kèm chủ đề) hoặc một bộ của bạn. Chấm điểm, lưu lịch sử và cập nhật mức độ nhớ.
+- Năm dạng: chọn nghĩa, chọn từ, điền từ theo nghĩa, điền từ theo phát âm, ghép cặp. Chọn phạm vi ra đề: tất cả, một cấp độ (kèm chủ đề) hoặc một bộ của bạn. Chấm điểm, lưu lịch sử và chỉ cập nhật lịch ôn SM-2 với từ đã đến hạn.
 
 **Thống kê**
 - Biểu đồ cột/đường theo ngày, tuần, tháng; biểu đồ tròn (đã thuộc / đang học / chưa học); chuỗi ngày học và mục tiêu mỗi ngày.
@@ -45,7 +45,7 @@
 
 **Khác**
 - Thông báo nhắc học hằng ngày, nhắc khi có từ đến hạn ôn, thông báo chuỗi ngày học.
-- Sao lưu và khôi phục dữ liệu lên Firestore.
+- Sao lưu và khôi phục bộ từ, lịch sử học và kết quả quiz lên Firestore.
 - Lưu trữ cục bộ bằng SQLite, giao diện sáng/tối.
 
 ## Công nghệ
@@ -154,7 +154,7 @@ Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ
 flutter test
 ```
 
-71 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
+73 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất) và các màn hình chính. Test dùng repository và dịch vụ đăng nhập giả nên không cần mạng hay Firebase.
 
 ## Hạn chế đã biết
 

@@ -2,6 +2,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/constants/app_constants.dart';
 import '../../core/utils/stats_calculator.dart';
 import '../../core/utils/streak.dart';
 import '../repositories/settings_repository.dart';
@@ -88,9 +89,7 @@ class LocalReminderService implements ReminderService {
 
       final now = DateTime.now();
       final studiedToday = await _study.countStudiedOn(now) > 0;
-      final daily = await _study.dailyWordCounts(
-        since: DateTime(now.year, now.month, now.day - 400),
-      );
+      final daily = await _study.dailyWordCounts(since: AppConstants.historyStart);
       final streak = StatsCalculator.streak(daily.keys.toSet(), now);
 
       for (var i = 0; i < _daysAhead; i++) {

@@ -152,7 +152,15 @@ class FakeBackupRepository implements BackupRepository {
   Future<List<DeckBackup>> exportAll() async => stored;
 
   @override
-  Future<void> replaceAll(List<DeckBackup> data) async => stored = data;
+  Future<HistoryBackup> exportHistory() async => history;
+
+  @override
+  Future<void> replaceAll(List<DeckBackup> data, {HistoryBackup? history}) async {
+    stored = data;
+    if (history != null) this.history = history;
+  }
+
+  HistoryBackup history = const HistoryBackup();
 }
 
 /// Dịch vụ đăng nhập giả: có thể bắt đầu ở trạng thái đã hoặc chưa đăng nhập.

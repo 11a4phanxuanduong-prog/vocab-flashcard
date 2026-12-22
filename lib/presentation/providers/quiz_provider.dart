@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/utils/quiz_builder.dart';
 import '../../core/utils/sm2.dart';
+import '../../data/models/word.dart';
 import '../../data/models/quiz_models.dart';
 import '../../data/repositories/quiz_repository.dart';
 import '../../data/repositories/study_repository.dart';
@@ -163,15 +164,23 @@ class QuizProvider extends ChangeNotifier {
     final now = _clock();
     final rating = correct ? ReviewRating.good : ReviewRating.forgot;
     try {
-      await _study.applyReview(
-        Sm2.apply(q.word, rating, now),
-        rating: rating,
-        source: 'quiz',
-        at: now,
-      );
+      await _recordAnswer(q.word, rating, now);
     } catch (_) {
       // Không chặn người dùng nếu lưu lịch sử lỗi.
     }
+  }
+
+  /// Luôn ghi lịch sử học, nhưng chỉ đổi lịch ôn SM-2 khi từ đã đến hạn:
+  /// làm quiz với từ chưa học hoặc chưa đến hạn không được đẩy lịch ôn đi xa.
+  Future<void> _recordAnswer(Word word, int rating, DateTime now) {
+    final endOfToday = DateTime(now.year, now.month, now.day + 1);
+    final due = word.nextReview != null && word.nextReview!.isBefore(endOfToday);
+    return _study.applyReview(
+      due ? Sm2.apply(word, rating, now) : word,
+      rating: rating,
+      source: 'quiz',
+      at: now,
+    );
   }
 
   /// Dạng ghép cặp: chấm cả bảng. [perfect] là true nếu ghép đúng hết, không sai lần nào.
@@ -190,12 +199,7 @@ class QuizProvider extends ChangeNotifier {
     final rating = perfect ? ReviewRating.good : ReviewRating.forgot;
     for (final w in q.pairs) {
       try {
-        await _study.applyReview(
-          Sm2.apply(w, rating, now),
-          rating: rating,
-          source: 'quiz',
-          at: now,
-        );
+        await _recordAnswer(w, rating, now);
       } catch (_) {}
     }
   }

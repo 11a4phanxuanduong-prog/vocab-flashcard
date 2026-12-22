@@ -193,4 +193,26 @@ void main() {
     expect(back.words.single.intervalDays, 6);
     expect(back.words.single.nextReview, DateTime(2026, 6, 1));
   });
+
+  test('khôi phục đổi id trong lịch sử học và quiz sang id mới', () {
+    const history = HistoryBackup(
+      logs: [
+        {'word_id': 7, 'deck_id': 2, 'rating': 2, 'source': 'quiz', 'studied_at': 1},
+        {'word_id': 99, 'deck_id': 50, 'rating': 2, 'source': 'flashcard', 'studied_at': 2},
+      ],
+      quizzes: [
+        {'deck_id': 2, 'deck_name': 'A', 'mode': 'm', 'total': 5, 'correct': 4, 'taken_at': 3},
+        {'deck_id': null, 'deck_name': 'Tất cả', 'mode': 'm', 'total': 5, 'correct': 4, 'taken_at': 4},
+      ],
+    );
+
+    final mapped = history.remapped(wordIds: {7: 1001}, deckIds: {2: 30});
+
+    expect(mapped.logs.first['word_id'], 1001);
+    expect(mapped.logs.first['deck_id'], 30);
+    // Từ và bộ đã bị xóa: id âm, không trùng từ mới.
+    expect(mapped.logs.last['word_id'], -99);
+    expect(mapped.logs.last['deck_id'], -50);
+    expect(mapped.quizzes.map((q) => q['deck_id']), [30, null]);
+  });
 }
