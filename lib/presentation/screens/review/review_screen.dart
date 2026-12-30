@@ -12,7 +12,7 @@ import '../words/word_details_screen.dart';
 
 enum _Status { due, learning, memorized }
 
-enum _Filter { all, due, learning, memorized }
+enum _Filter { all, due, hard, learning, memorized }
 
 /// Ôn từ vựng: danh sách từ đã học kèm trạng thái và lịch ôn (lặp lại ngắt quãng SM-2).
 class ReviewScreen extends StatefulWidget {
@@ -25,6 +25,7 @@ class ReviewScreen extends StatefulWidget {
 class _ReviewScreenState extends State<ReviewScreen> {
   final _search = TextEditingController();
   List<Word> _words = [];
+  List<HardWord> _hard = [];
   bool _loading = true;
   String? _error;
   _Filter _filter = _Filter.all;
@@ -49,10 +50,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   Future<void> _load() async {
     try {
-      final words = await context.read<StudyRepository>().getReviewWords();
+      final repo = context.read<StudyRepository>();
+      final words = await repo.getReviewWords();
+      final hard = await repo.getHardWords();
       if (!mounted) return;
       setState(() {
         _words = words;
+        _hard = hard;
         _loading = false;
         _error = null;
       });
@@ -84,10 +88,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   List<Word> get _visible {
     final q = _query.trim().toLowerCase();
-    return _words.where((w) {
+    final source = _filter == _Filter.hard ? [for (final h in _hard) h.word] : _words;
+    return source.where((w) {
       final s = _statusOf(w);
       final okFilter = switch (_filter) {
-        _Filter.all => true,
+        _Filter.all || _Filter.hard => true,
         _Filter.due => s == _Status.due,
         _Filter.learning => s == _Status.learning,
         _Filter.memorized => s == _Status.memorized,
@@ -107,6 +112,18 @@ class _ReviewScreenState extends State<ReviewScreen> {
     tracker.bump();
     await _load();
     messenger.showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  void _startHard() {
+    Navigator.of(context)
+        .pushNamed(
+          AppRoutes.flashcard,
+          arguments: FlashcardArgs(
+            title: context.tr('Từ hay sai', 'Difficult words'),
+            mode: FlashcardMode.hard,
+          ),
+        )
+        .then((_) => _load());
   }
 
   void _start(int dueCount) {
@@ -138,6 +155,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
         .where((w) => _statusOf(w) != _Status.due && _daysUntil(w) >= 1 && _daysUntil(w) <= 7)
         .length;
     final list = _visible;
+    final wrong = {for (final h in _hard) h.word.id: h.wrongCount};
+    final hardMode = _filter == _Filter.hard;
 
     return Scaffold(
       body: SafeArea(
@@ -194,7 +213,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       else if (list.isEmpty)
                         _Empty(
                           icon: Icons.inbox_outlined,
-                          text: _words.isEmpty
+                          text: hardMode && _hard.isEmpty
+                              ? context.tr(
+                                  'Chưa có từ nào sai từ 2 lần trở lên.',
+                                  'No words missed two or more times yet.',
+                                )
+                              : _words.isEmpty
                               ? context.tr(
                                   'Chưa có từ nào để ôn. Hãy học một bài flashcard trước.',
                                   'Nothing to review yet. Study a flashcard lesson first.',
@@ -209,6 +233,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
                               word: w,
                               status: _statusOf(w),
                               days: _daysUntil(w),
+                              wrongCount: hardMode ? wrong[w.id] : null,
+                              scheduled: w.nextReview != null,
                               onMemorize: () => _memorize(w),
                             ),
                           ),
@@ -218,10 +244,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
                   child: FilledButton.icon(
-                    onPressed: () => _start(due),
+                    onPressed: !hardMode
+                        ? () => _start(due)
+                        : (_hard.isEmpty ? null : _startHard),
                     icon: const Icon(Icons.play_arrow_rounded),
                     label: Text(
-                      due > 0
+                      hardMode
+                          ? context.tr('Luyện từ hay sai (${_hard.length})',
+                              'Practise difficult words (${_hard.length})')
+                          : due > 0
                           ? context.tr('Bắt đầu ôn ($due)', 'Start Review ($due)')
                           : context.tr('Bắt đầu ôn', 'Start Review'),
                     ),
@@ -337,6 +368,7 @@ class _Chips extends StatelessWidget {
     final labels = {
       _Filter.all: context.tr('Tất cả', 'All'),
       _Filter.due: context.tr('Đến hạn', 'Due'),
+      _Filter.hard: context.tr('Hay sai', 'Difficult'),
       _Filter.learning: context.tr('Đang học', 'Learning'),
       _Filter.memorized: context.tr('Đã thuộc', 'Memorized'),
     };
@@ -370,12 +402,18 @@ class _WordTile extends StatelessWidget {
     required this.word,
     required this.status,
     required this.days,
+    required this.scheduled,
     required this.onMemorize,
+    this.wrongCount,
   });
 
   final Word word;
   final _Status status;
   final int days;
+
+  /// false: từ mới gặp trong quiz, chưa học bằng flashcard nên chưa có lịch ôn.
+  final bool scheduled;
+  final int? wrongCount;
   final VoidCallback onMemorize;
 
   @override
@@ -387,7 +425,12 @@ class _WordTile extends StatelessWidget {
       _Status.memorized => (context.tr('Đã thuộc', 'Memorized'), const Color(0xFFC6F5E9), const Color(0xFF0F766E)),
     };
 
-    final schedule = switch (status) {
+    final wrongText = wrongCount == null
+        ? ''
+        : context.tr('Sai $wrongCount lần · ', 'Missed $wrongCount times · ');
+    final schedule = !scheduled
+        ? context.tr('Chưa có lịch ôn', 'Not scheduled yet')
+        : switch (status) {
       _Status.due => days < 0
           ? context.tr('Quá hạn ${-days} ngày', 'Overdue by ${-days} d')
           : context.tr('Hôm nay', 'Due today'),
@@ -451,7 +494,7 @@ class _WordTile extends StatelessWidget {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          schedule,
+                          '$wrongText$schedule',
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               fontSize: 11, color: theme.colorScheme.onSurfaceVariant),

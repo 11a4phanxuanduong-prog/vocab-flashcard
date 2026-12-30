@@ -1,22 +1,18 @@
 import 'package:flutter/foundation.dart';
 
-import '../../core/utils/sm2.dart';
 import '../../data/models/word.dart';
 import '../../data/repositories/study_repository.dart';
-import '../../data/services/reminder_service.dart';
 import 'progress_tracker.dart';
 
-/// Tóm tắt hôm nay (số từ cần ôn / từ mới) và một phiên học flashcard.
+/// Tóm tắt hôm nay (số từ cần ôn / từ mới) và danh sách thẻ của phiên "Học hôm nay".
 class StudyProvider extends ChangeNotifier {
   StudyProvider({
     required StudyRepository repository,
     required ProgressTracker tracker,
-    required ReminderService reminders,
     required int Function() dailyGoal,
     DateTime Function()? clock,
   })  : _repository = repository,
         _tracker = tracker,
-        _reminders = reminders,
         _dailyGoal = dailyGoal,
         _clock = clock ?? DateTime.now {
     _tracker.addListener(refresh);
@@ -24,11 +20,24 @@ class StudyProvider extends ChangeNotifier {
 
   final StudyRepository _repository;
   final ProgressTracker _tracker;
-  final ReminderService _reminders;
   final int Function() _dailyGoal;
   final DateTime Function() _clock;
 
   bool _disposed = false;
+
+  /// Số thẻ ôn tối đa trong một phiên, phần còn lại để phiên sau.
+  static const int maxDuePerSession = 30;
+
+  bool _preparing = false;
+
+  /// Đang nạp bộ từ có sẵn cho tài khoản mới, chưa có gì để học.
+  bool get isPreparing => _preparing;
+
+  void setPreparing(bool value) {
+    if (_preparing == value) return;
+    _preparing = value;
+    _safeNotify();
+  }
 
   // ---- Tóm tắt
   int? _deckId;
@@ -43,8 +52,16 @@ class StudyProvider extends ChangeNotifier {
   int get dueCount => _dueCount;
   ContinueLesson? get continueLesson => _continue;
 
-  /// Số từ mới sẽ học hôm nay (giới hạn bởi mục tiêu mỗi ngày).
-  int get newCount => _newCount < _dailyGoal() ? _newCount : _dailyGoal();
+  /// Số từ mới còn học trong hôm nay: đủ mục tiêu ngày rồi thì là 0.
+  int get newCount {
+    final room = _newRoom(_todayCount);
+    return _newCount < room ? _newCount : room;
+  }
+
+  int _newRoom(int studiedToday) {
+    final room = _dailyGoal() - studiedToday;
+    return room < 0 ? 0 : room;
+  }
   int get todayCount => _todayCount;
   int get goal => _dailyGoal();
   bool get isLoading => _isLoading;
@@ -77,100 +94,25 @@ class StudyProvider extends ChangeNotifier {
     refresh();
   }
 
-  // ---- Phiên học
-  List<Word> _queue = [];
-  int _initialCount = 0;
-  int _completed = 0;
-  bool _started = false;
-  final List<int> _ratingCounts = [0, 0, 0, 0];
-  String? _sessionError;
-
-  Word? get current => _queue.isEmpty ? null : _queue.first;
-  int get remaining => _queue.length;
-  bool get isSessionFinished => _started && _queue.isEmpty;
-  int get sessionTotal => _initialCount;
-  int get sessionCompleted => _completed;
-  List<int> get ratingCounts => List.unmodifiable(_ratingCounts);
-  String? get sessionError => _sessionError;
-  double get sessionProgress =>
-      _initialCount == 0 ? 0 : _completed / _initialCount;
-
-  /// Số ngày ôn lại nếu chọn [rating] cho thẻ hiện tại (hiển thị gợi ý trên nút).
-  int previewDays(int rating) {
-    final w = current;
-    if (w == null) return 0;
-    return Sm2.review(w, rating, _clock()).intervalDays;
-  }
-
-  /// Tạo hàng đợi: từ đến hạn trước, sau đó từ mới. false nếu không có thẻ nào.
-  Future<bool> startSession() async {
-    try {
-      final due = await _repository.getDueWords(deckId: _deckId, before: _endOfToday);
-      final fresh = await _repository.getNewWords(deckId: _deckId, limit: _dailyGoal());
-      _queue = [...due, ...fresh];
-    } catch (_) {
-      _queue = [];
-      _sessionError = 'Không tải được thẻ. Vui lòng thử lại.';
-      _safeNotify();
-      return false;
+  /// Các thẻ của phiên "Học hôm nay": từ đến hạn trước, rồi từ mới cho đủ mục tiêu ngày.
+  /// Từ mới lấy từ chủ đề đang học dở trước khi sang chủ đề khác.
+  Future<List<Word>> todayWords() async {
+    final due = await _repository.getDueWords(before: _endOfToday);
+    final studied = await _repository.countStudiedOn(_clock());
+    final room = _newRoom(studied);
+    final fresh = <Word>[];
+    if (room > 0) {
+      final lesson = await _repository.continueLearning();
+      if (lesson != null) {
+        fresh.addAll(await _repository.getNewWords(deckId: lesson.deckId, limit: room));
+      }
+      if (fresh.length < room) {
+        final ids = {for (final w in fresh) w.id};
+        final more = await _repository.getNewWords(limit: room);
+        fresh.addAll(more.where((w) => !ids.contains(w.id)).take(room - fresh.length));
+      }
     }
-    _initialCount = _queue.length;
-    _completed = 0;
-    _started = _queue.isNotEmpty;
-    _ratingCounts.fillRange(0, 4, 0);
-    _sessionError = null;
-    _safeNotify();
-    return _queue.isNotEmpty;
-  }
-
-  /// Ghi nhận đánh giá cho thẻ hiện tại, cập nhật SM-2 và chuyển thẻ.
-  Future<bool> rate(int rating) async {
-    final word = current;
-    if (word == null) return false;
-
-    final now = _clock();
-    final updated = Sm2.apply(word, rating, now);
-    try {
-      await _repository.applyReview(
-        updated,
-        rating: rating,
-        source: 'flashcard',
-        at: now,
-      );
-    } catch (_) {
-      _sessionError = 'Không lưu được kết quả. Vui lòng thử lại.';
-      _safeNotify();
-      return false;
-    }
-
-    _sessionError = null;
-    _queue.removeAt(0);
-    _ratingCounts[rating]++;
-    if (rating == ReviewRating.forgot) {
-      _queue.add(updated); // gặp lại ở cuối phiên
-    } else {
-      _completed++;
-    }
-    _safeNotify();
-
-    if (_queue.isEmpty) {
-      _tracker.bump(); // làm mới tóm tắt + thống kê
-      await _reminders.reschedule();
-    }
-    return true;
-  }
-
-  /// Rời phiên giữa chừng (kết quả đã học vẫn được giữ).
-  void endSession() {
-    final alreadyReported = isSessionFinished; // đã bump khi học xong thẻ cuối
-    final hadProgress = _ratingCounts.any((c) => c > 0);
-    _queue = [];
-    _started = false;
-    _safeNotify();
-    if (hadProgress && !alreadyReported) {
-      _tracker.bump();
-      _reminders.reschedule();
-    }
+    return [...due.take(maxDuePerSession), ...fresh];
   }
 
   void _safeNotify() {

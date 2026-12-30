@@ -20,6 +20,14 @@ class ContinueLesson {
   double get progress => total == 0 ? 0 : studied / total;
 }
 
+/// Từ hay sai: từ chưa thuộc và số lần đã chấm "Quên" hoặc trả lời sai.
+class HardWord {
+  const HardWord(this.word, this.wrongCount);
+
+  final Word word;
+  final int wrongCount;
+}
+
 /// Truy cập dữ liệu cho việc học flashcard và thống kê.
 abstract class StudyRepository {
   /// Các từ đến hạn ôn (next_review <= [before]), cũ nhất trước.
@@ -55,6 +63,9 @@ abstract class StudyRepository {
 
   /// Các từ đã học (đã có lịch ôn), đến hạn trước, tối đa [limit] từ.
   Future<List<Word>> getReviewWords({int limit = 300});
+
+  /// Các từ chưa thuộc đã sai từ [minWrong] lần, sai nhiều nhất trước.
+  Future<List<HardWord>> getHardWords({int minWrong = 2, int limit = 50});
 
   /// Đánh dấu một từ là đã thuộc: dời lịch ôn sang 30 ngày sau.
   Future<void> markMemorized(int wordId, DateTime now);

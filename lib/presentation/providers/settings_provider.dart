@@ -76,6 +76,11 @@ class SettingsProvider extends ChangeNotifier {
     await _repository.setAvatarPath(path);
   }
 
+  /// Mã bản sao lưu mà dữ liệu trên máy đang khớp, null nếu chưa sao lưu hay khôi phục.
+  Future<String?> backupId() => _repository.getBackupId();
+
+  Future<void> setBackupId(String value) => _repository.setBackupId(value);
+
   Future<void> setLastBackup(DateTime value) async {
     _lastBackup = value;
     notifyListeners();

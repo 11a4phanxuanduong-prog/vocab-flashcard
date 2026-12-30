@@ -6,6 +6,7 @@ import '../models/deck.dart';
 import '../models/deck_backup.dart';
 import '../models/word.dart';
 import '../repositories/import_repository.dart';
+import 'oxford_corrections.dart';
 
 /// Nạp Oxford 3000 từ file CSV trong assets thành các bài học nhỏ (khoảng 10 từ).
 ///
@@ -18,6 +19,7 @@ class OxfordImporter {
   static const String assetPath = 'assets/data/oxford3000.csv';
   static const String _flagKey = 'oxford_lessons_imported_v4';
   static const String _migrateKey = 'oxford_legacy_migrated_v4';
+  static const String _fixKey = 'oxford_data_fixed_v5';
 
   /// Từ ngoài Oxford 3000 (do AI thêm) nằm ở cấp này.
   static const String extraLevel = 'Mở rộng';
@@ -36,20 +38,48 @@ class OxfordImporter {
   final ImportRepository _repository;
   final AssetBundle _bundle;
 
-  /// Chỉ nạp ở lần chạy đầu của phiên bản dữ liệu này. Trả về số từ đã thêm (0 nếu đã nạp).
-  Future<int> importIfFirstRun() async {
+  static String _own(String key, String uid) => '$key@$uid';
+
+  /// Kho chung của bản cũ đã được giao cho [uid]: các mốc đã nạp đi theo kho đó.
+  static Future<void> adoptSharedFlags(SharedPreferences prefs, String uid) async {
+    for (final key in const [_flagKey, _migrateKey]) {
+      if (prefs.getBool(key) ?? false) await prefs.setBool(_own(key, uid), true);
+      await prefs.remove(key);
+    }
+  }
+
+  /// Chuẩn bị kho của tài khoản [uid]: nạp ở lần đầu, chuyển bộ kiểu cũ và sửa dữ liệu sai.
+  /// Trả về số từ đã thêm (0 nếu đã nạp).
+  Future<int> prepare(String uid) async {
     final prefs = await SharedPreferences.getInstance();
+    final flagKey = _own(_flagKey, uid);
+    final migrateKey = _own(_migrateKey, uid);
+    final fixKey = _own(_fixKey, uid);
     var added = 0;
-    if (!(prefs.getBool(_flagKey) ?? false)) {
+    if (!(prefs.getBool(flagKey) ?? false)) {
       added = await importNow();
-      await prefs.setBool(_flagKey, true);
+      await prefs.setBool(flagKey, true);
     }
     // Bản cũ nạp mỗi cấp một bộ lớn và các bộ chủ đề riêng: chép tiến độ học sang bài mới rồi bỏ bộ cũ.
-    if (!(prefs.getBool(_migrateKey) ?? false)) {
+    if (!(prefs.getBool(migrateKey) ?? false)) {
       await _repository.migrateLegacyDecks();
-      await prefs.setBool(_migrateKey, true);
+      await prefs.setBool(migrateKey, true);
+    }
+    if (!(prefs.getBool(fixKey) ?? false)) {
+      await fixData();
+      await prefs.setBool(fixKey, true);
     }
     return added;
+  }
+
+  /// Đưa phiên âm và chủ đề đã sửa trong CSV vào dữ liệu có sẵn, giữ nguyên tiến độ học.
+  /// Gọi lại sau khi khôi phục, vì bản sao lưu cũ còn chứa dữ liệu sai.
+  Future<int> fixData() async {
+    final csv = await _bundle.loadString(assetPath);
+    return _repository.applyCorrections(
+      buildDecks(csv, DateTime.now()),
+      oldPhonetics: oldPhonetics,
+    );
   }
 
   /// Nạp ngay (bài nào đã tồn tại sẽ được bỏ qua). Trả về số từ đã thêm.

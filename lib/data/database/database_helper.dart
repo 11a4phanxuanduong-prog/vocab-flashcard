@@ -1,15 +1,16 @@
+import 'dart:io';
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-import '../seed/seed_data.dart';
-
-/// Quản lý kết nối SQLite: tạo bảng, nạp dữ liệu mẫu ở lần chạy đầu.
+/// Quản lý kết nối SQLite: tạo bảng, nâng cấp lược đồ và tách tệp theo tài khoản.
 class DatabaseHelper {
   DatabaseHelper._();
 
   static final DatabaseHelper instance = DatabaseHelper._();
 
-  static const String _dbName = 'vocab_flashcard.db';
+  /// Tệp chung của các bản cũ, khi mọi tài khoản trên máy còn dùng một kho.
+  static const String _sharedDbName = 'vocab_flashcard.db';
   static const int _dbVersion = 4;
 
   static const String tableDecks = 'decks';
@@ -19,13 +20,50 @@ class DatabaseHelper {
 
   Future<Database>? _opening;
 
-  Future<Database> get database => _opening ??= _open();
+  /// Chưa đăng nhập thì dùng kho tạm trong bộ nhớ, không ghi gì xuống máy.
+  Future<Database> get database => _opening ??= _open(inMemoryDatabasePath);
 
-  Future<Database> _open() async {
-    final path = p.join(await getDatabasesPath(), _dbName);
+  /// Đổi sang kho của tài khoản [uid] (null: kho tạm khi đã đăng xuất).
+  /// Trả về true nếu tài khoản này vừa nhận kho chung của bản cũ.
+  Future<bool> useAccount(String? uid) async {
+    final previous = _opening;
+    var adopted = false;
+    // Gán ngay để truy vấn mới phải chờ kho mới, không chạm vào kho cũ.
+    final opening = _opening = () async {
+      // Đóng kho cũ trước: mở lại cùng một tệp khi chưa đóng sẽ nhận về chính kết nối cũ.
+      try {
+        await (await previous)?.close();
+      } catch (_) {}
+      if (uid == null) return _open(inMemoryDatabasePath);
+      final dir = await getDatabasesPath();
+      final path = p.join(dir, 'vocab_flashcard_$uid.db');
+      adopted = await _adoptSharedFile(p.join(dir, _sharedDbName), path);
+      return _open(path);
+    }();
+    try {
+      await opening;
+    } catch (_) {
+      if (identical(_opening, opening)) _opening = null;
+      rethrow;
+    }
+    return adopted;
+  }
+
+  /// Tài khoản đăng nhập đầu tiên sau khi cập nhật nhận kho chung của bản cũ.
+  static Future<bool> _adoptSharedFile(String shared, String target) async {
+    if (!await File(shared).exists() || await File(target).exists()) return false;
+    // Mở rồi đóng để SQLite gộp nốt các tệp nhật ký trước khi đổi tên.
+    await (await openDatabase(shared)).close();
+    await File(shared).rename(target);
+    return true;
+  }
+
+  Future<Database> _open(String path) async {
     return openDatabase(
       path,
       version: _dbVersion,
+      // Hai kho tạm liên tiếp không được dùng chung một kết nối.
+      singleInstance: path != inMemoryDatabasePath,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
@@ -69,7 +107,6 @@ class DatabaseHelper {
     await db.execute('CREATE INDEX idx_words_deck ON $tableWords (deck_id)');
 
     await _createHistoryTables(db);
-    await _seed(db);
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
@@ -125,31 +162,5 @@ class DatabaseHelper {
         taken_at INTEGER NOT NULL
       )
     ''');
-  }
-
-  Future<void> _seed(Database db) async {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    for (final deck in SeedData.decks) {
-      final deckId = await db.insert(tableDecks, {
-        'name': deck.name,
-        'description': deck.description,
-        'color': deck.colorIndex,
-        'language': deck.language,
-        'created_at': now,
-      });
-      final batch = db.batch();
-      for (final w in deck.words) {
-        batch.insert(tableWords, {
-          'deck_id': deckId,
-          'word': w.word,
-          'phonetic': w.phonetic,
-          'part_of_speech': w.partOfSpeech,
-          'meaning': w.meaning,
-          'example': w.example,
-          'created_at': now,
-        });
-      }
-      await batch.commit(noResult: true);
-    }
   }
 }

@@ -1,3 +1,4 @@
+import '../../core/utils/sm2.dart';
 import '../database/database_helper.dart';
 import '../models/word.dart';
 import 'study_repository.dart';
@@ -198,6 +199,23 @@ class SqliteStudyRepository implements StudyRepository {
       limit: limit,
     );
     return rows.map(Word.fromMap).toList();
+  }
+
+  @override
+  Future<List<HardWord>> getHardWords({int minWrong = 2, int limit = 50}) async {
+    final db = await _helper.database;
+    final rows = await db.rawQuery(
+      'SELECT w.*, COUNT(l.id) AS wrong_count '
+      'FROM ${DatabaseHelper.tableStudyLogs} l '
+      'JOIN ${DatabaseHelper.tableWords} w ON w.id = l.word_id '
+      'WHERE l.rating = ? AND w.mastery < ? '
+      'GROUP BY w.id HAVING COUNT(l.id) >= ? '
+      'ORDER BY wrong_count DESC, MAX(l.studied_at) DESC LIMIT ?',
+      [ReviewRating.forgot, MasteryLevel.mastered, minWrong, limit],
+    );
+    return [
+      for (final r in rows) HardWord(Word.fromMap(r), (r['wrong_count'] as int?) ?? 0),
+    ];
   }
 
   @override

@@ -48,6 +48,7 @@ class QuizQuestion {
     required this.correct,
     this.options = const [],
     this.pairs = const [],
+    this.alsoCorrect = const {},
   });
 
   final Word word;
@@ -60,6 +61,9 @@ class QuizQuestion {
 
   /// Dạng ghép cặp: các từ cần ghép với nghĩa của chúng.
   final List<Word> pairs;
+
+  /// Các từ khác cùng nghĩa với đề bài, trả lời bằng từ nào cũng được tính đúng.
+  final Set<String> alsoCorrect;
 }
 
 class QuizAnswerRecord {

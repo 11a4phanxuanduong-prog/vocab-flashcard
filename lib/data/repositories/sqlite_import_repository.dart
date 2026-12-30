@@ -92,6 +92,74 @@ class SqliteImportRepository implements ImportRepository {
   }
 
   @override
+  Future<int> applyCorrections(
+    List<DeckBackup> decks, {
+    required Map<String, String> oldPhonetics,
+  }) async {
+    final db = await _helper.database;
+    String wordKey(String group, Object? word, Object? pos, Object? meaning) =>
+        '$group|$word|$pos|$meaning';
+    String deckKey(String group, String topic, String name) => '$group|$topic|$name';
+
+    var fixed = 0;
+    await db.transaction((txn) async {
+      final deckIds = <String, int>{
+        for (final d in await txn.query(DatabaseHelper.tableDecks, where: "topic <> ''"))
+          deckKey(d['group_name'] as String, d['topic'] as String, d['name'] as String):
+              d['id'] as int,
+      };
+      final rows = await txn.rawQuery(
+        'SELECT w.id, w.deck_id, w.word, w.part_of_speech, w.meaning, w.phonetic, d.group_name '
+        'FROM ${DatabaseHelper.tableWords} w '
+        "JOIN ${DatabaseHelper.tableDecks} d ON d.id = w.deck_id WHERE d.topic <> ''",
+      );
+      final current = {
+        for (final r in rows)
+          wordKey(r['group_name'] as String, r['word'], r['part_of_speech'], r['meaning']): r,
+      };
+
+      final touched = <int>{};
+      final batch = txn.batch();
+      for (final b in decks) {
+        // Người dùng đã xóa hoặc đổi tên bài đích thì để từ ở chỗ cũ.
+        final target = deckIds[deckKey(b.deck.groupName, b.deck.topic, b.deck.name)];
+        for (final w in b.words) {
+          final r = current[wordKey(b.deck.groupName, w.word, w.partOfSpeech, w.meaning)];
+          if (r == null) continue;
+          final from = r['deck_id'] as int;
+          final changes = <String, Object?>{
+            if (r['phonetic'] != w.phonetic && r['phonetic'] == oldPhonetics[w.word])
+              'phonetic': w.phonetic,
+            if (target != null && target != from) 'deck_id': target,
+          };
+          if (changes.isEmpty) continue;
+          fixed++;
+          batch.update(
+            DatabaseHelper.tableWords,
+            changes,
+            where: 'id = ?',
+            whereArgs: [r['id']],
+          );
+          if (changes.containsKey('deck_id')) touched.addAll([from, target!]);
+        }
+      }
+      // Mô tả bài có ghi số từ nên phải đổi theo.
+      for (final b in decks) {
+        final id = deckIds[deckKey(b.deck.groupName, b.deck.topic, b.deck.name)];
+        if (id == null || !touched.contains(id)) continue;
+        batch.update(
+          DatabaseHelper.tableDecks,
+          {'description': b.deck.description},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+      }
+      await batch.commit(noResult: true);
+    });
+    return fixed;
+  }
+
+  @override
   Future<int> addDecks(List<DeckBackup> decks) async {
     final db = await _helper.database;
     var added = 0;

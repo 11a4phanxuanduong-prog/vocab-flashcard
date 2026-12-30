@@ -5,15 +5,38 @@ import 'package:flutter/foundation.dart';
 import '../../data/services/auth_service.dart';
 
 class AuthProvider extends ChangeNotifier {
-  AuthProvider(this._service) {
+  /// [onAccountChanged] mở kho dữ liệu của tài khoản vừa đăng nhập (null: đã đăng xuất).
+  AuthProvider(this._service, {this.onAccountChanged}) {
     _user = _service.currentUser;
+    _openAccount().ignore();
     _sub = _service.userChanges.listen((u) {
       _user = u;
+      _openAccount().ignore();
       _safeNotify();
     });
   }
 
   final AuthService _service;
+  final Future<void> Function(String? uid)? onAccountChanged;
+
+  (String?,)? _openedFor;
+  Future<void> _opened = Future.value();
+
+  /// Mở kho của tài khoản hiện tại; gọi lại với cùng tài khoản thì chờ lần mở trước.
+  Future<void> _openAccount() {
+    final uid = _user?.uid;
+    if (_openedFor == (uid,)) return _opened;
+    _openedFor = (uid,);
+    return _opened = () async {
+      try {
+        await onAccountChanged?.call(uid);
+      } catch (_) {
+        _openedFor = null; // lần sau thử mở lại
+        rethrow;
+      }
+    }();
+  }
+
   StreamSubscription<AppUser?>? _sub;
   AppUser? _user;
   bool _busy = false;
@@ -29,18 +52,28 @@ class AuthProvider extends ChangeNotifier {
   bool get requiresLogin => !isSignedIn;
 
   /// Các hàm dưới đây trả về null nếu thành công, hoặc thông báo lỗi tiếng Việt.
-  Future<String?> signInWithGoogle() => _run(() => _service.signInWithGoogle());
+  Future<String?> signInWithGoogle() => _signIn(() => _service.signInWithGoogle());
 
   Future<String?> signInWithEmail(String email, String password) =>
-      _run(() => _service.signInWithEmail(email, password));
+      _signIn(() => _service.signInWithEmail(email, password));
 
   Future<String?> signUpWithEmail(String email, String password, String name) =>
-      _run(() => _service.signUpWithEmail(email, password, name));
+      _signIn(() => _service.signUpWithEmail(email, password, name));
+
+  Future<String?> sendPasswordReset(String email) =>
+      _run(() => _service.sendPasswordReset(email));
 
   Future<void> signOut() => _service.signOut();
 
   Future<String?> updateDisplayName(String name) =>
       _run(() => _service.updateDisplayName(name));
+
+  /// Chỉ báo đăng nhập xong khi kho của tài khoản đó đã mở, để màn hình chính
+  /// không kịp hiện dữ liệu của người khác.
+  Future<String?> _signIn(Future<AppUser> Function() action) => _run(() async {
+        _user = await action();
+        await _openAccount();
+      });
 
   Future<String?> _run(Future<void> Function() action) async {
     _busy = true;

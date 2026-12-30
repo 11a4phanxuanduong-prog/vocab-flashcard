@@ -128,7 +128,7 @@ class _QuestionViewState extends State<_QuestionView> {
                   key: ValueKey('m${quiz.index}'),
                   pairs: q.pairs,
                   locked: answer != null,
-                  onDone: (perfect) => quiz.submitMatching(perfect: perfect),
+                  onDone: (wrongIds) => quiz.submitMatching(wrongIds: wrongIds),
                 )
               else if (q.mode.isTyping)
                 _typingInput(answer)
@@ -427,7 +427,7 @@ class _MatchingBoard extends StatefulWidget {
 
   final List<Word> pairs;
   final bool locked;
-  final void Function(bool perfect) onDone;
+  final void Function(Set<int> wrongIds) onDone;
 
   @override
   State<_MatchingBoard> createState() => _MatchingBoardState();
@@ -438,7 +438,7 @@ class _MatchingBoardState extends State<_MatchingBoard> {
   final Set<int> _matched = {};
   int? _selected;
   int? _flashRight;
-  int _mistakes = 0;
+  final Set<int> _wrongIds = {};
   bool _reported = false;
 
   @override
@@ -468,11 +468,11 @@ class _MatchingBoardState extends State<_MatchingBoard> {
       });
       if (_matched.length == widget.pairs.length && !_reported) {
         _reported = true;
-        widget.onDone(_mistakes == 0);
+        widget.onDone(_wrongIds);
       }
     } else {
       setState(() {
-        _mistakes++;
+        _wrongIds.addAll([widget.pairs[sel].id!, right.id!]);
         _flashRight = j;
       });
       await Future<void>.delayed(const Duration(milliseconds: 450));

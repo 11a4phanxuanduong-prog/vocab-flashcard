@@ -48,7 +48,10 @@ class AppRouter {
         );
       case AppRoutes.flashcard:
         final args = settings.arguments as FlashcardArgs;
-        return _page(FlashcardScreen(title: args.title, deck: args.deck), settings);
+        return _page(
+          FlashcardScreen(title: args.title, deck: args.deck, mode: args.mode),
+          settings,
+        );
       case AppRoutes.quiz:
         return _page(const QuizScreen(), settings);
       case AppRoutes.review:

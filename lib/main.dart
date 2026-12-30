@@ -12,6 +12,7 @@ import 'data/repositories/sqlite_import_repository.dart';
 import 'data/repositories/sqlite_quiz_repository.dart';
 import 'data/repositories/sqlite_study_repository.dart';
 import 'data/repositories/sqlite_word_repository.dart';
+import 'data/services/account_store.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cloud_sync_service.dart';
 import 'data/services/image_service.dart';
@@ -45,14 +46,13 @@ Future<void> main() async {
   final studyRepository = SqliteStudyRepository(db);
   final backupRepository = SqliteBackupRepository(db);
 
-  // Nạp Oxford 3000 ở lần chạy đầu. Lỗi ở bước này không được làm app dừng.
+  // Mỗi tài khoản một kho dữ liệu; Oxford 3000 được nạp ở lần đăng nhập đầu của tài khoản.
   final oxfordImporter = OxfordImporter(SqliteImportRepository(db));
-  // Chạy nền để không chặn việc hiện giao diện; xong thì các provider tự tải lại.
-  final initialImport = () async {
-    try {
-      await oxfordImporter.importIfFirstRun();
-    } catch (_) {}
-  }();
+  final accounts = AccountStore(
+    database: db,
+    settings: settingsRepository,
+    importer: oxfordImporter,
+  );
 
   final reminderService = LocalReminderService(settingsRepository, studyRepository);
   await reminderService.init().timeout(const Duration(seconds: 3), onTimeout: () {});
@@ -79,7 +79,8 @@ Future<void> main() async {
         ...buildAppProviders(
           themeProvider: themeProvider,
           deps: deps,
-          initialImport: initialImport,
+          openAccount: accounts.open,
+          afterRestore: oxfordImporter.fixData,
         ),
         Provider<OxfordImporter>.value(value: oxfordImporter),
       ],

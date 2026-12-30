@@ -13,4 +13,12 @@ abstract class ImportRepository {
   /// trong đó đều chuyển được; bộ còn từ không tìm thấy bản mới được giữ lại. Bộ do người dùng
   /// tự tạo không bị đụng tới. Trả về số bộ cũ đã xóa.
   Future<int> migrateLegacyDecks();
+
+  /// Sửa các từ nạp sẵn cho khớp [decks]: đổi phiên âm nếu còn đúng giá trị trong
+  /// [oldPhonetics], chuyển từ sang bài mới nếu chủ đề hoặc số bài đã đổi.
+  /// Tiến độ học đi theo từ. Trả về số từ đã sửa.
+  Future<int> applyCorrections(
+    List<DeckBackup> decks, {
+    required Map<String, String> oldPhonetics,
+  });
 }

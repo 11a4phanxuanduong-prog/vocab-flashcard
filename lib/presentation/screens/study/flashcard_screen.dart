@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/routes/route_args.dart';
 import '../../../core/utils/sm2.dart';
 import '../../../core/utils/streak.dart';
 import '../../../data/models/deck.dart';
@@ -14,16 +15,23 @@ import '../../providers/flashcard_session.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/progress_tracker.dart';
 import '../../providers/stats_provider.dart';
+import '../../providers/study_provider.dart';
 import '../../widgets/flip_card.dart';
 import '../words/word_details_screen.dart';
 
-/// Học một bài bằng flashcard: lật thẻ, nghe phát âm, chấm "Cần luyện thêm" / "Đã biết" (SM-2).
+/// Học một bài bằng flashcard: lật thẻ, nghe phát âm, chấm Quên / Khó / Tốt / Dễ (SM-2).
 ///
-/// Nếu [deck] là null thì đây là phiên "Ôn tập" gồm các từ đã đến hạn ôn.
+/// [mode] cho biết thẻ lấy từ đâu: một bài, từ đến hạn, phiên hôm nay hoặc từ hay sai.
 class FlashcardScreen extends StatefulWidget {
-  const FlashcardScreen({super.key, required this.title, this.deck});
+  const FlashcardScreen({
+    super.key,
+    required this.title,
+    required this.mode,
+    this.deck,
+  });
 
   final String title;
+  final FlashcardMode mode;
   final Deck? deck;
 
   @override
@@ -50,20 +58,24 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     final words = context.read<WordRepository>();
     final tracker = context.read<ProgressTracker>();
     final reminders = context.read<ReminderService>();
+    final today = context.read<StudyProvider>();
     try {
-      final List<Word> list;
-      if (widget.deck != null) {
-        list = await words.getByDeck(widget.deck!.id!);
-      } else {
-        final now = DateTime.now();
-        final endOfDay = DateTime(now.year, now.month, now.day + 1)
-            .subtract(const Duration(milliseconds: 1));
-        list = await study.getDueWords(before: endOfDay);
-      }
+      final now = DateTime.now();
+      final endOfDay = DateTime(now.year, now.month, now.day + 1)
+          .subtract(const Duration(milliseconds: 1));
+      final list = switch (widget.mode) {
+        FlashcardMode.lesson => await words.getByDeck(widget.deck!.id!),
+        FlashcardMode.due => (await study.getDueWords(before: endOfDay))
+            .take(StudyProvider.maxDuePerSession)
+            .toList(),
+        FlashcardMode.today => await today.todayWords(),
+        FlashcardMode.hard => [for (final h in await study.getHardWords()) h.word],
+      };
       if (!mounted) return;
       setState(() {
         _session = FlashcardSession(
-          words: list.take(widget.deck != null ? list.length : 30).toList(),
+          words: list,
+          practice: widget.mode == FlashcardMode.hard,
           study: study,
           wordRepository: words,
           tracker: tracker,
@@ -121,9 +133,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     await showDialog<void>(
       context: context,
       builder: (c) => _CompleteDialog(
-        total: s.total,
+        total: s.wordCount,
         counts: s.ratingCounts,
-        rated: s.ratedCount,
+        rated: s.ratedWordCount,
         streak: streak,
         extended: extended,
       ),
@@ -150,7 +162,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                       : s == null
                           ? const Center(child: CircularProgressIndicator())
                           : s.isEmpty
-                              ? _Empty(isReview: widget.deck == null)
+                              ? _Empty(mode: widget.mode)
                               : ListenableBuilder(
                                   listenable: s,
                                   builder: (context, _) => _body(context, s),
@@ -222,10 +234,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 showBack: s.flipped,
                 onTap: s.flip,
                 front: _CardFace(
-                  label: context.tr(
-                    'TỪ ${(s.index + 1).toString().padLeft(2, '0')}',
-                    'WORD ${(s.index + 1).toString().padLeft(2, '0')}',
-                  ),
+                  label: s.isRelearning
+                      ? context.tr('HỌC LẠI', 'LEARN AGAIN')
+                      : context.tr(
+                          'TỪ ${(s.index + 1).toString().padLeft(2, '0')}',
+                          'WORD ${(s.index + 1).toString().padLeft(2, '0')}',
+                        ),
                   favorite: word.isFavorite,
                   onFavorite: s.toggleFavorite,
                   footer: context.tr('Chạm vào thẻ để xem nghĩa', 'Tap card to reveal meaning'),
@@ -253,23 +267,18 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: _AnswerButton(
-                  label: context.tr('Cần luyện thêm', 'Need Practice'),
-                  selected: s.currentRating == ReviewRating.forgot,
-                  filled: false,
-                  onTap: () => _answer(s, ReviewRating.forgot),
+              for (final rating in ReviewRating.all) ...[
+                if (rating != ReviewRating.all.first) const SizedBox(width: 8),
+                Expanded(
+                  child: _AnswerButton(
+                    label: _ratingLabel(context, rating),
+                    days: _daysFor(s, rating),
+                    color: _ratingColor(scheme, rating),
+                    selected: s.currentRating == rating,
+                    onTap: () => _answer(s, rating),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _AnswerButton(
-                  label: context.tr('Đã biết', 'I Know It'),
-                  selected: s.currentRating == ReviewRating.good,
-                  filled: true,
-                  onTap: () => _answer(s, ReviewRating.good),
-                ),
-              ),
+              ],
             ],
           ),
           if (s.error != null) ...[
@@ -516,59 +525,81 @@ class _CardFace extends StatelessWidget {
   }
 }
 
+String _ratingLabel(BuildContext context, int rating) => context.tr(
+      ReviewRating.label(rating),
+      const ['Forgot', 'Hard', 'Good', 'Easy'][rating],
+    );
+
+Color _ratingColor(ColorScheme scheme, int rating) {
+  final dark = scheme.brightness == Brightness.dark;
+  Color readable(Color c) => dark ? Color.lerp(c, Colors.white, 0.4)! : c;
+  return switch (rating) {
+    ReviewRating.forgot => readable(scheme.error),
+    ReviewRating.hard => dark ? Colors.orange.shade300 : Colors.orange.shade900,
+    ReviewRating.easy => dark ? Colors.green.shade300 : Colors.green.shade800,
+    _ => readable(scheme.primary),
+  };
+}
+
+/// Số ngày đến lần ôn sau nếu chọn [rating]. Thẻ đã chấm chỉ hiện ở mức đã chọn;
+/// mức không làm đổi lịch ôn thì không hiện số ngày.
+int? _daysFor(FlashcardSession s, int rating) {
+  if (s.currentRating == null) {
+    return s.changesSchedule(rating) ? s.previewDays(rating) : null;
+  }
+  return s.currentRating == rating ? s.current!.intervalDays : null;
+}
+
+/// Nút chấm mức nhớ: tên mức và số ngày đến lần ôn sau.
 class _AnswerButton extends StatelessWidget {
   const _AnswerButton({
     required this.label,
+    required this.days,
+    required this.color,
     required this.selected,
-    required this.filled,
     required this.onTap,
   });
 
   final String label;
+  final int? days;
+  final Color color;
   final bool selected;
-  final bool filled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final bg = filled ? scheme.primary : scheme.surfaceContainerLowest;
-    final fg = filled ? Colors.white : scheme.onSurface;
+    final d = days;
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
       child: Material(
-        color: bg,
+        color: selected ? color.withValues(alpha: 0.14) : scheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: selected
-                ? (filled ? scheme.onPrimaryContainer : scheme.primary)
-                : (filled ? scheme.primary : scheme.outline),
-            width: selected ? 2.5 : 1.5,
-          ),
+          side: BorderSide(color: color, width: selected ? 2.5 : 1.5),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
-          child: SizedBox(
-            height: 54,
-            child: Center(
-              child: Row(
+          child: Container(
+            height: 58,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (selected) ...[
-                    Icon(Icons.check_rounded, size: 18, color: fg),
-                    const SizedBox(width: 6),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: fg),
-                    ),
+                  Text(
+                    label,
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: color),
                   ),
+                  if (d != null)
+                    Text(
+                      context.tr('$d ngày', d == 1 ? '1 day' : '$d days'),
+                      style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                    ),
                 ],
               ),
             ),
@@ -580,24 +611,33 @@ class _AnswerButton extends StatelessWidget {
 }
 
 class _Empty extends StatelessWidget {
-  const _Empty({required this.isReview});
+  const _Empty({required this.mode});
 
-  final bool isReview;
+  final FlashcardMode mode;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.all(32),
         child: Center(
           child: Text(
-            isReview
-                ? context.tr(
-                    'Hôm nay không có từ nào đến hạn ôn. Hãy học thêm một bài mới.',
-                    'No words are due today. Study a new lesson.',
-                  )
-                : context.tr(
-                    'Bài này chưa có từ nào.',
-                    'This lesson has no words yet.',
-                  ),
+            switch (mode) {
+              FlashcardMode.lesson => context.tr(
+                  'Bài này chưa có từ nào.',
+                  'This lesson has no words yet.',
+                ),
+              FlashcardMode.due => context.tr(
+                  'Hôm nay không có từ nào đến hạn ôn. Hãy học thêm một bài mới.',
+                  'No words are due today. Study a new lesson.',
+                ),
+              FlashcardMode.today => context.tr(
+                  'Bạn đã học xong phần của hôm nay. Muốn học thêm, hãy mở một bài ở tab Học.',
+                  "You are done for today. Open a lesson in the Learn tab to study more.",
+                ),
+              FlashcardMode.hard => context.tr(
+                  'Chưa có từ nào sai từ 2 lần trở lên.',
+                  'No words missed two or more times yet.',
+                ),
+            },
             textAlign: TextAlign.center,
           ),
         ),
@@ -660,10 +700,8 @@ class _CompleteDialog extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 [
-                  if (counts[ReviewRating.forgot] > 0)
-                    '${context.tr('Cần luyện thêm', 'Need practice')} ${counts[ReviewRating.forgot]}',
-                  if (counts[ReviewRating.good] > 0)
-                    '${context.tr('Đã biết', 'Knew it')} ${counts[ReviewRating.good]}',
+                  for (final r in ReviewRating.all)
+                    if (counts[r] > 0) '${_ratingLabel(context, r)} ${counts[r]}',
                 ].join(' · '),
                 style: theme.textTheme.bodySmall,
               ),
@@ -672,8 +710,8 @@ class _CompleteDialog extends StatelessWidget {
             Text(
               rated == 0
                   ? context.tr(
-                      'Chọn "Cần luyện thêm" hoặc "Đã biết" để bài học được tính vào chuỗi ngày học.',
-                      'Choose "Need Practice" or "I Know It" so the lesson counts toward your streak.',
+                      'Chọn một mức nhớ (Quên, Khó, Tốt, Dễ) để bài học được tính vào chuỗi ngày học.',
+                      'Rate your recall (Forgot, Hard, Good, Easy) so the lesson counts toward your streak.',
                     )
                   : Streak.celebration(streak, extendedToday: extended, en: en),
               textAlign: TextAlign.center,
