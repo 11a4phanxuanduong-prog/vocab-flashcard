@@ -182,24 +182,26 @@ class _StreakCard extends StatelessWidget {
             children: [
               const Icon(Icons.local_fire_department_outlined, color: onPrimary, size: 30),
               const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.tr('Chuỗi $streak ngày', '$streak Days Streak'),
-                    style: const TextStyle(
-                      color: onPrimary,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('Chuỗi $streak ngày', '$streak Days Streak'),
+                      style: const TextStyle(
+                        color: onPrimary,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
-                  Text(
-                    streak > 0
-                        ? context.tr('Bạn đang rất tốt!', "You're on a roll!")
-                        : context.tr('Hãy bắt đầu chuỗi hôm nay', 'Start your streak today'),
-                    style: TextStyle(color: soft, fontSize: 13),
-                  ),
-                ],
+                    Text(
+                      streak > 0
+                          ? context.tr('Bạn đang rất tốt!', "You're on a roll!")
+                          : context.tr('Hãy bắt đầu chuỗi hôm nay', 'Start your streak today'),
+                      style: TextStyle(color: soft, fontSize: 13),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -208,9 +210,15 @@ class _StreakCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (var i = 0; i < 7; i++)
-                _DayDot(
-                  letter: letters[i],
-                  state: _stateOf(monday.add(Duration(days: i)), today, stats),
+                Flexible(
+                  // Màn hình hẹp (320 px) không đủ chỗ cho bảy chấm cỡ thường.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _DayDot(
+                      letter: letters[i],
+                      state: _stateOf(monday.add(Duration(days: i)), today, stats),
+                    ),
+                  ),
                 ),
             ],
           ),

@@ -1,7 +1,7 @@
 # Danh sách kiểm tra tính năng (chạy thử trên máy)
 
 Chạy `flutter run` từ thư mục có đường dẫn không dấu, đi lần lượt từng mục và đánh dấu `[x]`.
-Ghi chú "Test: có" nghĩa là phần logic đã có test tự động (`flutter test`, 91 test).
+Ghi chú "Test: có" nghĩa là phần logic đã có test tự động (`flutter test`, 92 test).
 
 ## 0. Cấu hình Firebase (làm trước, bắt buộc)
 - [ ] Tạo project Firebase, bật đăng nhập **Google**, thêm SHA-1 và SHA-256 của máy (xem README, mục "Cấu hình Firebase và đăng nhập Google").

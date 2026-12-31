@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../data/models/deck.dart';
 import '../../../data/models/word.dart';
@@ -88,12 +89,13 @@ class _WordFormScreenState extends State<WordFormScreen> {
 
   Future<void> _speak() async {
     final messenger = ScaffoldMessenger.of(context);
+    final tr = messenger.context.tr;
     final ok = await context
         .read<TtsService>()
         .speak(_word.text, language: widget.deck.language);
     if (!ok) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Không phát âm được từ này.')),
+        SnackBar(content: Text(tr('Không phát âm được từ này.', 'Could not pronounce this word.'))),
       );
     }
   }
@@ -103,7 +105,7 @@ class _WordFormScreenState extends State<WordFormScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_isEdit ? 'Sửa từ vựng' : 'Thêm từ vựng')),
+      appBar: AppBar(title: Text(_isEdit ? context.tr('Sửa từ vựng', 'Edit word') : context.tr('Thêm từ vựng', 'Add word'))),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -112,26 +114,26 @@ class _WordFormScreenState extends State<WordFormScreen> {
             TextFormField(
               controller: _word,
               decoration: InputDecoration(
-                labelText: 'Từ *',
+                labelText: context.tr('Từ *', 'Word *'),
                 suffixIcon: IconButton(
-                  tooltip: 'Phát âm',
+                  tooltip: context.tr('Phát âm', 'Pronounce'),
                   icon: const Icon(Icons.volume_up_outlined),
                   onPressed: _speak,
                 ),
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Vui lòng nhập từ' : null,
+                  (v == null || v.trim().isEmpty) ? context.tr('Vui lòng nhập từ', 'Please enter a word') : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _phonetic,
-              decoration: const InputDecoration(
-                labelText: 'Phiên âm',
+              decoration: InputDecoration(
+                labelText: context.tr('Phiên âm', 'Phonetic'),
                 hintText: '/həˈləʊ/',
               ),
             ),
             const SizedBox(height: 16),
-            Text('Loại từ', style: textTheme.titleSmall),
+            Text(context.tr('Loại từ', 'Part of speech'), style: textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -150,18 +152,18 @@ class _WordFormScreenState extends State<WordFormScreen> {
             TextFormField(
               controller: _meaning,
               maxLines: 2,
-              decoration: const InputDecoration(labelText: 'Nghĩa *'),
+              decoration: InputDecoration(labelText: context.tr('Nghĩa *', 'Meaning *')),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Vui lòng nhập nghĩa' : null,
+                  (v == null || v.trim().isEmpty) ? context.tr('Vui lòng nhập nghĩa', 'Please enter the meaning') : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _example,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Câu ví dụ'),
+              decoration: InputDecoration(labelText: context.tr('Câu ví dụ', 'Example sentence')),
             ),
             const SizedBox(height: 16),
-            Text('Hình ảnh minh họa', style: textTheme.titleSmall),
+            Text(context.tr('Hình ảnh minh họa', 'Illustration'), style: textTheme.titleSmall),
             const SizedBox(height: 8),
             if (_imagePath != null && File(_imagePath!).existsSync())
               ClipRRect(
@@ -170,15 +172,18 @@ class _WordFormScreenState extends State<WordFormScreen> {
               ),
             Row(
               children: [
-                OutlinedButton.icon(
-                  onPressed: _pickImage,
-                  icon: const Icon(Icons.image_outlined),
-                  label: Text(_imagePath == null ? 'Chọn ảnh' : 'Đổi ảnh'),
+                // Nút trong giao diện chung rộng hết hàng nên phải có Expanded.
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _pickImage,
+                    icon: const Icon(Icons.image_outlined),
+                    label: Text(_imagePath == null ? context.tr('Chọn ảnh', 'Choose image') : context.tr('Đổi ảnh', 'Change image')),
+                  ),
                 ),
                 if (_imagePath != null)
                   TextButton(
                     onPressed: () => setState(() => _imagePath = null),
-                    child: const Text('Bỏ ảnh'),
+                    child: Text(context.tr('Bỏ ảnh', 'Remove')),
                   ),
               ],
             ),
@@ -186,13 +191,13 @@ class _WordFormScreenState extends State<WordFormScreen> {
             TextFormField(
               controller: _note,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Ghi chú'),
+              decoration: InputDecoration(labelText: context.tr('Ghi chú', 'Note')),
             ),
             const SizedBox(height: 32),
             FilledButton.icon(
               onPressed: _save,
               icon: const Icon(Icons.save),
-              label: Text(_isEdit ? 'Lưu thay đổi' : 'Thêm từ'),
+              label: Text(_isEdit ? context.tr('Lưu thay đổi', 'Save changes') : context.tr('Thêm từ', 'Add word')),
             ),
           ],
         ),

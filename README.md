@@ -159,7 +159,7 @@ Ghi nguồn cũng hiển thị trong ứng dụng: Cài đặt › "Nguồn dữ
 flutter test
 ```
 
-91 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất), quên mật khẩu, cảnh báo ghi đè sao lưu và các màn hình chính. Test dùng repository, dịch vụ đăng nhập và đám mây giả nên không cần mạng hay Firebase; riêng `account_test.dart` chạy trên SQLite thật (`sqflite_common_ffi`) để kiểm tra việc tách dữ liệu theo tài khoản, sửa dữ liệu cũ và từ hay sai.
+92 test: SM-2, dựng quiz và phạm vi ra đề, thống kê, sao lưu, nạp bài học từ dữ liệu Oxford (mọi từ thuộc đúng một bài), gom bộ từ theo nhóm › chủ đề, phiên flashcard (lật, chấm, hoàn thành), chuỗi ngày học, luồng đăng nhập Google (bắt buộc, thất bại, đăng xuất), quên mật khẩu, cảnh báo ghi đè sao lưu, thêm từ và các màn hình chính. Test dùng repository, dịch vụ đăng nhập và đám mây giả nên không cần mạng hay Firebase; riêng `account_test.dart` chạy trên SQLite thật (`sqflite_common_ffi`) để kiểm tra việc tách dữ liệu theo tài khoản, sửa dữ liệu cũ và từ hay sai.
 
 ## Hạn chế đã biết
 

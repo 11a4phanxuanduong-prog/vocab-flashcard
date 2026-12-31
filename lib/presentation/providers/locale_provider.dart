@@ -4,9 +4,12 @@ import '../../data/repositories/settings_repository.dart';
 
 /// Ngôn ngữ giao diện: tiếng Việt (mặc định) hoặc tiếng Anh.
 class LocaleProvider extends ChangeNotifier {
-  LocaleProvider(this._repository);
+  LocaleProvider(this._repository, {this.onChanged});
 
   final SettingsRepository _repository;
+
+  /// Gọi sau khi lưu ngôn ngữ mới, để thông báo đã lên lịch cũng đổi theo.
+  final Future<void> Function()? onChanged;
 
   Locale _locale = const Locale('vi');
   Locale get locale => _locale;
@@ -25,6 +28,7 @@ class LocaleProvider extends ChangeNotifier {
     _locale = Locale(code);
     notifyListeners();
     await _repository.setLanguage(code);
+    await onChanged?.call();
   }
 }
 

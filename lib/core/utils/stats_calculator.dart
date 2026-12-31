@@ -27,15 +27,22 @@ class StatsCalculator {
     return count;
   }
 
+  static const List<String> _monthsEn = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+
   static List<ChartBucket> buckets(
     Map<DateTime, int> daily,
     StatsPeriod period,
-    DateTime today,
-  ) {
+    DateTime today, {
+    bool english = false,
+  }) {
     final t = dateOnly(today);
     switch (period) {
       case StatsPeriod.day:
-        const names = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+        final names = english
+            ? const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+            : const ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
         return [
           for (var i = 6; i >= 0; i--)
             () {
@@ -69,7 +76,7 @@ class StatsCalculator {
                   sum += count;
                 }
               });
-              return ChartBucket('T${first.month}', sum);
+              return ChartBucket(english ? _monthsEn[first.month - 1] : 'T${first.month}', sum);
             }(),
         ];
     }

@@ -102,6 +102,9 @@ void main() {
       expect(weeks.length, 8);
       expect(weeks.fold<int>(0, (a, b) => a + b.value), 10);
 
+      final daysEn = StatsCalculator.buckets(daily, StatsPeriod.day, today, english: true);
+      expect(daysEn.map((b) => b.label).toSet(), {'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'});
+
       final months = StatsCalculator.buckets(daily, StatsPeriod.month, today);
       expect(months.length, 6);
       expect(months.last.value, 10);

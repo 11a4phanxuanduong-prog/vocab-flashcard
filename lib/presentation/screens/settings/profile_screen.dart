@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../data/services/image_service.dart';
 import '../../providers/auth_provider.dart';
@@ -46,12 +47,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final settings = context.read<SettingsProvider>();
     final auth = context.read<AuthProvider>();
     final messenger = ScaffoldMessenger.of(context);
+    final tr = messenger.context.tr;
 
     await settings.setDisplayName(_name.text);
-    String message = 'Đã lưu hồ sơ';
+    String message = tr('Đã lưu hồ sơ', 'Profile saved');
     if (auth.isSignedIn) {
       final error = await auth.updateDisplayName(_name.text);
-      if (error != null) message = 'Đã lưu trên máy, nhưng chưa cập nhật tài khoản: $error';
+      if (error != null) message = tr('Đã lưu trên máy, nhưng chưa cập nhật tài khoản: $error', 'Saved on this device, but the account was not updated: $error');
     }
     messenger.showSnackBar(SnackBar(content: Text(message)));
   }
@@ -66,7 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final hasAvatar = avatar != null && File(avatar).existsSync();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hồ sơ cá nhân')),
+      appBar: AppBar(title: Text(context.tr('Hồ sơ cá nhân', 'Profile'))),
       body: Center(
         child: ConstrainedBox(
           constraints:
@@ -103,14 +105,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Center(
                   child: TextButton(
                     onPressed: () => settings.setAvatarPath(null),
-                    child: const Text('Xóa ảnh đại diện'),
+                    child: Text(context.tr('Xóa ảnh đại diện', 'Remove photo')),
                   ),
                 ),
               const SizedBox(height: 16),
               TextField(
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Tên hiển thị'),
+                decoration: InputDecoration(labelText: context.tr('Tên hiển thị', 'Display name')),
               ),
               if (auth.user?.email != null) ...[
                 const SizedBox(height: 12),
@@ -120,7 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ],
               const SizedBox(height: 24),
-              Text('Mục tiêu học mỗi ngày', style: theme.textTheme.titleMedium),
+              Text(context.tr('Mục tiêu học mỗi ngày', 'Daily goal'), style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -132,7 +134,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   SizedBox(
                     width: 120,
                     child: Text(
-                      '${settings.dailyGoal} từ',
+                      context.tr('${settings.dailyGoal} từ', '${settings.dailyGoal} words'),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.headlineSmall,
                     ),
@@ -160,7 +162,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               FilledButton.icon(
                 onPressed: _save,
                 icon: const Icon(Icons.save),
-                label: const Text('Lưu hồ sơ'),
+                label: Text(context.tr('Lưu hồ sơ', 'Save profile')),
               ),
             ],
           ),

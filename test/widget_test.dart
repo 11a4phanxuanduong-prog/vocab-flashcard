@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vocab_flashcard/app.dart';
 import 'package:vocab_flashcard/app_providers.dart';
 import 'package:vocab_flashcard/core/constants/app_constants.dart';
+import 'package:vocab_flashcard/core/routes/app_routes.dart';
+import 'package:vocab_flashcard/core/routes/route_args.dart';
 import 'package:vocab_flashcard/core/theme/app_colors.dart';
 import 'package:vocab_flashcard/data/models/deck.dart';
 import 'package:vocab_flashcard/data/repositories/settings_repository.dart';
@@ -95,6 +97,29 @@ void main() {
     expect(find.text('Bộ thử nghiệm'), findsOneWidget);
     expect(find.text('Ôn tập'), findsOneWidget);
     expect(find.text('Quiz'), findsOneWidget);
+  });
+
+  testWidgets('Thêm từ mới vào bộ của mình', (tester) async {
+    final deck = Deck(id: 1, name: 'Bộ thử nghiệm', createdAt: DateTime(2026, 1, 1));
+    final env = TestEnv(decks: [deck]);
+    await _openApp(tester, env);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pushNamed(
+          AppRoutes.deckDetail,
+          arguments: DeckDetailArgs(deck),
+        );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Thêm từ'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Từ *'), 'apple');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Nghĩa *'), 'quả táo');
+    final save = find.widgetWithText(FilledButton, 'Thêm từ');
+    await tester.scrollUntilVisible(save, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Chọn ảnh'), findsOneWidget);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(env.words.items.map((w) => (w.word, w.meaning)), [('apple', 'quả táo')]);
   });
 
   testWidgets('Có thể chuyển giữa các tab', (tester) async {
@@ -301,8 +326,11 @@ void main() {
 
     await tester.tap(find.text('Cài đặt'));
     await tester.pumpAndSettle();
+    final scheduled = env.reminders.rescheduleCount;
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
+    // Thông báo đã lên lịch phải được đặt lại theo ngôn ngữ mới.
+    expect(env.reminders.rescheduleCount, scheduled + 1);
 
     expect(find.text('Settings'), findsWidgets);
     expect(find.text('Home'), findsOneWidget);

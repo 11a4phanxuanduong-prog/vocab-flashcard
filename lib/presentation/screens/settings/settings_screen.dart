@@ -279,7 +279,7 @@ class _LanguageSection extends StatelessWidget {
         );
     return Column(
       children: [
-        option('en', 'English', context.tr('Tiếng Anh', 'Default')),
+        option('en', 'English', context.tr('Tiếng Anh', 'English')),
         const SizedBox(height: 8),
         option('vi', 'Tiếng Việt', context.tr('Tiếng Việt', 'Vietnamese')),
       ],

@@ -81,10 +81,10 @@ class _Content extends StatelessWidget {
         children: [
           FeaturePlaceholder(
             icon: Icons.error_outline,
-            title: 'Có lỗi xảy ra',
+            title: context.tr('Có lỗi xảy ra', 'Something went wrong'),
             description: provider.error!,
           ),
-          FilledButton(onPressed: provider.retry, child: const Text('Thử lại')),
+          FilledButton(onPressed: provider.retry, child: Text(context.tr('Thử lại', 'Try again'))),
         ],
       );
     }
@@ -96,10 +96,10 @@ class _Content extends StatelessWidget {
       final searching = provider.query.trim().isNotEmpty;
       return FeaturePlaceholder(
         icon: searching ? Icons.search_off : Icons.collections_bookmark,
-        title: searching ? 'Không tìm thấy kết quả' : 'Chưa có bộ từ nào',
+        title: searching ? context.tr('Không tìm thấy kết quả', 'No results') : context.tr('Chưa có bộ từ nào', 'No decks yet'),
         description: searching
-            ? 'Hãy thử từ khóa khác.'
-            : 'Bấm "Thêm bộ từ" để tạo bộ từ đầu tiên.',
+            ? context.tr('Hãy thử từ khóa khác.', 'Try another keyword.')
+            : context.tr('Bấm "Thêm bộ từ" để tạo bộ từ đầu tiên.', 'Tap "Add deck" to create your first deck.'),
       );
     }
 
@@ -118,7 +118,7 @@ class _Content extends StatelessWidget {
         for (final g in provider.groups) _GroupTile(group: g, expanded: searching),
         if (words.isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text('Từ vựng khớp', style: Theme.of(context).textTheme.titleMedium),
+          Text(context.tr('Từ vựng khớp', 'Matching words'), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final w in words) _MatchedWordTile(word: w),
         ],
@@ -241,7 +241,7 @@ class _GroupTile extends StatelessWidget {
         collapsedShape: const Border(),
         leading: const CircleAvatar(child: Icon(Icons.folder_outlined)),
         title: Text(group.name),
-        subtitle: Text('${group.topics.length} chủ đề • $lessons bài • ${group.wordCount} từ'),
+        subtitle: Text(context.tr('${group.topics.length} chủ đề • $lessons bài • ${group.wordCount} từ', '${group.topics.length} topics • $lessons lessons • ${group.wordCount} words')),
         childrenPadding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
         children: [
           for (final t in group.topics)
@@ -262,14 +262,14 @@ class _TopicTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Bộ do người dùng tạo trong nhóm cũ (không có chủ đề) hiện thẳng như các bài.
-    final title = topic.name.isEmpty ? 'Bộ từ' : topic.name;
+    final title = topic.name.isEmpty ? context.tr('Bộ từ', 'Decks') : topic.name;
     return ExpansionTile(
       key: PageStorageKey('$groupName|${topic.name}|$expanded'),
       initiallyExpanded: expanded,
       shape: const Border(),
       collapsedShape: const Border(),
       title: Text(title),
-      subtitle: Text('${topic.decks.length} bài • ${topic.wordCount} từ'),
+      subtitle: Text(context.tr('${topic.decks.length} bài • ${topic.wordCount} từ', '${topic.decks.length} lessons • ${topic.wordCount} words')),
       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       expandedAlignment: Alignment.centerLeft,
       children: [
@@ -280,7 +280,7 @@ class _TopicTile extends StatelessWidget {
             for (final d in topic.decks)
               ActionChip(
                 avatar: const Icon(Icons.style, size: 18),
-                label: Text('${d.name} · ${d.wordCount} từ'),
+                label: Text(context.tr('${d.name} · ${d.wordCount} từ', '${d.name} · ${d.wordCount} words')),
                 onPressed: () => Navigator.of(context).pushNamed(
                   AppRoutes.flashcard,
                   arguments: FlashcardArgs(title: d.title, deck: d),
@@ -316,7 +316,7 @@ class _DeckCard extends StatelessWidget {
         title: Text(deck.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(
           [
-            '${deck.wordCount} từ',
+            context.tr('${deck.wordCount} từ', '${deck.wordCount} words'),
             AppConstants.languageLabel(deck.language),
             if (deck.description.isNotEmpty) deck.description,
           ].join(' • '),
@@ -325,10 +325,13 @@ class _DeckCard extends StatelessWidget {
         ),
         trailing: PopupMenuButton<String>(
           onSelected: (value) => _onMenu(context, value),
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'words', child: Text('Xem và sửa danh sách từ')),
-            PopupMenuItem(value: 'edit', child: Text('Sửa')),
-            PopupMenuItem(value: 'delete', child: Text('Xóa')),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              value: 'words',
+              child: Text(context.tr('Xem và sửa danh sách từ', 'View and edit words')),
+            ),
+            PopupMenuItem(value: 'edit', child: Text(context.tr('Sửa', 'Edit'))),
+            PopupMenuItem(value: 'delete', child: Text(context.tr('Xóa', 'Delete'))),
           ],
         ),
       ),
@@ -338,6 +341,7 @@ class _DeckCard extends StatelessWidget {
   Future<void> _onMenu(BuildContext context, String value) async {
     final provider = context.read<DeckProvider>();
     final messenger = ScaffoldMessenger.of(context);
+    final tr = messenger.context.tr;
 
     if (value == 'words') {
       Navigator.of(context).pushNamed(
@@ -357,16 +361,16 @@ class _DeckCard extends StatelessWidget {
 
     final ok = await showConfirmDialog(
       context,
-      title: 'Xóa bộ từ?',
+      title: context.tr('Xóa bộ từ?', 'Delete deck?'),
       message:
-          'Bộ "${deck.name}" và ${deck.wordCount} từ bên trong sẽ bị xóa vĩnh viễn.',
+          context.tr('Bộ "${deck.name}" và ${deck.wordCount} từ bên trong sẽ bị xóa vĩnh viễn.', 'Deck "${deck.name}" and its ${deck.wordCount} words will be permanently deleted.'),
     );
     if (!ok) return;
 
     final success = await provider.deleteDeck(deck);
     messenger.showSnackBar(
       SnackBar(
-        content: Text(success ? 'Đã xóa bộ từ' : 'Không xóa được, thử lại sau'),
+        content: Text(success ? tr('Đã xóa bộ từ', 'Deck deleted') : tr('Không xóa được, thử lại sau', 'Could not delete, try again later')),
       ),
     );
   }
@@ -386,7 +390,7 @@ class _MatchedWordTile extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(word.word),
       subtitle: Text(
-        '${word.meaning}\nBộ: ${provider.deckName(word.deckId)}',
+        context.tr('${word.meaning}\nBộ: ${provider.deckName(word.deckId)}', '${word.meaning}\nDeck: ${provider.deckName(word.deckId)}'),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),

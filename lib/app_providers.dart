@@ -60,7 +60,10 @@ List<SingleChildWidget> buildAppProviders({
   Future<void> Function()? afterRestore,
 }) {
   final tracker = ProgressTracker();
-  final locale = LocaleProvider(deps.settingsRepository)..load();
+  final locale = LocaleProvider(
+    deps.settingsRepository,
+    onChanged: deps.reminderService.reschedule,
+  )..load();
 
   final settings = SettingsProvider(deps.settingsRepository, deps.reminderService);
   final decks = DeckProvider(

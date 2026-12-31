@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/routes/route_args.dart';
@@ -68,7 +69,7 @@ class _DeckDetailView extends StatelessWidget {
               4,
             ),
             child: SearchField(
-              hint: 'Tìm từ hoặc nghĩa...',
+              hint: context.tr('Tìm từ hoặc nghĩa...', 'Search words or meanings...'),
               initialValue: initialQuery,
               onChanged: provider.setQuery,
             ),
@@ -82,14 +83,15 @@ class _DeckDetailView extends StatelessWidget {
                 vertical: 8,
               ),
               children: [
-                _chip('Tất cả', provider.mastery == null,
+                _chip(context.tr('Tất cả', 'All'), provider.mastery == null,
                     () => provider.setMastery(null)),
                 for (final m in MasteryLevel.all)
-                  _chip(MasteryLevel.label(m), provider.mastery == m,
+                  _chip(
+                      context.tr(MasteryLevel.label(m), const ['New', 'Learning', 'Mastered'][m]), provider.mastery == m,
                       () => provider.setMastery(m)),
                 FilterChip(
                   avatar: const Icon(Icons.favorite, size: 18),
-                  label: const Text('Yêu thích'),
+                  label: Text(context.tr('Yêu thích', 'Favorites')),
                   selected: provider.favoriteOnly,
                   onSelected: (_) => provider.toggleFavoriteOnly(),
                 ),
@@ -102,7 +104,7 @@ class _DeckDetailView extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openWordForm(context, deck),
         icon: const Icon(Icons.add),
-        label: const Text('Thêm từ'),
+        label: Text(context.tr('Thêm từ', 'Add word')),
       ),
     );
   }
@@ -137,10 +139,10 @@ class _WordList extends StatelessWidget {
         children: [
           FeaturePlaceholder(
             icon: Icons.error_outline,
-            title: 'Có lỗi xảy ra',
+            title: context.tr('Có lỗi xảy ra', 'Something went wrong'),
             description: provider.error!,
           ),
-          FilledButton(onPressed: provider.retry, child: const Text('Thử lại')),
+          FilledButton(onPressed: provider.retry, child: Text(context.tr('Thử lại', 'Try again'))),
         ],
       );
     }
@@ -148,10 +150,10 @@ class _WordList extends StatelessWidget {
     if (provider.words.isEmpty) {
       return FeaturePlaceholder(
         icon: provider.hasFilter ? Icons.search_off : Icons.menu_book,
-        title: provider.hasFilter ? 'Không có từ phù hợp' : 'Bộ từ còn trống',
+        title: provider.hasFilter ? context.tr('Không có từ phù hợp', 'No matching words') : context.tr('Bộ từ còn trống', 'This deck is empty'),
         description: provider.hasFilter
-            ? 'Hãy thử đổi từ khóa hoặc bộ lọc.'
-            : 'Bấm "Thêm từ" để thêm từ vựng đầu tiên.',
+            ? context.tr('Hãy thử đổi từ khóa hoặc bộ lọc.', 'Try another keyword or filter.')
+            : context.tr('Bấm "Thêm từ" để thêm từ vựng đầu tiên.', 'Tap "Add word" to add the first word.'),
       );
     }
 
@@ -214,13 +216,13 @@ class _WordTile extends StatelessWidget {
         children: [
           IconButton(
             visualDensity: VisualDensity.compact,
-            tooltip: 'Phát âm',
+            tooltip: context.tr('Phát âm', 'Pronounce'),
             icon: const Icon(Icons.volume_up_outlined),
             onPressed: () => _speak(context),
           ),
           IconButton(
             visualDensity: VisualDensity.compact,
-            tooltip: 'Yêu thích',
+            tooltip: context.tr('Yêu thích', 'Favorites'),
             icon: Icon(
               word.isFavorite ? Icons.favorite : Icons.favorite_border,
               color: word.isFavorite ? theme.colorScheme.error : null,
@@ -229,9 +231,9 @@ class _WordTile extends StatelessWidget {
           ),
           PopupMenuButton<String>(
             onSelected: (v) => _onMenu(context, v),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'edit', child: Text('Sửa')),
-              PopupMenuItem(value: 'delete', child: Text('Xóa')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'edit', child: Text(context.tr('Sửa', 'Edit'))),
+              PopupMenuItem(value: 'delete', child: Text(context.tr('Xóa', 'Delete'))),
             ],
           ),
         ],
@@ -241,13 +243,14 @@ class _WordTile extends StatelessWidget {
 
   Future<void> _speak(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
+    final tr = messenger.context.tr;
     final ok = await context
         .read<TtsService>()
         .speak(word.word, language: deck.language);
     if (!ok) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Thiết bị chưa hỗ trợ phát âm. Hãy cài bộ Text-to-Speech.'),
+        SnackBar(
+          content: Text(tr('Thiết bị chưa hỗ trợ phát âm. Hãy cài bộ Text-to-Speech.', 'Pronunciation is not available. Please install a Text-to-Speech engine.')),
         ),
       );
     }
@@ -261,17 +264,18 @@ class _WordTile extends StatelessWidget {
 
     final provider = context.read<WordProvider>();
     final messenger = ScaffoldMessenger.of(context);
+    final tr = messenger.context.tr;
     final ok = await showConfirmDialog(
       context,
-      title: 'Xóa từ?',
-      message: 'Từ "${word.word}" sẽ bị xóa khỏi bộ.',
+      title: context.tr('Xóa từ?', 'Delete word?'),
+      message: context.tr('Từ "${word.word}" sẽ bị xóa khỏi bộ.', '"${word.word}" will be removed from the deck.'),
     );
     if (!ok) return;
 
     final success = await provider.delete(word);
     messenger.showSnackBar(
       SnackBar(
-        content: Text(success ? 'Đã xóa từ' : 'Không xóa được, thử lại sau'),
+        content: Text(success ? tr('Đã xóa từ', 'Word deleted') : tr('Không xóa được, thử lại sau', 'Could not delete, try again later')),
       ),
     );
   }
@@ -285,6 +289,7 @@ Future<void> _openWordForm(
 }) async {
   final provider = context.read<WordProvider>();
   final messenger = ScaffoldMessenger.of(context);
+  final tr = messenger.context.tr;
 
   final result = await Navigator.of(context).pushNamed(
     AppRoutes.wordForm,
@@ -297,7 +302,7 @@ Future<void> _openWordForm(
       : await provider.update(result);
   if (!ok) {
     messenger.showSnackBar(
-      const SnackBar(content: Text('Không lưu được. Vui lòng thử lại.')),
+      SnackBar(content: Text(tr('Không lưu được. Vui lòng thử lại.', 'Could not save. Please try again.'))),
     );
   }
 }

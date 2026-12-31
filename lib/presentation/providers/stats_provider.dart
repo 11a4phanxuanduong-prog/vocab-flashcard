@@ -58,8 +58,8 @@ class StatsProvider extends ChangeNotifier {
   /// Hôm nay đã học ít nhất một từ (đã chấm mức nhớ).
   bool get studiedToday => todayCount > 0;
 
-  List<ChartBucket> get buckets =>
-      StatsCalculator.buckets(_daily, period, _clock());
+  List<ChartBucket> buckets({bool english = false}) =>
+      StatsCalculator.buckets(_daily, period, _clock(), english: english);
 
   bool get hasAnyStudy => _daily.isNotEmpty;
 

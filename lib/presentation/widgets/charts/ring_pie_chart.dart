@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../providers/locale_provider.dart';
+
 class PieSlice {
   const PieSlice({required this.label, required this.value, required this.color});
 
@@ -44,7 +46,7 @@ class RingPieChart extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  '$total\ntừ',
+                  context.tr('$total\ntừ', '$total\nwords'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium,
                 ),
@@ -68,9 +70,11 @@ class RingPieChart extends StatelessWidget {
                       decoration: BoxDecoration(color: s.color, shape: BoxShape.circle),
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      '${s.label}: ${s.value}'
-                      '${total == 0 ? '' : ' (${(s.value * 100 / total).round()}%)'}',
+                    Flexible(
+                      child: Text(
+                        '${s.label}: ${s.value}'
+                        '${total == 0 ? '' : ' (${(s.value * 100 / total).round()}%)'}',
+                      ),
                     ),
                   ],
                 ),

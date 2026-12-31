@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../providers/locale_provider.dart';
+
 /// Hộp thoại xác nhận (dùng khi xóa). Trả về true nếu người dùng đồng ý.
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Xóa',
+  String? confirmLabel,
 }) async {
   final result = await showDialog<bool>(
     context: context,
@@ -15,11 +17,11 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: const Text('Hủy'),
+          child: Text(context.tr('Hủy', 'Cancel')),
         ),
         FilledButton(
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? context.tr('Xóa', 'Delete')),
         ),
       ],
     ),
