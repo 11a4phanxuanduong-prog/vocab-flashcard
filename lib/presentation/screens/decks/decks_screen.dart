@@ -305,10 +305,16 @@ class _DeckCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
-        onTap: () => Navigator.of(context).pushNamed(
-          AppRoutes.flashcard,
-          arguments: FlashcardArgs(title: deck.title, deck: deck),
-        ),
+        // Bộ còn trống thì mở danh sách từ để thêm, vì chưa có thẻ nào để học.
+        onTap: () => deck.wordCount == 0
+            ? Navigator.of(context).pushNamed(
+                AppRoutes.deckDetail,
+                arguments: DeckDetailArgs(deck),
+              )
+            : Navigator.of(context).pushNamed(
+                AppRoutes.flashcard,
+                arguments: FlashcardArgs(title: deck.title, deck: deck),
+              ),
         leading: CircleAvatar(
           backgroundColor: color,
           child: const Icon(Icons.style, color: Colors.white),

@@ -187,7 +187,7 @@ class _StreakCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.tr('Chuỗi $streak ngày', '$streak Days Streak'),
+                      context.tr('Chuỗi $streak ngày', '$streak-Day Streak'),
                       style: const TextStyle(
                         color: onPrimary,
                         fontSize: 22,

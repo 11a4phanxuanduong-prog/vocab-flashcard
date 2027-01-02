@@ -202,7 +202,13 @@ class _ScopePickerState extends State<_ScopePicker> {
               ChoiceChip(
                 label: Text(context.tr('Bộ của tôi', 'My decks')),
                 selected: _mine,
-                onSelected: (_) => setState(() => _mine = true),
+                onSelected: (_) {
+                  setState(() => _mine = true);
+                  // Chọn sẵn một bộ, nếu không quiz vẫn lấy từ theo phạm vi cũ.
+                  if (!mine.any((d) => d.id == quiz.deckId)) {
+                    quiz.setDeck(mine.first.id, mine.first.name);
+                  }
+                },
               ),
           ],
         ),

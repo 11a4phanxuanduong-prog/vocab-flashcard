@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vocab_flashcard/app.dart';
 import 'package:vocab_flashcard/app_providers.dart';
 import 'package:vocab_flashcard/core/constants/app_constants.dart';
-import 'package:vocab_flashcard/core/routes/app_routes.dart';
-import 'package:vocab_flashcard/core/routes/route_args.dart';
 import 'package:vocab_flashcard/core/theme/app_colors.dart';
 import 'package:vocab_flashcard/data/models/deck.dart';
 import 'package:vocab_flashcard/data/repositories/settings_repository.dart';
@@ -97,16 +95,24 @@ void main() {
     expect(find.text('Bộ thử nghiệm'), findsOneWidget);
     expect(find.text('Ôn tập'), findsOneWidget);
     expect(find.text('Quiz'), findsOneWidget);
+
+    // Quiz: chọn "Bộ của tôi" thì bộ đầu tiên được chọn sẵn làm phạm vi.
+    await tester.tap(find.text('Quiz'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Bộ của tôi'));
+    await tester.pumpAndSettle();
+    final chip = tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Bộ thử nghiệm'));
+    expect(chip.selected, isTrue);
   });
 
   testWidgets('Thêm từ mới vào bộ của mình', (tester) async {
     final deck = Deck(id: 1, name: 'Bộ thử nghiệm', createdAt: DateTime(2026, 1, 1));
     final env = TestEnv(decks: [deck]);
     await _openApp(tester, env);
-    tester.state<NavigatorState>(find.byType(Navigator).first).pushNamed(
-          AppRoutes.deckDetail,
-          arguments: DeckDetailArgs(deck),
-        );
+    await tester.tap(find.text('Học'));
+    await tester.pumpAndSettle();
+    // Bộ còn trống: chạm vào mở thẳng danh sách từ để thêm.
+    await tester.tap(find.text('Bộ thử nghiệm'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.widgetWithText(FloatingActionButton, 'Thêm từ'));
