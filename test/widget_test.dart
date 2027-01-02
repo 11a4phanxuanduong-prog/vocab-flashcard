@@ -95,6 +95,37 @@ void main() {
     expect(find.text('Bộ thử nghiệm'), findsOneWidget);
     expect(find.text('Ôn tập'), findsOneWidget);
     expect(find.text('Quiz'), findsOneWidget);
+
+    // Quiz: chọn "Bộ của tôi" thì bộ đầu tiên được chọn sẵn làm phạm vi.
+    await tester.tap(find.text('Quiz'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Bộ của tôi'));
+    await tester.pumpAndSettle();
+    final chip = tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Bộ thử nghiệm'));
+    expect(chip.selected, isTrue);
+  });
+
+  testWidgets('Thêm từ mới vào bộ của mình', (tester) async {
+    final deck = Deck(id: 1, name: 'Bộ thử nghiệm', createdAt: DateTime(2026, 1, 1));
+    final env = TestEnv(decks: [deck]);
+    await _openApp(tester, env);
+    await tester.tap(find.text('Học'));
+    await tester.pumpAndSettle();
+    // Bộ còn trống: chạm vào mở thẳng danh sách từ để thêm.
+    await tester.tap(find.text('Bộ thử nghiệm'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Thêm từ'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Từ *'), 'apple');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Nghĩa *'), 'quả táo');
+    final save = find.widgetWithText(FilledButton, 'Thêm từ');
+    await tester.scrollUntilVisible(save, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Chọn ảnh'), findsOneWidget);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(env.words.items.map((w) => (w.word, w.meaning)), [('apple', 'quả táo')]);
   });
 
   testWidgets('Có thể chuyển giữa các tab', (tester) async {
@@ -134,6 +165,8 @@ void main() {
     final env = TestEnv(signedIn: false);
     await _openApp(tester, env);
 
+    await tester.ensureVisible(find.text('Tiếp tục với Google'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Tiếp tục với Google'));
     await tester.pumpAndSettle();
 
@@ -146,6 +179,8 @@ void main() {
     env.auth = FakeAuthService(signedIn: false, failWith: 'Bạn đã hủy đăng nhập Google.');
     await _openApp(tester, env);
 
+    await tester.ensureVisible(find.text('Tiếp tục với Google'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Tiếp tục với Google'));
     await tester.pumpAndSettle();
 
@@ -169,6 +204,54 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AppBottomNav), findsOneWidget);
+  });
+
+  testWidgets('Quên mật khẩu: kiểm tra email rồi gửi liên kết đặt lại', (tester) async {
+    final env = TestEnv(signedIn: false);
+    await _openApp(tester, env);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'hocvien');
+    await tester.tap(find.text('Quên mật khẩu?'));
+    await tester.pumpAndSettle();
+
+    // Email đã gõ ở màn đăng nhập được điền sẵn; sai định dạng thì không gửi.
+    final field = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextFormField),
+    );
+    expect(find.descendant(of: field, matching: find.text('hocvien')), findsOneWidget);
+    await tester.tap(find.text('Gửi liên kết'));
+    await tester.pumpAndSettle();
+    expect(find.text('Email không hợp lệ'), findsOneWidget);
+    expect(env.auth.resetEmails, isEmpty);
+
+    await tester.enterText(field, 'hocvien@gmail.com');
+    await tester.tap(find.text('Gửi liên kết'));
+    await tester.pumpAndSettle();
+    expect(env.auth.resetEmails, ['hocvien@gmail.com']);
+    expect(find.textContaining('Nếu hocvien@gmail.com đã đăng ký'), findsOneWidget);
+
+    await tester.tap(find.text('Đóng'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(AppBottomNav), findsNothing);
+  });
+
+  testWidgets('Quên mật khẩu: gửi lỗi thì báo trong hộp thoại', (tester) async {
+    final env = TestEnv(signedIn: false);
+    env.auth = FakeAuthService(signedIn: false, failWith: 'Không có kết nối mạng.');
+    await _openApp(tester, env);
+
+    await tester.tap(find.text('Quên mật khẩu?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextFormField)),
+      'hocvien@gmail.com',
+    );
+    await tester.tap(find.text('Gửi liên kết'));
+    await tester.pumpAndSettle();
+    expect(find.text('Không có kết nối mạng.'), findsOneWidget);
+    expect(find.text('Gửi liên kết'), findsOneWidget);
   });
 
   testWidgets('Tạo tài khoản mới bằng email', (tester) async {
@@ -249,8 +332,11 @@ void main() {
 
     await tester.tap(find.text('Cài đặt'));
     await tester.pumpAndSettle();
+    final scheduled = env.reminders.rescheduleCount;
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
+    // Thông báo đã lên lịch phải được đặt lại theo ngôn ngữ mới.
+    expect(env.reminders.rescheduleCount, scheduled + 1);
 
     expect(find.text('Settings'), findsWidgets);
     expect(find.text('Home'), findsOneWidget);

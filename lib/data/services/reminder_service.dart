@@ -57,7 +57,7 @@ class LocalReminderService implements ReminderService {
       tzdata.initializeTimeZones();
       await _plugin.initialize(
         const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_book'),
         ),
       );
       _ready = true;
@@ -86,6 +86,7 @@ class LocalReminderService implements ReminderService {
       await _plugin.cancelAll();
       final cfg = await _settings.getReminderConfig();
       if (!cfg.anyEnabled) return;
+      final tr = await _translator();
 
       final now = DateTime.now();
       final studiedToday = await _study.countStudiedOn(now) > 0;
@@ -103,15 +104,16 @@ class LocalReminderService implements ReminderService {
               await _schedule(
                 _idDaily + i,
                 at,
-                'Đến giờ ôn từ vựng',
-                'Bạn có $due từ cần ôn. Học ngay để không bị quên nhé!',
+                tr('Đến giờ ôn từ vựng', 'Time to review'),
+                tr('Bạn có $due từ cần ôn. Học ngay để không bị quên nhé!',
+                    'Words waiting for review: $due. Study now so you do not forget them!'),
               );
             } else if (cfg.dailyEnabled) {
               await _schedule(
                 _idDaily + i,
                 at,
-                'Đến giờ học từ vựng',
-                'Dành vài phút để học từ mới nào!',
+                tr('Đến giờ học từ vựng', 'Time to learn'),
+                tr('Dành vài phút để học từ mới nào!', 'Take a few minutes to learn new words!'),
               );
             }
           }
@@ -124,10 +126,14 @@ class LocalReminderService implements ReminderService {
             await _schedule(
               _idStreak + i,
               at,
-              i == 0 && streak > 0 ? 'Chuỗi $streak ngày sắp mất' : 'Giữ chuỗi ngày học',
               i == 0 && streak > 0
-                  ? 'Bạn chưa học hôm nay. Học ngay vài phút để giữ chuỗi $streak ngày liên tiếp!'
-                  : 'Chỉ cần vài phút hôm nay để giữ chuỗi ngày học liên tiếp!',
+                  ? tr('Chuỗi $streak ngày sắp mất', 'Your $streak-day streak is about to end')
+                  : tr('Giữ chuỗi ngày học', 'Keep your streak'),
+              i == 0 && streak > 0
+                  ? tr('Bạn chưa học hôm nay. Học ngay vài phút để giữ chuỗi $streak ngày liên tiếp!',
+                      'You have not studied today. A few minutes will keep your $streak-day streak!')
+                  : tr('Chỉ cần vài phút hôm nay để giữ chuỗi ngày học liên tiếp!',
+                      'A few minutes today will keep your streak going!'),
             );
           }
         }
@@ -139,8 +145,9 @@ class LocalReminderService implements ReminderService {
         await _schedule(
           _idLost,
           lostAt,
-          'Bạn đã mất chuỗi $streak ngày',
-          'Đừng buồn, bắt đầu một chuỗi mới ngay hôm nay nhé!',
+          tr('Bạn đã mất chuỗi $streak ngày', 'You lost your $streak-day streak'),
+          tr('Đừng buồn, bắt đầu một chuỗi mới ngay hôm nay nhé!',
+              'No worries, start a new one today!'),
         );
       }
     } catch (_) {
@@ -154,15 +161,24 @@ class LocalReminderService implements ReminderService {
     try {
       final cfg = await _settings.getReminderConfig();
       if (!cfg.streakEnabled) return;
+      final tr = await _translator();
       await _plugin.show(
         _idNow,
-        'Chuỗi $days ngày liên tiếp',
+        tr('Chuỗi $days ngày liên tiếp', '$days-day streak'),
         Streak.isMilestone(days)
-            ? 'Mốc $days ngày học liên tiếp! Bạn thật kiên trì, hãy giữ vững nhé.'
-            : 'Bạn đã học $days ngày liên tiếp. Mai nhớ học tiếp, bỏ lỡ một ngày là mất chuỗi.',
+            ? tr('Mốc $days ngày học liên tiếp! Bạn thật kiên trì, hãy giữ vững nhé.',
+                '$days days in a row! Great work, keep it up.')
+            : tr('Bạn đã học $days ngày liên tiếp. Mai nhớ học tiếp, bỏ lỡ một ngày là mất chuỗi.',
+                'Study again tomorrow: missing a day ends the streak.'),
         _details,
       );
     } catch (_) {}
+  }
+
+  /// Thông báo hiện ngoài app nên không có BuildContext, phải đọc ngôn ngữ đã lưu.
+  Future<String Function(String vi, String en)> _translator() async {
+    final english = await _settings.getLanguage() == 'en';
+    return (String vi, String en) => english ? en : vi;
   }
 
   Future<void> _schedule(int id, DateTime at, String title, String body) {

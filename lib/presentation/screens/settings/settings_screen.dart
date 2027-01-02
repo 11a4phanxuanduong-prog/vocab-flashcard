@@ -279,7 +279,7 @@ class _LanguageSection extends StatelessWidget {
         );
     return Column(
       children: [
-        option('en', 'English', context.tr('Tiếng Anh', 'Default')),
+        option('en', 'English', context.tr('Tiếng Anh', 'English')),
         const SizedBox(height: 8),
         option('vi', 'Tiếng Việt', context.tr('Tiếng Việt', 'Vietnamese')),
       ],
@@ -712,7 +712,27 @@ class _DataCardState extends State<_DataCard> {
             trailing: _chevron(context),
             onTap: () async {
               final messenger = ScaffoldMessenger.of(context);
-              final message = await sync.backup();
+              final message = await sync.backup(
+                confirmOverwrite: (existing) async {
+                  if (!context.mounted) return false;
+                  final at = existing.at;
+                  final when = at == null ? '' : ' (${formatDateTime(at)})';
+                  return showConfirmDialog(
+                    context,
+                    title: context.tr('Ghi đè bản sao lưu cũ?', 'Overwrite the existing backup?'),
+                    message: context.tr(
+                      'Trên đám mây đã có một bản sao lưu$when mà máy này chưa có. '
+                          'Nếu tiếp tục, bản đó sẽ bị thay thế và không lấy lại được. '
+                          'Muốn giữ tiến độ cũ, hãy bấm Hủy rồi chọn "Khôi phục từ đám mây".',
+                      'The cloud already has a backup$when that is not on this device. '
+                          'If you continue, it will be replaced and cannot be recovered. '
+                          'To keep your old progress, cancel and choose "Restore from the cloud".',
+                    ),
+                    confirmLabel: context.tr('Ghi đè', 'Overwrite'),
+                  );
+                },
+              );
+              if (message == null) return;
               messenger.showSnackBar(SnackBar(content: Text(message)));
             },
           ),
@@ -737,6 +757,7 @@ class _DataCardState extends State<_DataCard> {
               );
               if (!ok) return;
               final message = await sync.restore();
+              if (message == null) return;
               messenger.showSnackBar(SnackBar(content: Text(message)));
             },
           ),

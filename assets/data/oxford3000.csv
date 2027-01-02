@@ -77,7 +77,7 @@ video,/ˈvɪdioʊ/,n,video,Watch a video.,A1,Công nghệ,1
 website,/ˈwɛbˌsaɪt/,n,trang web,Visit the website.,A1,Công nghệ,1
 artist,/ˈɑɹtəst/,n,"nghệ sĩ, họa sĩ",The artist painted a portrait.,A1,Công việc,1
 business,/ˈbɪznəs/,n,"kinh doanh, doanh nghiệp",He runs a small business.,A1,Công việc,1
-career,/kˈɚɪɹ/,n,sự nghiệp,She has a successful career.,A1,Công việc,1
+career,/kəˈɹɪɹ/,n,sự nghiệp,She has a successful career.,A1,Công việc,1
 company,/ˈkʌmpəˌni/,n,công ty; bạn bè đồng hành,He works for a big company.,A1,Công việc,1
 farmer,/ˈfɑɹmɚ/,n,nông dân,The farmer grows rice.,A1,Công việc,1
 fire,/ˈfaɪɚ/,"n, v",lửa; sa thải; bắn,The house is on fire.,A1,Công việc,1
@@ -101,7 +101,7 @@ like,/laɪk/,"v, n",thích,I like pizza.,A1,Cảm xúc & tính cách,1
 love,/lʌv/,"n, v",tình yêu; yêu,I love my family.,A1,Cảm xúc & tính cách,1
 please,/pliz/,"exclam, v",làm ơn; làm hài lòng,Please sit down.,A1,Cảm xúc & tính cách,1
 prefer,/pɹəˈfɝ/,v,thích hơn,I prefer tea.,A1,Cảm xúc & tính cách,1
-reason,/ˈɹizən/,n,lý do,What is the reason?,A1,Cảm xúc & tính cách,1
+reason,/ˈɹizən/,n,lý do,What is the reason?,A1,Tư duy & hiểu biết,3
 want,/wɑnt/,v,muốn,I want water.,A1,Cảm xúc & tính cách,1
 airport,/ˈɛɹˌpɔɹt/,n,sân bay,We arrived at the airport.,A1,Du lịch & địa điểm,1
 area,/ˈɛɹiə/,n,"khu vực, diện tích",This is a quiet area.,A1,Du lịch & địa điểm,1
@@ -210,7 +210,7 @@ football,/ˈfʊtˌbɔl/,n,bóng đá,They play football.,A1,Hoạt động & s�
 fun,/fʌn/,"n, adj",niềm vui; vui,It was fun.,A1,Hoạt động & sự kiện,2
 game,/ɡeɪm/,n,trò chơi; trận đấu,Let's play a game.,A1,Hoạt động & sự kiện,2
 hobby,/ˈhɑbi/,n,sở thích,My hobby is reading.,A1,Hoạt động & sự kiện,2
-imagine,/ˌɪˈmædʒən/,v,tưởng tượng,Imagine you are rich.,A1,Hoạt động & sự kiện,2
+imagine,/ˌɪˈmædʒən/,v,tưởng tượng,Imagine you are rich.,A1,Tư duy & hiểu biết,2
 mistake,/mɪˈsteɪk/,"n, v",lỗi; nhầm lẫn,I made a mistake.,A1,Hoạt động & sự kiện,2
 paint,/peɪnt/,"v, n",sơn; vẽ,Paint the wall.,A1,Hoạt động & sự kiện,2
 practice,/ˈpɹæktəs/,n,sự luyện tập,Practice makes perfect.,A1,Hoạt động & sự kiện,2
@@ -225,7 +225,7 @@ time,/taɪm/,"n, v",thời gian; lần,What time is it?,A1,Hoạt động & sự
 write,/ɹaɪt/,v,viết,Write your name.,A1,Hoạt động & sự kiện,3
 writing,/ˈɹaɪtɪŋ/,n,chữ viết; việc viết,Good writing.,A1,Hoạt động & sự kiện,3
 carry,/ˈkæɹi/,v,"mang, vác",Can you carry this bag?,A1,Hành động thường ngày,1
-close,/kloʊs/,"v, n",đóng lại; kết thúc,Close the door.,A1,Hành động thường ngày,1
+close,/kloʊz/,"v, n",đóng lại; kết thúc,Close the door.,A1,Hành động thường ngày,1
 cut,/kʌt/,"v, n",cắt; vết cắt,Cut the paper.,A1,Hành động thường ngày,1
 draw,/dɹɔ/,v,vẽ; kéo,Draw a circle.,A1,Hành động thường ngày,1
 hear,/hiɹ/,v,nghe thấy,I can hear music.,A1,Hành động thường ngày,1
@@ -241,41 +241,41 @@ wash,/wɑʃ/,"v, n",rửa; việc rửa,Wash your hands.,A1,Hành động thư�
 watch,/wɑtʃ/,"v, n",xem; đồng hồ đeo tay,Watch TV.,A1,Hành động thường ngày,2
 bill,/bɪl/,"n, v",hóa đơn; tờ tiền,Please pay the bill.,A1,Mua sắm & tiền bạc,1
 buy,/baɪ/,v,mua,I want to buy a book.,A1,Mua sắm & tiền bạc,1
-capital,/ˈkæpətəl/,"n, adj",thủ đô; chữ hoa,Hanoi is the capital of Vietnam.,A1,Mua sắm & tiền bạc,1
+capital,/ˈkæpətəl/,"n, adj",thủ đô; chữ hoa,Hanoi is the capital of Vietnam.,A1,Du lịch & địa điểm,1
 card,/kɑɹd/,n,"thẻ, thiệp",I sent a birthday card.,A1,Mua sắm & tiền bạc,1
-change,/tʃeɪndʒ/,"v, n",thay đổi,Things change quickly.,A1,Mua sắm & tiền bạc,1
+change,/tʃeɪndʒ/,"v, n",thay đổi,Things change quickly.,A1,Trạng thái & thay đổi,1
 cheap,/tʃip/,"adj, adv",rẻ,This shirt is cheap.,A1,Mua sắm & tiền bạc,1
 clothes,/kloʊðz/,n,quần áo,Put on your clothes.,A1,Mua sắm & tiền bạc,1
 coat,/koʊt/,n,áo khoác,Wear your coat.,A1,Mua sắm & tiền bạc,1
 cost,/kɑst/,"n, v",chi phí; tốn (tiền),The cost is low.,A1,Mua sắm & tiền bạc,1
-customer,/ˈkʌstəmɚ/,n,khách hàng,The customer is always right.,A1,Mua sắm & tiền bạc,1
+customer,/ˈkʌstəmɚ/,n,khách hàng,The customer is always right.,A1,Mua sắm & tiền bạc,2
 dress,/dɹɛs/,"n, v",váy đầm; mặc quần áo,She wore a blue dress.,A1,Mua sắm & tiền bạc,2
 expensive,/ɪkˈspɛnsɪv/,adj,đắt,It is too expensive.,A1,Mua sắm & tiền bạc,2
-find,/faɪnd/,v,tìm thấy,I can't find my keys.,A1,Mua sắm & tiền bạc,2
-get,/ɡɛt/,v,nhận được; trở nên,Get some rest.,A1,Mua sắm & tiền bạc,2
-give,/ɡɪv/,v,"cho, tặng",Give me a pen.,A1,Mua sắm & tiền bạc,2
-have,/hæv/,"v, auxiliary v",có; ăn; uống,I have a car.,A1,Mua sắm & tiền bạc,2
+find,/faɪnd/,v,tìm thấy,I can't find my keys.,A1,Hành động thường ngày,1
+get,/ɡɛt/,v,nhận được; trở nên,Get some rest.,A1,Hành động thường ngày,1
+give,/ɡɪv/,v,"cho, tặng",Give me a pen.,A1,Hành động thường ngày,1
+have,/hæv/,"v, auxiliary v",có; ăn; uống,I have a car.,A1,Trạng thái & thay đổi,2
 jacket,/ˈdʒækət/,n,áo khoác ngắn,A leather jacket.,A1,Mua sắm & tiền bạc,2
-land,/lænd/,"n, v",đất; hạ cánh,The plane landed.,A1,Mua sắm & tiền bạc,2
-lose,/luz/,v,mất; thua,Don't lose your keys.,A1,Mua sắm & tiền bạc,2
-market,/ˈmɑɹkət/,"n, v",chợ; thị trường,A busy market.,A1,Mua sắm & tiền bạc,3
-money,/ˈmʌni/,n,tiền,I need money.,A1,Mua sắm & tiền bạc,3
-note,/noʊt/,"n, v",ghi chú,Take notes.,A1,Mua sắm & tiền bạc,3
+land,/lænd/,"n, v",đất; hạ cánh,The plane landed.,A1,Thiên nhiên & thời tiết,1
+lose,/luz/,v,mất; thua,Don't lose your keys.,A1,Trạng thái & thay đổi,2
+market,/ˈmɑɹkət/,"n, v",chợ; thị trường,A busy market.,A1,Mua sắm & tiền bạc,2
+money,/ˈmʌni/,n,tiền,I need money.,A1,Mua sắm & tiền bạc,2
+note,/noʊt/,"n, v",ghi chú,Take notes.,A1,Mua sắm & tiền bạc,2
 order,/ˈɔɹdɚ/,"n, v",thứ tự; đặt hàng,Order a pizza.,A1,Mua sắm & tiền bạc,3
 present,/ˈpɹɛzənt/,"adj, n, v",hiện tại; quà; trình bày,The present time.,A1,Mua sắm & tiền bạc,3
 price,/pɹaɪs/,"n, v",giá cả,A low price.,A1,Mua sắm & tiền bạc,3
 product,/ˈpɹɑdəkt/,n,sản phẩm,A new product.,A1,Mua sắm & tiền bạc,3
 return,/ɹɪˈtɝn/,"v, n",trở lại; trả lại,Return the book.,A1,Mua sắm & tiền bạc,3
 sell,/sɛl/,v,bán,They sell fruit.,A1,Mua sắm & tiền bạc,3
-shirt,/ʃɝt/,n,áo sơ mi,A white shirt.,A1,Mua sắm & tiền bạc,4
+shirt,/ʃɝt/,n,áo sơ mi,A white shirt.,A1,Mua sắm & tiền bạc,3
 shop,/ʃɑp/,"n, v",cửa hàng; mua sắm,A small shop.,A1,Mua sắm & tiền bạc,4
 shopping,/ˈʃɑpɪŋ/,n,việc mua sắm,Go shopping.,A1,Mua sắm & tiền bạc,4
 spend,/spɛnd/,v,tiêu; dành (thời gian),Spend money.,A1,Mua sắm & tiền bạc,4
 supermarket,/ˈsupɚˌmɑɹkɪt/,n,siêu thị,Go to the supermarket.,A1,Mua sắm & tiền bạc,4
 trousers,/ˈtɹaʊzɚz/,n,quần dài,Black trousers.,A1,Mua sắm & tiền bạc,4
-try,/tɹaɪ/,"v, n",thử; sự cố gắng,Try again.,A1,Mua sắm & tiền bạc,4
+try,/tɹaɪ/,"v, n",thử; sự cố gắng,Try again.,A1,Hành động thường ngày,2
 wear,/wɛɹ/,v,mặc,Wear a coat.,A1,Mua sắm & tiền bạc,4
-welcome,/ˈwɛlkəm/,"exclam, v, adj, n",chào mừng,Welcome home!,A1,Mua sắm & tiền bạc,4
+welcome,/ˈwɛlkəm/,"exclam, v, adj, n",chào mừng,Welcome home!,A1,Giao tiếp & ngôn ngữ,6
 cent,/sɛnt/,n,xu (đơn vị tiền),It costs fifty cents.,A1,Số lượng & đo lường,1
 dollar,/ˈdɑlɚ/,n,đô la,It costs ten dollars.,A1,Số lượng & đo lường,1
 euro,/ˈjuɹoʊ/,n,đồng euro,It costs five euros.,A1,Số lượng & đo lường,1
@@ -295,7 +295,7 @@ ear,/iɹ/,n,cái tai,I have a pain in my ear.,A1,Sức khỏe & cơ thể,1
 exercise,/ˈɛksɚˌsaɪz/,"n, v",bài tập; tập thể dục,Do some exercise.,A1,Sức khỏe & cơ thể,1
 eye,/aɪ/,n,con mắt,Close your eyes.,A1,Sức khỏe & cơ thể,1
 face,/feɪs/,"n, v",khuôn mặt; đối mặt,Wash your face.,A1,Sức khỏe & cơ thể,1
-first,/fɝst/,"det/number, adv, n",đầu tiên,The first day of school.,A1,Sức khỏe & cơ thể,1
+first,/fɝst/,"det/number, adv, n",đầu tiên,The first day of school.,A1,Từ chức năng,3
 foot,/fʊt/,n,bàn chân,My foot hurts.,A1,Sức khỏe & cơ thể,2
 gym,/dʒɪm/,n,phòng tập gym,I go to the gym.,A1,Sức khỏe & cơ thể,2
 hair,/hɛɹ/,n,tóc,She has long hair.,A1,Sức khỏe & cơ thể,2
@@ -412,7 +412,7 @@ sugar,/ˈʃʊɡɚ/,n,đường,Sugar in tea.,A1,Thức ăn & đồ uống,5
 tea,/ti/,n,trà,A cup of tea.,A1,Thức ăn & đồ uống,5
 thirsty,/ˈθɝsti/,adj,khát,I am thirsty.,A1,Thức ăn & đồ uống,5
 tomato,/təˈmeɪˌtoʊ/,n,quả cà chua,Fresh tomatoes.,A1,Thức ăn & đồ uống,5
-use,/jus/,"v, n",sử dụng,Use a pen.,A1,Thức ăn & đồ uống,5
+use,/juz/,"v, n",sử dụng,Use a pen.,A1,Hành động thường ngày,2
 vegetable,/ˈvɛdʒtəbəl/,n,rau,Eat vegetables.,A1,Thức ăn & đồ uống,5
 waiter,/ˈweɪtɚ/,n,bồi bàn,Ask the waiter.,A1,Thức ăn & đồ uống,5
 water,/ˈwɔtɚ/,"n, v",nước; tưới,Drink water.,A1,Thức ăn & đồ uống,5
@@ -439,7 +439,7 @@ school,/skul/,n,trường học,I go to school.,A1,Trường học,3
 science,/ˈsaɪəns/,n,khoa học,I study science.,A1,Trường học,3
 student,/ˈstudənt/,n,"học sinh, sinh viên",A university student.,A1,Trường học,3
 study,/ˈstʌdi/,"n, v",việc học; học,Study hard.,A1,Trường học,3
-subject,/səbˈdʒɛkt/,"n, adj",chủ đề; môn học,My favourite subject.,A1,Trường học,3
+subject,/ˈsʌbdʒɪkt/,"n, adj",chủ đề; môn học,My favourite subject.,A1,Trường học,3
 teacher,/ˈtitʃɚ/,n,giáo viên,My teacher is kind.,A1,Trường học,3
 test,/tɛst/,"n, v",bài kiểm tra; kiểm tra,A math test.,A1,Trường học,3
 university,/ˌjunəˈvɝsəti/,n,trường đại học,She studies at university.,A1,Trường học,3
@@ -571,7 +571,7 @@ clean,/klin/,"adj, v",sạch; lau dọn,Clean your room.,A1,Tính từ mô tả,
 common,/ˈkɑmən/,"adj, n","phổ biến, chung",It is a common mistake.,A1,Tính từ mô tả,2
 complete,/kəmˈplit/,"adj, v",hoàn chỉnh; hoàn thành,Complete the form.,A1,Tính từ mô tả,2
 cool,/kul/,"adj, v",mát mẻ; ngầu; làm nguội,It is cool today.,A1,Tính từ mô tả,2
-correct,/kˈɚɛkt/,"adj, v",đúng; sửa,That is the correct answer.,A1,Tính từ mô tả,2
+correct,/kəˈɹɛkt/,"adj, v",đúng; sửa,That is the correct answer.,A1,Tính từ mô tả,2
 dangerous,/ˈdeɪndʒɚəs/,adj,nguy hiểm,It is dangerous to swim here.,A1,Tính từ mô tả,2
 dark,/dɑɹk/,"adj, n",tối; bóng tối,It gets dark early.,A1,Tính từ mô tả,2
 dear,/dɪɹ/,"adj, exclam",thân mến; ôi trời,"Dear Anna,",A1,Tính từ mô tả,3
@@ -682,7 +682,7 @@ model,/ˈmɑdəl/,"n, v",mẫu; người mẫu,A fashion model.,A1,Tư duy & hi�
 opinion,/əˈpɪnjən/,n,ý kiến,"In my opinion, yes.",A1,Tư duy & hiểu biết,2
 plan,/plæn/,"n, v",kế hoạch; lên kế hoạch,Make a plan.,A1,Tư duy & hiểu biết,2
 point,/pɔɪnt/,"n, v",điểm; chỉ,That is a good point.,A1,Tư duy & hiểu biết,2
-read,/ɹɛd/,v,đọc,Read a book.,A1,Tư duy & hiểu biết,3
+read,/ɹid/,v,đọc,Read a book.,A1,Tư duy & hiểu biết,3
 reading,/ˈɹidɪŋ/,n,việc đọc,Reading is fun.,A1,Tư duy & hiểu biết,3
 remember,/ɹɪˈmɛmbɚ/,v,nhớ,Remember my name.,A1,Tư duy & hiểu biết,3
 rule,/ɹul/,"n, v",quy tắc; cai trị,Follow the rules.,A1,Tư duy & hiểu biết,3
@@ -793,15 +793,15 @@ yes,/jɛs/,exclam,"vâng, có","Yes, please.",A1,Từ chức năng,10
 you,,pron,bạn,You are kind.,A1,Từ chức năng,10
 your,,det,của bạn,Your name?,A1,Từ chức năng,10
 yourself,,pron,chính bạn,Do it yourself.,A1,Từ chức năng,10
-animal,/ˈænəməl/,n,động vật,A dog is an animal.,A1,Từ vựng khác,1
-cannot,,v,không thể,I cannot go.,A1,Từ vựng khác,1
+animal,/ˈænəməl/,n,động vật,A dog is an animal.,A1,Động vật,1
+cannot,,v,không thể,I cannot go.,A1,Từ chức năng,2
 event,/ɪˈvɛnt/,n,sự kiện,A big event.,A1,Từ vựng khác,1
 feeling,/ˈfilɪŋ/,n,cảm giác,A feeling of joy.,A1,Từ vựng khác,1
-food,/fud/,n,thức ăn,The food is delicious.,A1,Từ vựng khác,1
+food,/fud/,n,thức ăn,The food is delicious.,A1,Thức ăn & đồ uống,3
 group,/ɡɹup/,n,nhóm,A group of students.,A1,Từ vựng khác,1
 jeans,/dʒinz/,n,quần jean,Blue jeans.,A1,Từ vựng khác,1
 object,/ˈɑbdʒɛkt/,"n, v",đồ vật; phản đối,An unknown object.,A1,Từ vựng khác,1
-person,/ˈpɝsən/,n,người,A kind person.,A1,Từ vựng khác,1
+person,/ˈpɝsən/,n,người,A kind person.,A1,Con người & gia đình,3
 space,/speɪs/,n,không gian; vũ trụ,There is no space.,A1,Từ vựng khác,1
 band,/bænd/,n,ban nhạc; dải,He plays in a band.,A1,Xã hội & tổ chức,1
 club,/klʌb/,n,câu lạc bộ,He joined a football club.,A1,Xã hội & tổ chức,1
@@ -816,10 +816,10 @@ make,/meɪk/,"v, n","làm, chế tạo",Make a cake.,A1,Xã hội & tổ chức,
 pair,/pɛɹ/,n,"một đôi, cặp",A pair of shoes.,A1,Xã hội & tổ chức,1
 part,/pɑɹt/,n,phần; bộ phận,A part of the plan.,A1,Xã hội & tổ chức,2
 party,/ˈpɑɹti/,n,bữa tiệc; đảng,A birthday party.,A1,Xã hội & tổ chức,2
-people,/ˈpipəl/,n,"người, mọi người",Many people came.,A1,Xã hội & tổ chức,2
+people,/ˈpipəl/,n,"người, mọi người",Many people came.,A1,Con người & gia đình,3
 play,/pleɪ/,"v, n",chơi; vở kịch,Play football.,A1,Xã hội & tổ chức,2
 police,/pəˈlis/,n,cảnh sát,Call the police.,A1,Xã hội & tổ chức,2
-table,/ˈteɪbəl/,n,cái bàn,A wooden table.,A1,Xã hội & tổ chức,2
+table,/ˈteɪbəl/,n,cái bàn,A wooden table.,A1,Đồ vật & vật liệu,6
 take,/teɪk/,v,"lấy, mang đi",Take a seat.,A1,Xã hội & tổ chức,2
 traffic,/ˈtɹæfɪk/,n,giao thông,Heavy traffic.,A1,Xã hội & tổ chức,2
 village,/ˈvɪlədʒ/,n,ngôi làng,A quiet village.,A1,Xã hội & tổ chức,2
@@ -868,17 +868,17 @@ picture,/ˈpɪktʃɚ/,"n, v",bức tranh; hình dung,Draw a picture.,A1,Đồ v�
 piece,/pis/,n,"mảnh, miếng",A piece of cake.,A1,Đồ vật & vật liệu,4
 plant,/plænt/,"n, v",cây; trồng,Water the plant.,A1,Đồ vật & vật liệu,4
 pool,/pul/,n,hồ bơi; vũng nước,A swimming pool.,A1,Đồ vật & vật liệu,4
-river,/ˈɹɪvɚ/,n,dòng sông,A long river.,A1,Đồ vật & vật liệu,5
+river,/ˈɹɪvɚ/,n,dòng sông,A long river.,A1,Thiên nhiên & thời tiết,1
 road,/ɹoʊd/,n,con đường,Cross the road.,A1,Đồ vật & vật liệu,5
 room,/ɹum/,n,phòng; chỗ,A large room.,A1,Đồ vật & vật liệu,5
-sea,/si/,n,biển,Swim in the sea.,A1,Đồ vật & vật liệu,5
+sea,/si/,n,biển,Swim in the sea.,A1,Thiên nhiên & thời tiết,1
 shoe,/ʃu/,n,chiếc giày,A pair of shoes.,A1,Đồ vật & vật liệu,5
 shower,/ˈʃaʊɚ/,n,vòi hoa sen; mưa rào,Take a shower.,A1,Đồ vật & vật liệu,5
 skirt,/skɝt/,n,váy,A red skirt.,A1,Đồ vật & vật liệu,5
 star,/stɑɹ/,"n, v",ngôi sao; đóng vai chính,A bright star.,A1,Đồ vật & vật liệu,5
 station,/ˈsteɪʃən/,n,"nhà ga, trạm",A train station.,A1,Đồ vật & vật liệu,5
 street,/stɹit/,n,đường phố,A busy street.,A1,Đồ vật & vật liệu,5
-sun,/sʌn/,n,mặt trời,The sun is bright.,A1,Đồ vật & vật liệu,6
+sun,/sʌn/,n,mặt trời,The sun is bright.,A1,Thiên nhiên & thời tiết,1
 sweater,/ˈswɛtɚ/,n,áo len,A warm sweater.,A1,Đồ vật & vật liệu,6
 T-shirt,/ˈtiˌʃɝt/,n,áo phông,A white T-shirt.,A1,Đồ vật & vật liệu,6
 telephone,/ˈtɛləˌfoʊn/,"n, v",điện thoại; gọi điện,A telephone number.,A1,Đồ vật & vật liệu,6
@@ -903,7 +903,7 @@ cross,/kɹɔs/,"v, n",băng qua; chữ thập,Cross the road carefully.,A2,Chuy�
 drop,/dɹɑp/,"v, n",làm rơi; giọt,Don't drop the glass.,A2,Chuyển động & di chuyển,1
 enter,/ˈɛntɚ/,v,bước vào,Please enter.,A2,Chuyển động & di chuyển,1
 jump,/dʒʌmp/,"v, n",nhảy; cú nhảy,Jump high.,A2,Chuyển động & di chuyển,1
-lead,/lɛd/,"v, n",dẫn dắt; vị trí dẫn đầu,He leads the team.,A2,Chuyển động & di chuyển,1
+lead,/lid/,"v, n",dẫn dắt; vị trí dẫn đầu,He leads the team.,A2,Chuyển động & di chuyển,1
 lift,/lɪft/,"v, n",nhấc lên; thang máy,Lift the box.,A2,Chuyển động & di chuyển,1
 push,/pʊʃ/,"v, n",đẩy; sự đẩy,Push the door.,A2,Chuyển động & di chuyển,1
 reach,/ɹitʃ/,"v, n","với tới, đạt tới",Reach the top.,A2,Chuyển động & di chuyển,1
@@ -940,7 +940,7 @@ musician,/mjuˈzɪʃən/,n,nhạc sĩ,A talented musician.,A2,Con người & gia
 officer,/ˈɔfəsɚ/,n,sĩ quan; viên chức,A police officer.,A2,Con người & gia đình,3
 owner,/ˈoʊnɚ/,n,chủ sở hữu,The owner of the shop.,A2,Con người & gia đình,3
 painter,/ˈpeɪntɚ/,n,họa sĩ; thợ sơn,A famous painter.,A2,Con người & gia đình,3
-pop,/pɑp/,"n, adj",nhạc pop; đại chúng,Pop music.,A2,Con người & gia đình,3
+pop,/pɑp/,"n, adj",nhạc pop; đại chúng,Pop music.,A2,Giao tiếp & ngôn ngữ,4
 president,/ˈpɹɛzəˌdɛnt/,n,tổng thống; chủ tịch,The president spoke.,A2,Con người & gia đình,3
 raise,/ɹeɪz/,v,nâng lên; nuôi,Raise your hand.,A2,Con người & gia đình,3
 reporter,/ɹɪˈpɔɹtɚ/,n,phóng viên,A TV reporter.,A2,Con người & gia đình,3
@@ -990,7 +990,7 @@ chef,/ʃɛf/,n,đầu bếp,The chef cooks well.,A2,Công việc,1
 colleague,/ˈkɑliɡ/,n,đồng nghiệp,My colleague helped me.,A2,Công việc,1
 department,/dɪˈpɑɹtmənt/,n,"phòng, ban, khoa",She works in the sales department.,A2,Công việc,1
 designer,/dɪˈzaɪnɚ/,n,nhà thiết kế,He is a fashion designer.,A2,Công việc,1
-director,/dˈɚɛktɚ/,n,"giám đốc, đạo diễn",The film director is famous.,A2,Công việc,1
+director,/dəˈɹɛktɚ/,n,"giám đốc, đạo diễn",The film director is famous.,A2,Công việc,1
 employ,/ɛmˈplɔɪ/,v,"thuê, sử dụng",The factory employs 200 workers.,A2,Công việc,1
 employee,/ɛmˈplɔɪi/,n,nhân viên,She is a new employee.,A2,Công việc,1
 employer,/ɛmˈplɔɪɚ/,n,người sử dụng lao động,The employer pays monthly.,A2,Công việc,1
@@ -1013,7 +1013,7 @@ camp,/kæmp/,"n, v",trại; cắm trại,The kids love summer camp.,A2,Du lịch
 camping,/ˈkæmpɪŋ/,n,việc cắm trại,We went camping.,A2,Du lịch & địa điểm,1
 corner,/ˈkɔɹnɚ/,n,"góc (phòng, đường)",Turn left at the corner.,A2,Du lịch & địa điểm,1
 desert,/ˈdɛzɚt/,"n, v",sa mạc; bỏ rơi,The Sahara is a desert.,A2,Du lịch & địa điểm,1
-direction,/dˈɚɛkʃən/,n,hướng,Which direction is the station?,A2,Du lịch & địa điểm,1
+direction,/dəˈɹɛkʃən/,n,hướng,Which direction is the station?,A2,Du lịch & địa điểm,1
 field,/fild/,n,cánh đồng; lĩnh vực,A field of rice.,A2,Du lịch & địa điểm,1
 foreign,/ˈfɔɹən/,adj,nước ngoài,Learn a foreign language.,A2,Du lịch & địa điểm,1
 gate,/ɡeɪt/,n,cổng,Close the gate.,A2,Du lịch & địa điểm,2
@@ -1077,7 +1077,7 @@ promise,/ˈpɹɑməs/,"v, n",hứa; lời hứa,I promise.,A2,Giao tiếp & ngô
 pronounce,/pɹəˈnaʊns/,v,phát âm,Pronounce this word.,A2,Giao tiếp & ngôn ngữ,5
 reception,/ɹɪˈsɛpʃən/,n,lễ tân; tiệc chiêu đãi,The hotel reception.,A2,Giao tiếp & ngôn ngữ,5
 recommend,/ˌɹɛkəˈmɛnd/,v,"giới thiệu, khuyên",I recommend this book.,A2,Giao tiếp & ngôn ngữ,5
-record,/ɹəˈkɔɹd/,"n, v",bản ghi; ghi lại,Record the lesson.,A2,Giao tiếp & ngôn ngữ,5
+record,/ˈɹɛkɚd/,"n, v",bản ghi; ghi lại,Record the lesson.,A2,Giao tiếp & ngôn ngữ,5
 refer,/ɹəˈfɝ/,v,tham khảo,Refer to the notes.,A2,Giao tiếp & ngôn ngữ,5
 refuse,/ɹəˈfjuz/,v,từ chối,She refused the offer.,A2,Giao tiếp & ngôn ngữ,5
 reply,/ɹɪˈplaɪ/,"v, n",trả lời; câu trả lời,Reply to my email.,A2,Giao tiếp & ngôn ngữ,6
@@ -1133,7 +1133,7 @@ singing,/ˈsɪŋɪŋ/,n,việc ca hát,I love singing.,A2,Hoạt động & sự 
 skiing,/ˈskiɪŋ/,n,môn trượt tuyết,Skiing is fun.,A2,Hoạt động & sự kiện,5
 soccer,/ˈsɑkɚ/,n,bóng đá (kiểu Mỹ),They play soccer.,A2,Hoạt động & sự kiện,5
 step,/stɛp/,"n, v",bước,Take a step.,A2,Hoạt động & sự kiện,5
-survey,/sɚˈveɪ/,"n, v",khảo sát,An online survey.,A2,Hoạt động & sự kiện,5
+survey,/ˈsɝˌveɪ/,"n, v",khảo sát,An online survey.,A2,Hoạt động & sự kiện,5
 teaching,/ˈtitʃɪŋ/,n,việc giảng dạy,Teaching is hard.,A2,Hoạt động & sự kiện,5
 war,/wɔɹ/,n,chiến tranh,A long war.,A2,Hoạt động & sự kiện,5
 washing,/ˈwɑʃɪŋ/,n,việc giặt giũ,Do the washing.,A2,Hoạt động & sự kiện,5
@@ -1185,7 +1185,7 @@ store,/stɔɹ/,"n, v",cửa hàng; lưu trữ,A grocery store.,A2,Mua sắm & ti
 ankle,/ˈæŋkəl/,n,mắt cá chân,I hurt my ankle.,A2,Sức khỏe & cơ thể,1
 behave,/bɪˈheɪv/,v,cư xử,Please behave well.,A2,Sức khỏe & cơ thể,1
 blood,/blʌd/,n,máu,Blood is red.,A2,Sức khỏe & cơ thể,1
-blow,/bloʊ/,v,thổi,The wind blew hard.,A2,Sức khỏe & cơ thể,1
+blow,/bloʊ/,v,thổi,The wind blew hard.,A2,Hành động thường ngày,1
 bone,/boʊn/,n,xương,He broke a bone.,A2,Sức khỏe & cơ thể,1
 brain,/bɹeɪn/,n,bộ não,The brain controls the body.,A2,Sức khỏe & cơ thể,1
 dentist,/ˈdɛntəst/,n,nha sĩ,I visited the dentist.,A2,Sức khỏe & cơ thể,1
@@ -1223,7 +1223,7 @@ grass,/ɡɹæs/,n,cỏ,Green grass.,A2,Thiên nhiên & thời tiết,1
 heat,/hit/,"n, v",nhiệt; làm nóng,The heat is strong.,A2,Thiên nhiên & thời tiết,1
 response,/ɹɪˈspɑns/,n,phản hồi,A quick response.,A2,Thiên nhiên & thời tiết,1
 storm,/stɔɹm/,n,cơn bão,A bad storm.,A2,Thiên nhiên & thời tiết,1
-wind,/waɪnd/,n,gió,A strong wind.,A2,Thiên nhiên & thời tiết,1
+wind,/wɪnd/,n,gió,A strong wind.,A2,Thiên nhiên & thời tiết,1
 cycle,/ˈsaɪkəl/,"n, v",chu kỳ; đi xe đạp,The life cycle of a butterfly.,A2,Thời gian,1
 rate,/ɹeɪt/,"n, v",tỷ lệ; đánh giá,The birth rate.,A2,Thời gian,1
 season,/ˈsizən/,n,mùa,Summer is my favourite season.,A2,Thời gian,1
@@ -1329,7 +1329,7 @@ carefully,/ˈkɛɹfəli/,adv,một cách cẩn thận,Drive carefully.,A2,Trạn
 certainly,/ˈsɝtənli/,adv,"chắc chắn, dĩ nhiên","Certainly, I will help.",A2,Trạng từ,1
 clearly,/ˈklɪɹli/,adv,một cách rõ ràng,Speak clearly.,A2,Trạng từ,2
 completely,/kəmˈplitli/,adv,hoàn toàn,I completely forgot.,A2,Trạng từ,2
-correctly,/kˈɚɛktli/,adv,một cách đúng đắn,Spell it correctly.,A2,Trạng từ,2
+correctly,/kəˈɹɛktli/,adv,một cách đúng đắn,Spell it correctly.,A2,Trạng từ,2
 definitely,/ˈdɛfənətli/,adv,chắc chắn,I will definitely come.,A2,Trạng từ,2
 differently,/ˈdɪfɹəntli/,adv,một cách khác,Think differently.,A2,Trạng từ,2
 easily,/ˈizəli/,adv,dễ dàng,She passed the test easily.,A2,Trạng từ,2
@@ -1396,7 +1396,7 @@ curly,/ˈkɝli/,adj,xoăn,She has curly hair.,A2,Tính từ mô tả,3
 daily,/ˈdeɪli/,"adj, adv",hằng ngày,It is a daily routine.,A2,Tính từ mô tả,3
 dead,/dɛd/,adj,chết; đã chết,The plant is dead.,A2,Tính từ mô tả,3
 deep,/dip/,"adj, adv",sâu,The lake is deep.,A2,Tính từ mô tả,3
-direct,/dˈɚɛkt/,"adj, v, adv",trực tiếp; chỉ đường,Take a direct flight.,A2,Tính từ mô tả,3
+direct,/dəˈɹɛkt/,"adj, v, adv",trực tiếp; chỉ đường,Take a direct flight.,A2,Tính từ mô tả,3
 divorced,/dɪˈvɔɹst/,adj,đã ly hôn,She is divorced.,A2,Tính từ mô tả,3
 double,/ˈdʌbəl/,"adj, det, pron, v, adv",gấp đôi; đôi,I need a double room.,A2,Tính từ mô tả,3
 dry,/dɹaɪ/,"adj, v",khô; làm khô,The clothes are dry.,A2,Tính từ mô tả,3
@@ -1461,7 +1461,7 @@ safe,/seɪf/,adj,an toàn,Is it safe?,A2,Tính từ mô tả,9
 scared,/skɛɹd/,adj,sợ hãi,I am scared of spiders.,A2,Tính từ mô tả,9
 scary,/ˈskɛɹi/,adj,đáng sợ,A scary movie.,A2,Tính từ mô tả,9
 secret,/ˈsikɹət/,"adj, n",bí mật,A secret plan.,A2,Tính từ mô tả,9
-separate,/ˈsɛpˌɚeɪt/,"adj, v",riêng biệt; tách ra,Separate rooms.,A2,Tính từ mô tả,9
+separate,/ˈsɛpɹət/,"adj, v",riêng biệt; tách ra,Separate rooms.,A2,Tính từ mô tả,9
 serious,/ˈsɪɹiəs/,adj,"nghiêm trọng, nghiêm túc",A serious problem.,A2,Tính từ mô tả,10
 simple,/ˈsɪmpəl/,adj,đơn giản,A simple question.,A2,Tính từ mô tả,10
 soft,/sɑft/,adj,mềm,A soft bed.,A2,Tính từ mô tả,10
@@ -1496,7 +1496,7 @@ accept,/ækˈsɛpt/,v,"chấp nhận, nhận",Please accept my gift.,A2,Tư duy 
 alternative,/ɔlˈtɝnətɪv/,"n, adj",sự lựa chọn khác; thay thế,Is there an alternative?,A2,Tư duy & hiểu biết,1
 arrangement,/ɚˈeɪndʒmənt/,n,sự sắp xếp,We made arrangements for the trip.,A2,Tư duy & hiểu biết,1
 attention,/əˈtɛnʃən/,"n, exclam",sự chú ý,"Pay attention, please.",A2,Tư duy & hiểu biết,1
-catch,/kætʃ/,"v, n","bắt, chộp",Catch the ball!,A2,Tư duy & hiểu biết,1
+catch,/kætʃ/,"v, n","bắt, chộp",Catch the ball!,A2,Hành động thường ngày,1
 choice,/tʃɔɪs/,n,sự lựa chọn,You have no choice.,A2,Tư duy & hiểu biết,1
 consider,/kənˈsɪdɚ/,v,"cân nhắc, xem xét",Consider my offer.,A2,Tư duy & hiểu biết,1
 dream,/dɹim/,"n, v",giấc mơ; mơ,I had a strange dream.,A2,Tư duy & hiểu biết,1
@@ -1568,7 +1568,7 @@ app,,n,ứng dụng (điện thoại),I downloaded a new app.,A2,Từ vựng kh�
 bit,/bɪt/,n,một chút,Wait a bit.,A2,Từ vựng khác,1
 fear,/fɪɹ/,"n, v",nỗi sợ; sợ,He has a fear of heights.,A2,Từ vựng khác,1
 individual,/ˌɪndəˈvɪdʒəwəl/,"n, adj",cá nhân,Every individual is unique.,A2,Từ vựng khác,1
-invite,/ˌɪnˈvaɪt/,v,mời,I invited my friends.,A2,Từ vựng khác,1
+invite,/ˌɪnˈvaɪt/,v,mời,I invited my friends.,A2,Giao tiếp & ngôn ngữ,4
 knowledge,/ˈnɑlədʒ/,n,kiến thức,Knowledge is power.,A2,Từ vựng khác,1
 media,,n,truyền thông,The media reported it.,A2,Từ vựng khác,1
 parking,/ˈpɑɹkɪŋ/,n,chỗ đỗ xe,A parking lot.,A2,Từ vựng khác,1
@@ -1610,7 +1610,7 @@ society,/səˈsaɪəti/,n,xã hội,A modern society.,A2,Xã hội & tổ chức
 succeed,/səkˈsid/,v,thành công,He succeeded.,A2,Xã hội & tổ chức,3
 support,/səˈpɔɹt/,"v, n",ủng hộ; hỗ trợ,I support you.,A2,Xã hội & tổ chức,3
 van,/væn/,n,xe tải nhỏ,A delivery van.,A2,Xã hội & tổ chức,3
-variety,/vˈɚaɪəti/,n,sự đa dạng,A variety of fruit.,A2,Xã hội & tổ chức,3
+variety,/vəˈɹaɪəti/,n,sự đa dạng,A variety of fruit.,A2,Xã hội & tổ chức,3
 architecture,/ˈɑɹkəˌtɛktʃɚ/,n,kiến trúc,I love Gothic architecture.,A2,Đồ vật & vật liệu,1
 belt,/bɛlt/,n,thắt lưng,He wears a leather belt.,A2,Đồ vật & vật liệu,1
 bin,/bɪn/,n,thùng rác,Put it in the bin.,A2,Đồ vật & vật liệu,1
@@ -1619,7 +1619,7 @@ bridge,/bɹɪdʒ/,n,cây cầu,We crossed the bridge.,A2,Đồ vật & vật li�
 carpet,/ˈkɑɹpət/,n,tấm thảm,The carpet is soft.,A2,Đồ vật & vật liệu,1
 castle,/ˈkæsəl/,n,lâu đài,The castle is on a hill.,A2,Đồ vật & vật liệu,1
 chip,/tʃɪp/,n,khoai chiên giòn; vi mạch,Do you want chips?,A2,Đồ vật & vật liệu,1
-cigarette,/ˌsɪɡˈɚɛt/,n,điếu thuốc lá,He lit a cigarette.,A2,Đồ vật & vật liệu,1
+cigarette,/ˌsɪɡəˈɹɛt/,n,điếu thuốc lá,He lit a cigarette.,A2,Đồ vật & vật liệu,1
 clothing,/ˈkloʊðɪŋ/,n,quần áo (nói chung),Warm clothing is needed.,A2,Đồ vật & vật liệu,1
 coast,/koʊst/,n,bờ biển,We drove along the coast.,A2,Đồ vật & vật liệu,2
 continent,/ˈkɑntənənt/,n,châu lục,Asia is a continent.,A2,Đồ vật & vật liệu,2
@@ -1645,14 +1645,14 @@ lorry,/ˈlɔɹi/,n,xe tải,A heavy lorry.,A2,Đồ vật & vật liệu,4
 material,/məˈtɪɹiəl/,"n, adj",vật liệu; tài liệu,Building materials.,A2,Đồ vật & vật liệu,4
 metal,/ˈmɛtəl/,n,kim loại,Iron is a metal.,A2,Đồ vật & vật liệu,4
 mirror,/ˈmɪɹɚ/,n,cái gương,Look in the mirror.,A2,Đồ vật & vật liệu,4
-moon,/mun/,n,mặt trăng,The moon is bright.,A2,Đồ vật & vật liệu,4
+moon,/mun/,n,mặt trăng,The moon is bright.,A2,Thiên nhiên & thời tiết,1
 motorcycle,/ˈmoʊtɚˌsaɪkəl/,n,xe máy,He rides a motorcycle.,A2,Đồ vật & vật liệu,4
-ocean,/ˈoʊʃən/,n,đại dương,The Pacific Ocean.,A2,Đồ vật & vật liệu,4
+ocean,/ˈoʊʃən/,n,đại dương,The Pacific Ocean.,A2,Thiên nhiên & thời tiết,1
 oven,/ˈʌvən/,n,lò nướng,Preheat the oven.,A2,Đồ vật & vật liệu,4
 palace,/ˈpæləs/,n,cung điện,A royal palace.,A2,Đồ vật & vật liệu,4
 pants,/pænts/,n,quần dài,A pair of pants.,A2,Đồ vật & vật liệu,4
 petrol,/ˈpɛtɹoʊl/,n,xăng,Fill the car with petrol.,A2,Đồ vật & vật liệu,5
-planet,/ˈplænət/,n,hành tinh,Earth is a planet.,A2,Đồ vật & vật liệu,5
+planet,/ˈplænət/,n,hành tinh,Earth is a planet.,A2,Thiên nhiên & thời tiết,1
 plastic,/ˈplæstɪk/,"n, adj",nhựa,A plastic bag.,A2,Đồ vật & vật liệu,5
 plate,/pleɪt/,n,cái đĩa,A clean plate.,A2,Đồ vật & vật liệu,5
 platform,/ˈplætˌfɔɹm/,n,sân ga; nền tảng,A railway platform.,A2,Đồ vật & vật liệu,5
@@ -1662,13 +1662,13 @@ pub,/pʌb/,n,quán rượu,Meet in a pub.,A2,Đồ vật & vật liệu,5
 railway,/ˈɹeɪlˌweɪ/,n,đường sắt,A railway station.,A2,Đồ vật & vật liệu,5
 recording,/ɹəˈkɔɹdɪŋ/,n,bản ghi âm,A recording of the song.,A2,Đồ vật & vật liệu,5
 rock,/ɹɑk/,n,đá,A big rock.,A2,Đồ vật & vật liệu,6
-rock,/ɹɑk/,n,nhạc rock,Rock music.,A2,Đồ vật & vật liệu,6
+rock,/ɹɑk/,n,nhạc rock,Rock music.,A2,Giao tiếp & ngôn ngữ,6
 roof,/ɹuf/,n,mái nhà,A red roof.,A2,Đồ vật & vật liệu,6
 rubbish,/ˈɹʌbɪʃ/,n,rác,Don't throw rubbish.,A2,Đồ vật & vật liệu,6
 sheet,/ʃit/,n,"tấm, tờ",A sheet of paper.,A2,Đồ vật & vật liệu,6
 ship,/ʃɪp/,"n, v",con tàu; vận chuyển,A large ship.,A2,Đồ vật & vật liệu,6
 silver,/ˈsɪlvɚ/,"n, adj",bạc,A silver ring.,A2,Đồ vật & vật liệu,6
-sky,/skaɪ/,n,bầu trời,A blue sky.,A2,Đồ vật & vật liệu,6
+sky,/skaɪ/,n,bầu trời,A blue sky.,A2,Thiên nhiên & thời tiết,1
 soap,/soʊp/,n,xà phòng,Wash with soap.,A2,Đồ vật & vật liệu,6
 sock,/sɑk/,n,chiếc tất,A pair of socks.,A2,Đồ vật & vật liệu,6
 solution,/səˈluʃən/,n,giải pháp,A good solution.,A2,Đồ vật & vật liệu,7
@@ -1682,7 +1682,7 @@ towel,/ˈtaʊəl/,n,cái khăn tắm,A clean towel.,A2,Đồ vật & vật liệ
 tower,/ˈtaʊɚ/,n,cái tháp,A tall tower.,A2,Đồ vật & vật liệu,7
 toy,/tɔɪ/,"n, adj",đồ chơi,A toy car.,A2,Đồ vật & vật liệu,8
 track,/tɹæk/,"n, v",đường ray; theo dõi,Track your progress.,A2,Đồ vật & vật liệu,8
-transport,/tɹænˈspɔɹt/,"n, v",giao thông; vận chuyển,Public transport.,A2,Đồ vật & vật liệu,8
+transport,/ˈtɹænspɔɹt/,"n, v",giao thông; vận chuyển,Public transport.,A2,Đồ vật & vật liệu,8
 truck,/tɹʌk/,n,xe tải,A truck driver.,A2,Đồ vật & vật liệu,8
 valley,/ˈvæli/,n,thung lũng,A green valley.,A2,Đồ vật & vật liệu,8
 vehicle,/ˈvihɪkəl/,n,phương tiện,A motor vehicle.,A2,Đồ vật & vật liệu,8
@@ -1694,7 +1694,7 @@ frog,/fɹɑɡ/,n,con ếch,A frog jumped.,A2,Động vật,1
 insect,/ˈɪnˌsɛkt/,n,côn trùng,An insect bite.,A2,Động vật,1
 monkey,/ˈmʌŋki/,n,con khỉ,A monkey climbed the tree.,A2,Động vật,1
 pet,/pɛt/,n,thú cưng,I have a pet cat.,A2,Động vật,1
-queen,/kwin/,n,nữ hoàng,The queen smiled.,A2,Động vật,1
+queen,/kwin/,n,nữ hoàng,The queen smiled.,A2,Con người & gia đình,3
 spider,/ˈspaɪdɚ/,n,con nhện,A big spider.,A2,Động vật,1
 bend,/bɛnd/,"v, n",uốn cong; chỗ cong,Bend your knees.,B1,Chuyển động & di chuyển,1
 escape,/ɪˈskeɪp/,"v, n",trốn thoát,The prisoner escaped.,B1,Chuyển động & di chuyển,1
@@ -1711,7 +1711,7 @@ competitor,/kəmˈpɛtətɚ/,n,đối thủ,He beat his competitor.,B1,Con ngư�
 consumer,/kənˈsumɚ/,n,người tiêu dùng,Consumers want lower prices.,B1,Con người & gia đình,1
 editor,/ˈɛdətɚ/,n,biên tập viên,The editor checked it.,B1,Con người & gia đình,1
 engaged,/ɛnˈɡeɪdʒd/,adj,đã đính hôn; bận (điện thoại),She is engaged.,B1,Con người & gia đình,1
-generation,/ˌdʒɛnˈɚeɪʃən/,n,thế hệ,The younger generation.,B1,Con người & gia đình,1
+generation,/ˌdʒɛnəˈɹeɪʃən/,n,thế hệ,The younger generation.,B1,Con người & gia đình,1
 guard,/ɡɑɹd/,"n, v",bảo vệ; người bảo vệ,A security guard.,B1,Con người & gia đình,1
 host,/hoʊst/,"n, v",chủ nhà; tổ chức,The host welcomed us.,B1,Con người & gia đình,1
 immigrant,/ˈɪməɡɹənt/,n,người nhập cư,An immigrant family.,B1,Con người & gia đình,1
@@ -1873,7 +1873,7 @@ expedition,/ˌɛkspəˈdɪʃən/,n,cuộc thám hiểm,A polar expedition.,B1,Ho
 explosion,/ɪkˈsploʊʒən/,n,vụ nổ,There was a loud explosion.,B1,Hoạt động & sự kiện,3
 fancy,/ˈfænsi/,"v, adj",thích; cầu kỳ,Do you fancy a coffee?,B1,Hoạt động & sự kiện,3
 fighting,/ˈfaɪtɪŋ/,n,chiến đấu,Fighting broke out.,B1,Hoạt động & sự kiện,3
-impact,/ˌɪmˈpækt/,"n, v",tác động; ảnh hưởng,A big impact on health.,B1,Hoạt động & sự kiện,3
+impact,/ˈɪmˌpækt/,"n, v",tác động; ảnh hưởng,A big impact on health.,B1,Hoạt động & sự kiện,3
 improvement,/ˌɪmˈpɹuvmənt/,n,sự cải thiện,There is room for improvement.,B1,Hoạt động & sự kiện,3
 killing,/ˈkɪlɪŋ/,n,vụ giết người,A brutal killing.,B1,Hoạt động & sự kiện,4
 management,/ˈmænədʒmənt/,n,sự quản lý,Good management.,B1,Hoạt động & sự kiện,4
@@ -1887,7 +1887,7 @@ prayer,/pɹɛɹ/,n,lời cầu nguyện,A short prayer.,B1,Hoạt động & sự
 presentation,/ˌpɹɛzənˈteɪʃən/,n,bài thuyết trình,A good presentation.,B1,Hoạt động & sự kiện,5
 production,/pɹəˈdʌkʃən/,n,sự sản xuất,Food production.,B1,Hoạt động & sự kiện,5
 punishment,/ˈpʌnɪʃmənt/,n,hình phạt,A harsh punishment.,B1,Hoạt động & sự kiện,5
-race,/ɹeɪs/,n,chủng tộc,People of all races.,B1,Hoạt động & sự kiện,5
+race,/ɹeɪs/,n,chủng tộc,People of all races.,B1,Con người & gia đình,2
 racing,/ˈɹeɪsɪŋ/,n,môn đua,Car racing.,B1,Hoạt động & sự kiện,5
 rugby,/ˈɹʌɡbi/,n,bóng bầu dục,Rugby is rough.,B1,Hoạt động & sự kiện,5
 sex,/sɛks/,n,giới tính; quan hệ tình dục,Sex and gender.,B1,Hoạt động & sự kiện,5
@@ -1918,7 +1918,7 @@ brand,/bɹænd/,"n, v","nhãn hiệu, thương hiệu",Nike is a famous brand.,B
 charge,/tʃɑɹdʒ/,"n, v","phí; tính phí, buộc tội",There is no charge for entry.,B1,Mua sắm & tiền bạc,1
 coin,/kɔɪn/,n,đồng xu,He found a coin.,B1,Mua sắm & tiền bạc,1
 diamond,/ˈdaɪmənd/,n,kim cương,A diamond ring.,B1,Mua sắm & tiền bạc,1
-discount,/dɪˈskaʊnt/,"n, v",giảm giá; chiết khấu,Students get a discount.,B1,Mua sắm & tiền bạc,1
+discount,/ˈdɪsˌkaʊnt/,"n, v",giảm giá; chiết khấu,Students get a discount.,B1,Mua sắm & tiền bạc,1
 donate,/ˈdoʊˌneɪt/,v,quyên góp,He donated blood.,B1,Mua sắm & tiền bạc,1
 invest,/ˌɪnˈvɛst/,v,đầu tư,Invest in stocks.,B1,Mua sắm & tiền bạc,1
 locate,/ˈloʊˌkeɪt/,v,xác định vị trí,Locate the problem.,B1,Mua sắm & tiền bạc,1
@@ -1929,7 +1929,7 @@ property,/ˈpɹɑpɚti/,n,tài sản; bất động sản,Private property.,B1,M
 queue,/kju/,"n, v",hàng; xếp hàng,A long queue.,B1,Mua sắm & tiền bạc,2
 receipt,/ɹɪˈsit/,n,biên lai,Keep the receipt.,B1,Mua sắm & tiền bạc,2
 resource,/ˈɹisɔɹs/,n,tài nguyên,Natural resources.,B1,Mua sắm & tiền bạc,2
-slice,/slaɪs/,"n, v","lát, miếng",A slice of bread.,B1,Mua sắm & tiền bạc,2
+slice,/slaɪs/,"n, v","lát, miếng",A slice of bread.,B1,Thức ăn & đồ uống,1
 spending,/ˈspɛndɪŋ/,n,chi tiêu,Public spending.,B1,Mua sắm & tiền bạc,2
 total,/ˈtoʊtəl/,"adj, n",tổng; tổng cộng,The total is ten.,B1,Mua sắm & tiền bạc,2
 breathe,/bɹið/,v,thở,Breathe slowly.,B1,Sức khỏe & cơ thể,1
@@ -1941,7 +1941,7 @@ lip,/lɪp/,n,môi,Red lips.,B1,Sức khỏe & cơ thể,1
 mental,/ˈmɛntəl/,adj,thuộc tinh thần,Mental health.,B1,Sức khỏe & cơ thể,1
 muscle,/ˈmʌsəl/,n,cơ bắp,Strong muscles.,B1,Sức khỏe & cơ thể,1
 nail,/neɪl/,n,móng tay; cây đinh,Cut your nails.,B1,Sức khỏe & cơ thể,2
-operation,/ˌɑpˈɚeɪʃən/,n,ca phẫu thuật; hoạt động,A heart operation.,B1,Sức khỏe & cơ thể,2
+operation,/ˌɑpəˈɹeɪʃən/,n,ca phẫu thuật; hoạt động,A heart operation.,B1,Sức khỏe & cơ thể,2
 pressure,/ˈpɹɛʃɚ/,n,áp lực,Work pressure.,B1,Sức khỏe & cơ thể,2
 symptom,/ˈsɪmptəm/,n,triệu chứng,Cold symptoms.,B1,Sức khỏe & cơ thể,2
 throat,/θɹoʊt/,n,cổ họng,A sore throat.,B1,Sức khỏe & cơ thể,2
@@ -1982,7 +1982,7 @@ authority,/əˈθɔɹəti/,n,chính quyền; quyền lực,He has authority over
 balance,/ˈbæləns/,"n, v",sự cân bằng; giữ thăng bằng,Keep a good balance.,B1,Trạng thái & thay đổi,1
 beauty,/ˈbjuti/,n,vẻ đẹp,She is known for her beauty.,B1,Trạng thái & thay đổi,1
 challenge,/ˈtʃæləndʒ/,"n, v",thử thách; thách thức,Learning English is a challenge.,B1,Trạng thái & thay đổi,1
-combine,/ˈkɑmbaɪn/,v,kết hợp,Combine the eggs and flour.,B1,Trạng thái & thay đổi,1
+combine,/kəmˈbaɪn/,v,kết hợp,Combine the eggs and flour.,B1,Trạng thái & thay đổi,1
 complaint,/kəmˈpleɪnt/,n,lời phàn nàn,I wrote a complaint.,B1,Trạng thái & thay đổi,1
 concentrate,/ˈkɑnsənˌtɹeɪt/,v,tập trung,Concentrate on your work.,B1,Trạng thái & thay đổi,1
 consist,/kənˈsɪst/,v,bao gồm,The team consists of ten players.,B1,Trạng thái & thay đổi,1
@@ -2028,12 +2028,12 @@ apart,/əˈpɑɹt/,adv,"xa nhau, tách ra",They live apart.,B1,Trạng từ,1
 approximately,/əˈpɹɑksəmətli/,adv,khoảng chừng,It costs approximately ten dollars.,B1,Trạng từ,1
 backwards,/ˈbækwɚdz/,adv,về phía sau,Step backwards.,B1,Trạng từ,1
 currently,/ˈkɝəntli/,adv,hiện nay,He is currently abroad.,B1,Trạng từ,1
-directly,/dˈɚɛktli/,adv,trực tiếp,Talk to him directly.,B1,Trạng từ,1
+directly,/dəˈɹɛktli/,adv,trực tiếp,Talk to him directly.,B1,Trạng từ,1
 effectively,/ɪˈfɛktɪvli/,adv,một cách hiệu quả,Work effectively.,B1,Trạng từ,1
 equally,/ˈikwəli/,adv,"bằng nhau, ngang nhau",Share it equally.,B1,Trạng từ,1
 eventually,/ɪˈvɛntʃəwəli/,adv,cuối cùng,"Eventually, he arrived.",B1,Trạng từ,1
 fairly,/ˈfɛɹli/,adv,khá,It is fairly easy.,B1,Trạng từ,2
-forever,/fˈɚɛvɚ/,adv,mãi mãi,I will love you forever.,B1,Trạng từ,2
+forever,/fəˈɹɛvɚ/,adv,mãi mãi,I will love you forever.,B1,Trạng từ,2
 frequently,/ˈfɹikwəntli/,adv,thường xuyên,He frequently travels.,B1,Trạng từ,2
 generally,/ˈdʒɛnɚəli/,adv,nói chung,People generally agree.,B1,Trạng từ,2
 hardly,/ˈhɑɹdli/,adv,hầu như không,I can hardly hear.,B1,Trạng từ,2
@@ -2141,7 +2141,7 @@ illegal,/ˌɪˈliɡəl/,adj,bất hợp pháp,It is illegal to steal.,B1,Tính t
 imaginary,/ˌɪˈmædʒəˌnɛɹi/,adj,"tưởng tượng, hư cấu",An imaginary friend.,B1,Tính từ mô tả,7
 immediate,/ˌɪˈmiˌdiət/,adj,ngay lập tức,An immediate reply.,B1,Tính từ mô tả,7
 impressive,/ˌɪmˈpɹɛsɪv/,adj,"ấn tượng, đáng nể",An impressive result.,B1,Tính từ mô tả,7
-indirect,/ˌɪndˈɚɛkt/,adj,gián tiếp,An indirect question.,B1,Tính từ mô tả,8
+indirect,/ˌɪndəˈɹɛkt/,adj,gián tiếp,An indirect question.,B1,Tính từ mô tả,8
 indoor,/ˈɪnˌdɔɹ/,adj,trong nhà,An indoor pool.,B1,Tính từ mô tả,8
 injured,/ˈɪndʒɚd/,adj,bị thương,An injured player.,B1,Tính từ mô tả,8
 innocent,/ˈɪnəsənt/,adj,vô tội,He is innocent.,B1,Tính từ mô tả,8
@@ -2254,7 +2254,7 @@ plot,/plɑt/,"n, v",cốt truyện; âm mưu,The plot is exciting.,B1,Tư duy & 
 policy,/ˈpɑləsi/,n,chính sách,A new policy.,B1,Tư duy & hiểu biết,3
 prediction,/pɹiˈdɪkʃən/,n,sự dự đoán,A wrong prediction.,B1,Tư duy & hiểu biết,3
 reality,/ˌɹˈiæləˌti/,n,thực tế,Face reality.,B1,Tư duy & hiểu biết,3
-reject,/ɹɪˈdʒɛkt/,v,"từ chối, bác bỏ",They rejected the idea.,B1,Tư duy & hiểu biết,3
+reject,/ɹɪˈdʒɛkt/,v,"từ chối, bác bỏ",They rejected the idea.,B1,Giao tiếp & ngôn ngữ,4
 relate,/ɹɪˈleɪt/,v,liên quan,How does this relate to me?,B1,Tư duy & hiểu biết,3
 religion,/ɹɪˈlɪdʒən/,n,tôn giáo,Freedom of religion.,B1,Tư duy & hiểu biết,3
 remind,/ɹiˈmaɪnd/,v,nhắc nhở,Remind me to call.,B1,Tư duy & hiểu biết,3
@@ -2280,7 +2280,7 @@ whatever,/ˌwʌˈtɛvɚ/,det/pron,bất cứ điều gì,Whatever you like.,B1,T
 whenever,,conj,bất cứ khi nào,Call me whenever you want.,B1,Từ chức năng,1
 whether,,conj,liệu rằng,I do not know whether he will come.,B1,Từ chức năng,1
 within,/wɪˈðɪn/,prep,trong vòng,Within a week.,B1,Từ chức năng,1
-bee,/bi/,n,con ong,A bee stung me.,B1,Từ vựng khác,1
+bee,/bi/,n,con ong,A bee stung me.,B1,Thiên nhiên & thời tiết,1
 childhood,/ˈtʃaɪldˌhʊd/,n,thời thơ ấu,She had a happy childhood.,B1,Từ vựng khác,1
 decade,/dɛˈkeɪd/,n,thập kỷ,It happened a decade ago.,B1,Từ vựng khác,1
 goods,,n,hàng hóa,The shop sells goods.,B1,Từ vựng khác,1
@@ -2331,7 +2331,7 @@ shoot,/ʃut/,v,bắn; chụp,He shot the ball.,B1,Xã hội & tổ chức,4
 treat,/tɹit/,v,đối xử; chữa trị,Treat others kindly.,B1,Xã hội & tổ chức,4
 addition,/əˈdɪʃən/,n,"sự thêm vào, phần bổ sung","In addition, we need more time.",B1,Đồ vật & vật liệu,1
 agent,/ˈeɪdʒənt/,n,"đại diện, người môi giới",The agent sold the house.,B1,Đồ vật & vật liệu,1
-bank,/bæŋk/,n,bờ sông,We sat on the river bank.,B1,Đồ vật & vật liệu,1
+bank,/bæŋk/,n,bờ sông,We sat on the river bank.,B1,Thiên nhiên & thời tiết,1
 base,/beɪs/,"n, v",nền tảng; căn cứ,The base of the tower is wide.,B1,Đồ vật & vật liệu,1
 bell,/bɛl/,n,cái chuông,The bell rang.,B1,Đồ vật & vật liệu,1
 block,/blɑk/,"n, v",khối; chặn lại,They live in a block of flats.,B1,Đồ vật & vật liệu,1
@@ -2357,11 +2357,11 @@ flag,/flæɡ/,n,lá cờ,The national flag.,B1,Đồ vật & vật liệu,3
 frame,/fɹeɪm/,"n, v",khung; đóng khung,A photo frame.,B1,Đồ vật & vật liệu,3
 fuel,/ˈfjuəl/,"n, v",nhiên liệu,The car needs fuel.,B1,Đồ vật & vật liệu,3
 fur,/fɝ/,n,bộ lông thú,A fur coat.,B1,Đồ vật & vật liệu,3
-garage,/ɡˈɚɑʒ/,n,ga-ra,The car is in the garage.,B1,Đồ vật & vật liệu,3
+garage,/ɡəˈɹɑʒ/,n,ga-ra,The car is in the garage.,B1,Đồ vật & vật liệu,3
 glove,/ɡlʌv/,n,găng tay,Wear gloves.,B1,Đồ vật & vật liệu,3
 grain,/ɡɹeɪn/,n,"hạt, ngũ cốc",Rice is a grain.,B1,Đồ vật & vật liệu,3
 helicopter,/ˈhɛlɪˌkɑptɚ/,n,máy bay trực thăng,A helicopter landed.,B1,Đồ vật & vật liệu,3
-import,/ˌɪmˈpɔɹt/,"n, v",nhập khẩu,They import cars.,B1,Đồ vật & vật liệu,3
+import,/ˈɪmˌpɔɹt/,"n, v",nhập khẩu,They import cars.,B1,Đồ vật & vật liệu,3
 iron,/ˈaɪɚn/,"n, v",sắt; là (ủi),Iron the shirt.,B1,Đồ vật & vật liệu,4
 layer,/ˈleɪɚ/,n,lớp,A layer of dust.,B1,Đồ vật & vật liệu,4
 leather,/ˈlɛðɚ/,n,da thuộc,A leather bag.,B1,Đồ vật & vật liệu,4
@@ -2449,8 +2449,8 @@ county,/ˈkaʊnti/,n,hạt (đơn vị hành chính),The county has three towns.
 crew,/kɹu/,n,"đội, phi hành đoàn",The ship's crew was kind.,B2,Du lịch & địa điểm,1
 delay,/dɪˈleɪ/,"v, n",trì hoãn; sự chậm trễ,The flight was delayed.,B2,Du lịch & địa điểm,1
 district,/ˈdɪstɹɪkt/,n,"quận, khu vực",They live in District 1.,B2,Du lịch & địa điểm,1
-heaven,/ˈhɛvən/,n,thiên đường,Heaven and earth.,B2,Du lịch & địa điểm,1
-hell,/hɛl/,n,địa ngục,It was hell.,B2,Du lịch & địa điểm,1
+heaven,/ˈhɛvən/,n,thiên đường,Heaven and earth.,B2,Tư duy & hiểu biết,2
+hell,/hɛl/,n,địa ngục,It was hell.,B2,Tư duy & hiểu biết,2
 insurance,/ˌɪnˈʃʊɹəns/,n,bảo hiểm,Car insurance.,B2,Du lịch & địa điểm,1
 landscape,/ˈlændˌskeɪp/,n,phong cảnh,A beautiful landscape.,B2,Du lịch & địa điểm,1
 origin,/ˈɔɹədʒən/,n,nguồn gốc,The origin of the word.,B2,Du lịch & địa điểm,1
@@ -2525,7 +2525,7 @@ contribution,/ˌkɑntɹəˈbjuʃən/,n,sự đóng góp,Thank you for your contr
 crash,/kɹæʃ/,"n, v",vụ tai nạn; đâm sầm,The car crashed.,B2,Hoạt động & sự kiện,2
 creation,/kɹˈieɪʃən/,n,sự sáng tạo; tác phẩm,The creation of the world.,B2,Hoạt động & sự kiện,2
 examination,/ɪɡˌzæməˈneɪʃən/,n,kỳ kiểm tra; sự khám xét,The final examination is next week.,B2,Hoạt động & sự kiện,2
-exploration,/ˌɛksplˈɚeɪʃən/,n,sự thăm dò,Space exploration.,B2,Hoạt động & sự kiện,2
+exploration,/ˌɛkspləˈɹeɪʃən/,n,sự thăm dò,Space exploration.,B2,Hoạt động & sự kiện,2
 failure,/ˈfeɪljɚ/,n,sự thất bại,Failure is a lesson.,B2,Hoạt động & sự kiện,2
 fault,/fɔlt/,n,"lỗi, khuyết điểm",It was my fault.,B2,Hoạt động & sự kiện,2
 finance,/fəˈnæns/,"n, v",tài chính; cấp vốn,He studies finance.,B2,Hoạt động & sự kiện,2
@@ -2546,7 +2546,7 @@ offence,,n,sự vi phạm; sự xúc phạm,A minor offence.,B2,Hoạt động &
 opposition,/ˌɑpəˈzɪʃən/,n,sự phản đối; phe đối lập,Strong opposition.,B2,Hoạt động & sự kiện,4
 outcome,/ˈaʊtˌkʌm/,n,kết quả,The outcome was good.,B2,Hoạt động & sự kiện,4
 passage,/ˈpæsədʒ/,n,đoạn văn; lối đi,Read the passage.,B2,Hoạt động & sự kiện,4
-preparation,/ˌpɹɛpˈɚeɪʃən/,n,sự chuẩn bị,Exam preparation.,B2,Hoạt động & sự kiện,4
+preparation,/ˌpɹɛpəˈɹeɪʃən/,n,sự chuẩn bị,Exam preparation.,B2,Hoạt động & sự kiện,4
 procedure,/pɹəˈsidʒɚ/,n,quy trình,Follow the procedure.,B2,Hoạt động & sự kiện,4
 protection,/pɹəˈtɛkʃən/,n,sự bảo vệ,Environmental protection.,B2,Hoạt động & sự kiện,4
 reduction,/ɹəˈdʌkʃən/,n,sự giảm,A price reduction.,B2,Hoạt động & sự kiện,4
@@ -2574,7 +2574,7 @@ reveal,/ɹɪˈvil/,v,tiết lộ,Reveal the secret.,B2,Hành động thường n
 rub,/ɹʌb/,v,chà xát,Rub your hands.,B2,Hành động thường ngày,2
 stare,/stɛɹ/,v,nhìn chằm chằm,Don't stare.,B2,Hành động thường ngày,2
 strike,/stɹaɪk/,"v, n",đình công; đánh,Workers are on strike.,B2,Hành động thường ngày,2
-surround,/sˈɚaʊnd/,v,bao quanh,Mountains surround the town.,B2,Hành động thường ngày,2
+surround,/səˈɹaʊnd/,v,bao quanh,Mountains surround the town.,B2,Hành động thường ngày,2
 tear,/tɛɹ/,"v, n",xé; vết rách,Tear the paper.,B2,Hành động thường ngày,2
 abandon,/əˈbændən/,v,"từ bỏ, bỏ rơi",They abandoned the old car.,B2,Mua sắm & tiền bạc,1
 acquire,/əˈkwaɪɚ/,v,"giành được, tiếp thu",She acquired new skills.,B2,Mua sắm & tiền bạc,1
@@ -2582,7 +2582,7 @@ adopt,/əˈdɑpt/,v,"nhận nuôi, thông qua",They adopted a child.,B2,Mua sắ
 contribute,/kənˈtɹɪbjut/,v,đóng góp,Everyone contributed money.,B2,Mua sắm & tiền bạc,1
 delivery,/dɪˈlɪvɚi/,n,việc giao hàng,The delivery was late.,B2,Mua sắm & tiền bạc,1
 distribute,/dɪˈstɹɪbjut/,v,"phân phát, phân phối",They distribute food.,B2,Mua sắm & tiền bạc,1
-draft,/dɹæft/,"n, v",bản nháp; soạn thảo,Write a first draft.,B2,Mua sắm & tiền bạc,1
+draft,/dɹæft/,"n, v",bản nháp; soạn thảo,Write a first draft.,B2,Giao tiếp & ngôn ngữ,2
 estate,/ɪˈsteɪt/,n,bất động sản; điền trang,He works in real estate.,B2,Mua sắm & tiền bạc,1
 expense,/ɪkˈspɛns/,n,chi phí,Travel expenses.,B2,Mua sắm & tiền bạc,1
 fee,/fi/,n,phí,There is an entry fee.,B2,Mua sắm & tiền bạc,2
@@ -2601,7 +2601,7 @@ seek,/sik/,v,tìm kiếm,Seek help.,B2,Mua sắm & tiền bạc,3
 sponsor,/ˈspɑnsɚ/,"v, n",tài trợ; nhà tài trợ,A main sponsor.,B2,Mua sắm & tiền bạc,3
 stock,/stɑk/,n,hàng tồn kho; cổ phiếu,The shop has no stock.,B2,Mua sắm & tiền bạc,3
 sum,/sʌm/,"n, v",tổng; cộng lại,A large sum of money.,B2,Mua sắm & tiền bạc,3
-trust,/tɹʌst/,"n, v",lòng tin; tin tưởng,I trust you.,B2,Mua sắm & tiền bạc,3
+trust,/tɹʌst/,"n, v",lòng tin; tin tưởng,I trust you.,B2,Tư duy & hiểu biết,4
 wrap,/ɹæp/,v,"gói, bọc",Wrap the gift.,B2,Mua sắm & tiền bạc,3
 aid,/eɪd/,"n, v",viện trợ; giúp đỡ,They sent aid to the town.,B2,Sức khỏe & cơ thể,1
 bacteria,/bækˈtɪɹiə/,n,vi khuẩn,Bacteria can cause disease.,B2,Sức khỏe & cơ thể,1
@@ -2631,13 +2631,13 @@ angle,/ˈæŋɡəl/,n,góc,Look at the angle of the line.,B2,Trạng thái & tha
 arise,/ɚˈaɪz/,v,"nảy sinh, xuất hiện",Problems may arise.,B2,Trạng thái & thay đổi,1
 bear,/bɛɹ/,v,"chịu đựng, chấp nhận",I cannot bear the noise.,B2,Trạng thái & thay đổi,1
 being,/ˈbiɪŋ/,n,"sinh vật, sự tồn tại",He is a kind human being.,B2,Trạng thái & thay đổi,1
-cancer,/ˈkænsɚ/,n,bệnh ung thư,Cancer is a serious disease.,B2,Trạng thái & thay đổi,1
+cancer,/ˈkænsɚ/,n,bệnh ung thư,Cancer is a serious disease.,B2,Sức khỏe & cơ thể,1
 capacity,/kəˈpæsəti/,n,sức chứa; năng lực,The hall has a capacity of 500.,B2,Trạng thái & thay đổi,1
 circumstance,/ˈsɝkəmˌstæns/,n,hoàn cảnh,"Under the circumstances, it is fine.",B2,Trạng thái & thay đổi,1
 comfort,/ˈkʌmfɚt/,"n, v",sự thoải mái; an ủi,He enjoys the comfort of home.,B2,Trạng thái & thay đổi,1
 commitment,/kəˈmɪtmənt/,n,sự cam kết,Marriage is a big commitment.,B2,Trạng thái & thay đổi,2
 concentration,/ˌkɑnsənˈtɹeɪʃən/,n,sự tập trung,I need quiet for concentration.,B2,Trạng thái & thay đổi,2
-convert,/ˈkɑnvɚt/,v,chuyển đổi,Convert dollars to dong.,B2,Trạng thái & thay đổi,2
+convert,/kənˈvɝt/,v,chuyển đổi,Convert dollars to dong.,B2,Trạng thái & thay đổi,2
 courage,/ˈkɝədʒ/,n,lòng can đảm,He showed great courage.,B2,Trạng thái & thay đổi,2
 crisis,/ˈkɹaɪsəs/,n,cuộc khủng hoảng,The country faced a crisis.,B2,Trạng thái & thay đổi,2
 curve,/kɝv/,"n, v",đường cong; uốn cong,The road has a sharp curve.,B2,Trạng thái & thay đổi,2
@@ -2848,7 +2848,7 @@ steady,/ˈstɛdi/,adj,"ổn định, vững",A steady job.,B2,Tính từ mô t�
 steep,/stip/,adj,dốc đứng,A steep hill.,B2,Tính từ mô tả,12
 sticky,/ˈstɪki/,adj,dính,Sticky hands.,B2,Tính từ mô tả,13
 strict,/stɹɪkt/,adj,nghiêm khắc,A strict teacher.,B2,Tính từ mô tả,13
-surrounding,/sˈɚaʊndɪŋ/,adj,xung quanh,The surrounding area.,B2,Tính từ mô tả,13
+surrounding,/səˈɹaʊndɪŋ/,adj,xung quanh,The surrounding area.,B2,Tính từ mô tả,13
 temporary,/ˈtɛmpˌɚɛɹi/,adj,tạm thời,A temporary job.,B2,Tính từ mô tả,13
 tough,/tʌf/,adj,khó khăn; cứng rắn,A tough job.,B2,Tính từ mô tả,13
 tropical,/ˈtɹɑpɪkəl/,adj,nhiệt đới,A tropical island.,B2,Tính từ mô tả,13
@@ -2869,18 +2869,18 @@ agenda,/əˈdʒɛndə/,n,chương trình nghị sự,What is on the agenda?,B2,T
 aspect,/ˈæˌspɛkt/,n,khía cạnh,Consider every aspect.,B2,Tư duy & hiểu biết,1
 assess,/əˈsɛs/,v,đánh giá,The teacher assessed my work.,B2,Tư duy & hiểu biết,1
 assessment,/əˈsɛsmənt/,n,sự đánh giá,The assessment was fair.,B2,Tư duy & hiểu biết,1
-associate,/əˈsoʊsiət/,v,"liên kết, liên tưởng",People associate red with love.,B2,Tư duy & hiểu biết,1
+associate,/əˈsoʊsiˌeɪt/,v,"liên kết, liên tưởng",People associate red with love.,B2,Tư duy & hiểu biết,1
 assume,/əˈsum/,v,"cho rằng, giả sử",I assume you are right.,B2,Tư duy & hiểu biết,1
 calculate,/ˈkælkjəˌleɪt/,v,tính toán,Calculate the total cost.,B2,Tư duy & hiểu biết,1
-characteristic,/ˌkɛɹəktˈɚɪstɪk/,"n, adj",đặc điểm; đặc trưng,Honesty is his best characteristic.,B2,Tư duy & hiểu biết,1
+characteristic,/ˌkɛɹəktəˈɹɪstɪk/,"n, adj",đặc điểm; đặc trưng,Honesty is his best characteristic.,B2,Tư duy & hiểu biết,1
 component,/kəmˈpoʊnənt/,n,"thành phần, bộ phận",Each component is tested.,B2,Tư duy & hiểu biết,1
 concept,/ˈkɑnsɛpt/,n,khái niệm,It is a simple concept.,B2,Tư duy & hiểu biết,1
 concern,/kənˈsɝn/,"n, v",mối lo; liên quan đến,That is not my concern.,B2,Tư duy & hiểu biết,2
 confidence,/ˈkɑnfədəns/,n,sự tự tin,He has lots of confidence.,B2,Tư duy & hiểu biết,2
-consideration,/kənˌsɪdˈɚeɪʃən/,n,sự cân nhắc,Take it into consideration.,B2,Tư duy & hiểu biết,2
+consideration,/kənˌsɪdəˈɹeɪʃən/,n,sự cân nhắc,Take it into consideration.,B2,Tư duy & hiểu biết,2
 discipline,/ˈdɪsəplən/,n,kỷ luật,The school has strict discipline.,B2,Tư duy & hiểu biết,2
 distribution,/ˌdɪstɹəˈbjuʃən/,n,sự phân phối,The distribution of goods.,B2,Tư duy & hiểu biết,2
-estimate,/ˈɛstəmət/,"v, n",ước tính,Estimate the cost.,B2,Tư duy & hiểu biết,2
+estimate,/ˈɛstəˌmeɪt/,"v, n",ước tính,Estimate the cost.,B2,Tư duy & hiểu biết,2
 evaluate,/ɪˈvæljˌueɪt/,v,đánh giá,Evaluate your progress.,B2,Tư duy & hiểu biết,2
 expectation,/ˌɛkspɛkˈteɪʃən/,n,sự kỳ vọng,High expectations.,B2,Tư duy & hiểu biết,2
 faith,/feɪθ/,n,niềm tin; đức tin,Have faith.,B2,Tư duy & hiểu biết,2
@@ -2898,7 +2898,7 @@ philosophy,/fəˈlɑsəfi/,n,triết học,He studies philosophy.,B2,Tư duy & h
 principle,/ˈpɹɪnsəpəl/,n,nguyên tắc,A basic principle.,B2,Tư duy & hiểu biết,3
 proof,/pɹuf/,n,bằng chứng,Show me proof.,B2,Tư duy & hiểu biết,3
 psychology,/saɪˈkɑlədʒi/,n,tâm lý học,He studies psychology.,B2,Tư duy & hiểu biết,4
-recall,/ˈɹiˌkɔl/,v,nhớ lại,I can't recall his name.,B2,Tư duy & hiểu biết,4
+recall,/ɹɪˈkɔl/,v,nhớ lại,I can't recall his name.,B2,Tư duy & hiểu biết,4
 regard,/ɹɪˈɡɑɹd/,"v, n",coi như; sự quan tâm,Best regards.,B2,Tư duy & hiểu biết,4
 rely,/ɹɪˈlaɪ/,v,dựa vào,You can rely on me.,B2,Tư duy & hiểu biết,4
 requirement,/ɹɪˈkwaɪɹmənt/,n,yêu cầu,Entry requirements.,B2,Tư duy & hiểu biết,4
@@ -2934,7 +2934,7 @@ cast,/kæst/,"n, v",dàn diễn viên; ném,The film has a great cast.,B2,Xã h�
 combination,/ˌkɑmbəˈneɪʃən/,n,sự kết hợp,A good combination of colours.,B2,Xã hội & tổ chức,1
 commission,/kəˈmɪʃən/,"n, v",hoa hồng; ủy ban; ủy thác,The agent gets a commission.,B2,Xã hội & tổ chức,1
 committee,/kəˈmɪti/,n,ủy ban,The committee will vote.,B2,Xã hội & tổ chức,1
-conduct,/ˈkɑndəkt/,"v, n",tiến hành; hạnh kiểm,They conducted a survey.,B2,Xã hội & tổ chức,1
+conduct,/kənˈdʌkt/,"v, n",tiến hành; hạnh kiểm,They conducted a survey.,B2,Xã hội & tổ chức,1
 core,/kɔɹ/,"n, adj",cốt lõi; chính,The core idea is simple.,B2,Xã hội & tổ chức,1
 council,/ˈkaʊnsəl/,n,hội đồng,The city council met.,B2,Xã hội & tổ chức,1
 defeat,/dɪˈfit/,"v, n",đánh bại; thất bại,Our team defeated them.,B2,Xã hội & tổ chức,1
@@ -2974,7 +2974,7 @@ arms,/ɑɹmz/,n,vũ khí,The country sells arms.,B2,Đồ vật & vật liệu,1
 barrier,/ˈbæɹiɚ/,n,rào cản,Language is a barrier.,B2,Đồ vật & vật liệu,1
 bullet,/ˈbʊlət/,n,viên đạn,The bullet missed him.,B2,Đồ vật & vật liệu,1
 cell,/sɛl/,n,tế bào; phòng giam,Plants are made of cells.,B2,Đồ vật & vật liệu,1
-decoration,/ˌdɛkˈɚeɪʃən/,n,đồ trang trí,Christmas decorations.,B2,Đồ vật & vật liệu,1
+decoration,/ˌdɛkəˈɹeɪʃən/,n,đồ trang trí,Christmas decorations.,B2,Đồ vật & vật liệu,1
 facility,/fəˈsɪlɪti/,n,cơ sở vật chất,The school has good facilities.,B2,Đồ vật & vật liệu,1
 heel,/hil/,n,gót chân,High heels.,B2,Đồ vật & vật liệu,1
 housing,/ˈhaʊzɪŋ/,n,nhà ở,Housing is expensive.,B2,Đồ vật & vật liệu,1
@@ -2986,12 +2986,12 @@ panel,/ˈpænəl/,n,bảng điều khiển; ban hội thẩm,A solar panel.,B2,�
 rubber,/ˈɹʌbɚ/,"n, adj",cao su,A rubber band.,B2,Đồ vật & vật liệu,2
 shelter,/ˈʃɛltɚ/,"n, v",nơi trú ẩn; trú ẩn,Find shelter.,B2,Đồ vật & vật liệu,2
 silk,/sɪlk/,n,lụa,A silk dress.,B2,Đồ vật & vật liệu,2
-slope,/sloʊp/,"n, v",dốc,A steep slope.,B2,Đồ vật & vật liệu,2
+slope,/sloʊp/,"n, v",dốc,A steep slope.,B2,Thiên nhiên & thời tiết,1
 steel,/stil/,n,thép,A steel bridge.,B2,Đồ vật & vật liệu,2
-stream,/stɹim/,n,dòng suối,A small stream.,B2,Đồ vật & vật liệu,2
+stream,/stɹim/,n,dòng suối,A small stream.,B2,Thiên nhiên & thời tiết,1
 tank,/tæŋk/,n,bể chứa; xe tăng,A water tank.,B2,Đồ vật & vật liệu,2
 tunnel,/ˈtʌnəl/,n,đường hầm,A long tunnel.,B2,Đồ vật & vật liệu,2
-universe,/ˈjunəˌvɝs/,n,vũ trụ,The universe is vast.,B2,Đồ vật & vật liệu,2
+universe,/ˈjunəˌvɝs/,n,vũ trụ,The universe is vast.,B2,Thiên nhiên & thời tiết,1
 wire,/ˈwaɪɚ/,n,dây (điện),A copper wire.,B2,Đồ vật & vật liệu,2
 password,/ˈpɑːswɜːd/,n,mật khẩu,Never share your password.,Mở rộng,Công nghệ,1
 deadline,/ˈdedlaɪn/,n,hạn chót,The deadline is Friday.,Mở rộng,Công việc,1

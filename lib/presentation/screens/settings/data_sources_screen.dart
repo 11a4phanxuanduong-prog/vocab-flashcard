@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 
 /// Nguồn gốc và giấy phép của dữ liệu từ vựng trong ứng dụng.
@@ -31,7 +32,7 @@ class DataSourcesScreen extends StatelessWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Nguồn dữ liệu học tập')),
+      appBar: AppBar(title: Text(context.tr('Nguồn dữ liệu học tập', 'Data sources'))),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppConstants.maxContentWidth),

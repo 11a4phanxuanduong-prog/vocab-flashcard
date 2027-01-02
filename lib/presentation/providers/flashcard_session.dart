@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/foundation.dart';
 
 import '../../core/utils/sm2.dart';
@@ -13,6 +11,7 @@ import 'progress_tracker.dart';
 ///
 /// Người học lật từng thẻ, đi tới/lui tự do, và có thể chấm mức nhớ (Quên/Khó/Tốt/Dễ).
 /// Chỉ thẻ đã chấm mới cập nhật lịch ôn SM-2, thống kê và chuỗi ngày học.
+/// Thẻ chấm "Quên" được đưa xuống cuối để học lại ngay trong lượt này.
 class FlashcardSession extends ChangeNotifier {
   FlashcardSession({
     required List<Word> words,
@@ -20,24 +19,29 @@ class FlashcardSession extends ChangeNotifier {
     required WordRepository wordRepository,
     required ProgressTracker tracker,
     required ReminderService reminders,
+    this.practice = false,
     DateTime Function()? clock,
-    Random? random,
   })  : _words = [...words],
+        wordCount = words.length,
         _study = study,
         _wordRepository = wordRepository,
         _tracker = tracker,
         _reminders = reminders,
-        _clock = clock ?? DateTime.now,
-        _random = random ?? Random();
+        _clock = clock ?? DateTime.now;
 
   final StudyRepository _study;
   final WordRepository _wordRepository;
   final ProgressTracker _tracker;
   final ReminderService _reminders;
   final DateTime Function() _clock;
-  final Random _random;
 
-  List<Word> _words;
+  /// Luyện thêm ngoài lịch: từ chưa đến hạn giữ nguyên lịch ôn, trừ khi chấm "Quên".
+  final bool practice;
+
+  /// Số từ của lượt này, không tính các thẻ học lại.
+  final int wordCount;
+
+  final List<Word> _words;
   int _index = 0;
   bool _flipped = false;
   bool _reported = false;
@@ -62,12 +66,18 @@ class FlashcardSession extends ChangeNotifier {
   int get ratedCount => _ratings.length;
   int? get currentRating => _ratings[_index];
 
-  /// Số thẻ theo từng mức, thứ tự [Quên, Khó, Tốt, Dễ].
+  /// Thẻ hiện tại là thẻ học lại của một từ vừa bị quên.
+  bool get isRelearning => _index >= wordCount;
+
+  /// Số từ đã chấm, mỗi từ tính một lần.
+  int get ratedWordCount => _ratings.keys.where((i) => i < wordCount).length;
+
+  /// Số từ theo mức chấm ở lần gặp đầu, thứ tự [Quên, Khó, Tốt, Dễ].
   List<int> get ratingCounts {
     final counts = [0, 0, 0, 0];
-    for (final r in _ratings.values) {
-      counts[r]++;
-    }
+    _ratings.forEach((i, r) {
+      if (i < wordCount) counts[r]++;
+    });
     return counts;
   }
 
@@ -76,6 +86,14 @@ class FlashcardSession extends ChangeNotifier {
     final w = current;
     if (w == null) return 0;
     return Sm2.review(w, rating, _clock()).intervalDays;
+  }
+
+  /// Chấm [rating] cho thẻ hiện tại có làm đổi lịch ôn của từ không.
+  bool changesSchedule(int rating) {
+    final next = current?.nextReview;
+    if (!practice || rating == ReviewRating.forgot || next == null) return true;
+    final now = _clock();
+    return next.isBefore(DateTime(now.year, now.month, now.day + 1));
   }
 
   void flip() {
@@ -105,7 +123,7 @@ class FlashcardSession extends ChangeNotifier {
     final word = current;
     if (word == null || _ratings.containsKey(_index)) return false;
     final now = _clock();
-    final updated = Sm2.apply(word, rating, now);
+    final updated = changesSchedule(rating) ? Sm2.apply(word, rating, now) : word;
     try {
       await _study.applyReview(updated, rating: rating, source: 'flashcard', at: now);
     } catch (_) {
@@ -116,6 +134,7 @@ class FlashcardSession extends ChangeNotifier {
     error = null;
     _words[_index] = updated;
     _ratings[_index] = rating;
+    if (rating == ReviewRating.forgot) _words.add(updated);
     _reported = false;
     _safeNotify();
     return true;
@@ -130,20 +149,9 @@ class FlashcardSession extends ChangeNotifier {
     } catch (_) {
       return;
     }
-    _words[_index] = w.copyWith(isFavorite: value);
-    _safeNotify();
-  }
-
-  void shuffle() {
-    _words.shuffle(_random);
-    _restart();
-  }
-
-  void restart() => _restart();
-
-  void _restart() {
-    _index = 0;
-    _flipped = false;
+    for (var i = 0; i < _words.length; i++) {
+      if (_words[i].id == w.id) _words[i] = _words[i].copyWith(isFavorite: value);
+    }
     _safeNotify();
   }
 

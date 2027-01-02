@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/deck.dart';
@@ -66,7 +67,7 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
     } else {
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Không lưu được. Vui lòng thử lại.')),
+        SnackBar(content: Text(context.tr('Không lưu được. Vui lòng thử lại.', 'Could not save. Please try again.'))),
       );
     }
   }
@@ -76,7 +77,7 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_isEdit ? 'Sửa bộ từ' : 'Thêm bộ từ')),
+      appBar: AppBar(title: Text(_isEdit ? context.tr('Sửa bộ từ', 'Edit deck') : context.tr('Thêm bộ từ', 'Add deck'))),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -86,9 +87,9 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
               controller: _name,
               maxLength: 50,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(labelText: 'Tên bộ từ *'),
+              decoration: InputDecoration(labelText: context.tr('Tên bộ từ *', 'Deck name *')),
               validator: (v) => (v == null || v.trim().isEmpty)
-                  ? 'Vui lòng nhập tên bộ từ'
+                  ? context.tr('Vui lòng nhập tên bộ từ', 'Please enter a deck name')
                   : null,
             ),
             const SizedBox(height: 8),
@@ -96,10 +97,10 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
               controller: _description,
               maxLines: 3,
               maxLength: 200,
-              decoration: const InputDecoration(labelText: 'Mô tả'),
+              decoration: InputDecoration(labelText: context.tr('Mô tả', 'Description')),
             ),
             const SizedBox(height: 16),
-            Text('Màu sắc', style: textTheme.titleSmall),
+            Text(context.tr('Màu sắc', 'Color'), style: textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 12,
@@ -120,7 +121,7 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
               ],
             ),
             const SizedBox(height: 24),
-            Text('Ngôn ngữ (dùng cho phát âm)', style: textTheme.titleSmall),
+            Text(context.tr('Ngôn ngữ (dùng cho phát âm)', 'Language (for pronunciation)'), style: textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -144,7 +145,7 @@ class _DeckFormScreenState extends State<DeckFormScreen> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.save),
-              label: Text(_isEdit ? 'Lưu thay đổi' : 'Tạo bộ từ'),
+              label: Text(_isEdit ? context.tr('Lưu thay đổi', 'Save changes') : context.tr('Tạo bộ từ', 'Create deck')),
             ),
           ],
         ),

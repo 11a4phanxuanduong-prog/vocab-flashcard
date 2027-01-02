@@ -34,6 +34,8 @@ class HomeScreen extends StatelessWidget {
                 _StreakCard(),
                 SizedBox(height: 14),
                 _GoalCard(),
+                SizedBox(height: 14),
+                _TodayCard(),
                 SizedBox(height: 22),
                 _YourLearning(),
                 SizedBox(height: 22),
@@ -180,24 +182,26 @@ class _StreakCard extends StatelessWidget {
             children: [
               const Icon(Icons.local_fire_department_outlined, color: onPrimary, size: 30),
               const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.tr('Chuỗi $streak ngày', '$streak Days Streak'),
-                    style: const TextStyle(
-                      color: onPrimary,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('Chuỗi $streak ngày', '$streak-Day Streak'),
+                      style: const TextStyle(
+                        color: onPrimary,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
-                  Text(
-                    streak > 0
-                        ? context.tr('Bạn đang rất tốt!', "You're on a roll!")
-                        : context.tr('Hãy bắt đầu chuỗi hôm nay', 'Start your streak today'),
-                    style: TextStyle(color: soft, fontSize: 13),
-                  ),
-                ],
+                    Text(
+                      streak > 0
+                          ? context.tr('Bạn đang rất tốt!', "You're on a roll!")
+                          : context.tr('Hãy bắt đầu chuỗi hôm nay', 'Start your streak today'),
+                      style: TextStyle(color: soft, fontSize: 13),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -206,9 +210,15 @@ class _StreakCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (var i = 0; i < 7; i++)
-                _DayDot(
-                  letter: letters[i],
-                  state: _stateOf(monday.add(Duration(days: i)), today, stats),
+                Flexible(
+                  // Màn hình hẹp (320 px) không đủ chỗ cho bảy chấm cỡ thường.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _DayDot(
+                      letter: letters[i],
+                      state: _stateOf(monday.add(Duration(days: i)), today, stats),
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -370,6 +380,72 @@ class _Bar extends StatelessWidget {
   }
 }
 
+/// Phiên "Học hôm nay": gộp từ đến hạn và từ mới theo mục tiêu ngày.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    context.watch<SettingsProvider>(); // số từ mới đổi theo mục tiêu ngày
+    final study = context.watch<StudyProvider>();
+    final due = study.dueCount;
+    final fresh = study.newCount;
+    final waiting = study.isLoading || (study.isPreparing && study.totalToStudy == 0);
+    final done = !waiting && study.totalToStudy == 0;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr('Học hôm nay', "Today's session"),
+                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    waiting
+                        ? context.tr('Đang chuẩn bị bộ từ...', 'Preparing your words...')
+                        : done
+                            ? context.tr('Đã xong phần của hôm nay', 'All done for today')
+                            : context.tr(
+                                '$due từ đến hạn • $fresh từ mới',
+                                '$due due • $fresh new',
+                              ),
+                    style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            if (done)
+              Icon(Icons.check_circle_rounded, color: theme.colorScheme.primary, size: 30)
+            else
+              FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(96, 46)),
+                onPressed: waiting
+                    ? null
+                    : () => Navigator.of(context).pushNamed(
+                          AppRoutes.flashcard,
+                          arguments: FlashcardArgs(
+                            title: context.tr('Học hôm nay', "Today's session"),
+                            mode: FlashcardMode.today,
+                          ),
+                        ),
+                child: Text(context.tr('Bắt đầu', 'Start')),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _YourLearning extends StatelessWidget {
   const _YourLearning();
 
@@ -486,7 +562,7 @@ class _ContinueCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      study.isLoading
+                      study.isLoading || study.isPreparing
                           ? context.tr('Đang tải...', 'Loading...')
                           : context.tr(
                               'Bạn đã học hết các từ hiện có. Hãy ôn lại những từ đến hạn.',

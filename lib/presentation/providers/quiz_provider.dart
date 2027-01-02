@@ -47,6 +47,18 @@ class QuizProvider extends ChangeNotifier {
   String? setupError;
   List<QuizResult> history = [];
 
+  /// Bỏ phạm vi và bài đang làm khi đổi tài khoản.
+  void reset() {
+    _questions = [];
+    _answers.clear();
+    _index = 0;
+    _finished = false;
+    _result = null;
+    history = [];
+    setupError = null;
+    setDeck(null, 'Tất cả bộ từ');
+  }
+
   /// Chọn một bộ cụ thể (bộ của người dùng) hoặc tất cả bộ từ khi [id] null.
   void setDeck(int? id, String name) {
     deckId = id;
@@ -134,6 +146,8 @@ class QuizProvider extends ChangeNotifier {
       }
       _questions = QuizBuilder.build(
         pool: pool,
+        // Từ đồng nghĩa có thể nằm ngoài phạm vi ra đề.
+        synonymPool: mode == QuizMode.typeWord ? await _quizzes.getWordsForQuiz() : null,
         mode: mode,
         count: count,
         random: _random,
@@ -183,11 +197,13 @@ class QuizProvider extends ChangeNotifier {
     );
   }
 
-  /// Dạng ghép cặp: chấm cả bảng. [perfect] là true nếu ghép đúng hết, không sai lần nào.
-  Future<void> submitMatching({required bool perfect}) async {
+  /// Dạng ghép cặp: câu chỉ đúng khi ghép không sai lần nào, nhưng lịch sử học
+  /// chỉ ghi "Quên" cho những từ nằm trong [wrongIds] (từ bị ghép nhầm).
+  Future<void> submitMatching({required Set<int> wrongIds}) async {
     final q = current;
     if (q == null || isAnswered) return;
 
+    final perfect = wrongIds.isEmpty;
     _answers.add(QuizAnswerRecord(
       question: q,
       given: perfect ? 'matched' : 'mistakes',
@@ -196,8 +212,8 @@ class QuizProvider extends ChangeNotifier {
     _safeNotify();
 
     final now = _clock();
-    final rating = perfect ? ReviewRating.good : ReviewRating.forgot;
     for (final w in q.pairs) {
+      final rating = wrongIds.contains(w.id) ? ReviewRating.forgot : ReviewRating.good;
       try {
         await _recordAnswer(w, rating, now);
       } catch (_) {}

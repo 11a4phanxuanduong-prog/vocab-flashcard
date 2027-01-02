@@ -19,7 +19,35 @@ class SettingsRepository {
   static const String _kRemHour = 'reminder_hour';
   static const String _kRemMinute = 'reminder_minute';
 
+  static const String _kBackupId = 'last_backup_id';
+
+  /// Mục tiêu, hồ sơ và mốc sao lưu là của riêng từng tài khoản;
+  /// giao diện và giờ nhắc là của cả máy.
+  static const List<String> _ownKeys = [
+    _kDailyGoal,
+    _kDisplayName,
+    _kAvatarPath,
+    _kLastBackup,
+  ];
+
+  /// Tài khoản đang đăng nhập, null nếu chưa đăng nhập.
+  String? account;
+
+  String _own(String key) => _ownKey(key, account);
+
+  static String _ownKey(String key, String? uid) => uid == null ? key : '$key@$uid';
+
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
+
+  /// Chuyển hồ sơ dùng chung của bản cũ sang tài khoản [uid].
+  Future<void> adoptSharedProfile(SharedPreferences prefs, String uid) async {
+    for (final key in _ownKeys) {
+      final value = prefs.get(key);
+      if (value is int) await prefs.setInt(_ownKey(key, uid), value);
+      if (value is String) await prefs.setString(_ownKey(key, uid), value);
+      await prefs.remove(key);
+    }
+  }
 
   // ---- Giao diện
   Future<String?> getThemeMode() async => (await _prefs).getString(_kThemeMode);
@@ -44,38 +72,44 @@ class SettingsRepository {
       (await _prefs).setBool(_kOnboarded, true);
 
   // ---- Mục tiêu học
-  Future<int> getDailyGoal() async => (await _prefs).getInt(_kDailyGoal) ?? 10;
+  Future<int> getDailyGoal() async => (await _prefs).getInt(_own(_kDailyGoal)) ?? 10;
 
   Future<void> setDailyGoal(int value) async =>
-      (await _prefs).setInt(_kDailyGoal, value);
+      (await _prefs).setInt(_own(_kDailyGoal), value);
 
   // ---- Hồ sơ
   Future<String> getDisplayName() async =>
-      (await _prefs).getString(_kDisplayName) ?? '';
+      (await _prefs).getString(_own(_kDisplayName)) ?? '';
 
   Future<void> setDisplayName(String value) async =>
-      (await _prefs).setString(_kDisplayName, value);
+      (await _prefs).setString(_own(_kDisplayName), value);
 
   Future<String?> getAvatarPath() async =>
-      (await _prefs).getString(_kAvatarPath);
+      (await _prefs).getString(_own(_kAvatarPath));
 
   Future<void> setAvatarPath(String? value) async {
     final p = await _prefs;
     if (value == null) {
-      await p.remove(_kAvatarPath);
+      await p.remove(_own(_kAvatarPath));
     } else {
-      await p.setString(_kAvatarPath, value);
+      await p.setString(_own(_kAvatarPath), value);
     }
   }
 
   // ---- Sao lưu
   Future<DateTime?> getLastBackup() async {
-    final ms = (await _prefs).getInt(_kLastBackup);
+    final ms = (await _prefs).getInt(_own(_kLastBackup));
     return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
   }
 
   Future<void> setLastBackup(DateTime value) async =>
-      (await _prefs).setInt(_kLastBackup, value.millisecondsSinceEpoch);
+      (await _prefs).setInt(_own(_kLastBackup), value.millisecondsSinceEpoch);
+
+  /// Mã của bản sao lưu mà dữ liệu trên máy đang khớp (vừa đẩy lên hoặc vừa khôi phục).
+  Future<String?> getBackupId() async => (await _prefs).getString(_own(_kBackupId));
+
+  Future<void> setBackupId(String value) async =>
+      (await _prefs).setString(_own(_kBackupId), value);
 
   // ---- Nhắc học
   Future<ReminderConfig> getReminderConfig() async {

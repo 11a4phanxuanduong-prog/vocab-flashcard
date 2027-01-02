@@ -5,6 +5,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/locale_provider.dart';
 import 'auth_widgets.dart';
+import 'forgot_password_dialog.dart';
 
 /// Màn hình đăng nhập: email và mật khẩu, hoặc tài khoản Google.
 class LoginScreen extends StatefulWidget {
@@ -93,11 +94,23 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
         ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: auth.busy
+                ? null
+                : () => showDialog<void>(
+                      context: context,
+                      builder: (_) => ForgotPasswordDialog(initialEmail: _email.text.trim()),
+                    ),
+            child: Text(context.tr('Quên mật khẩu?', 'Forgot password?')),
+          ),
+        ),
         if (_error != null && auth.isAvailable) ...[
           const SizedBox(height: 12),
           Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
         ],
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
         if (auth.busy)
           const Center(child: CircularProgressIndicator())
         else ...[

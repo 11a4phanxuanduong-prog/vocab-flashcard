@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vocab_flashcard/core/utils/quiz_builder.dart';
 import 'package:vocab_flashcard/core/utils/sm2.dart';
 import 'package:vocab_flashcard/data/models/quiz_models.dart';
 import 'package:vocab_flashcard/data/models/word.dart';
@@ -30,85 +31,61 @@ Future<TestEnv> _envWithWords(int n) async {
 
 void main() {
   group('StudyProvider', () {
-    test('một phiên học: Tốt, Quên (gặp lại), Dễ', () async {
-      final env = await _envWithWords(2);
-      final tracker = ProgressTracker();
-      final provider = StudyProvider(
-        repository: env.studyRepository,
-        tracker: tracker,
-        reminders: env.reminders,
-        dailyGoal: () => 10,
-        clock: () => _now,
-      );
+    StudyProvider build(TestEnv env, {int goal = 10}) => StudyProvider(
+          repository: env.studyRepository,
+          tracker: ProgressTracker(),
+          dailyGoal: () => goal,
+          clock: () => _now,
+        );
 
-      await provider.refresh();
-      expect(provider.newCount, 2);
-      expect(provider.dueCount, 0);
-
-      expect(await provider.startSession(), isTrue);
-      expect(provider.remaining, 2);
-
-      await provider.rate(ReviewRating.good);
-      expect(provider.remaining, 1);
-      expect(provider.sessionCompleted, 1);
-
-      await provider.rate(ReviewRating.forgot);
-      expect(provider.remaining, 1, reason: 'thẻ quên được đưa về cuối hàng đợi');
-      expect(provider.isSessionFinished, isFalse);
-
-      await provider.rate(ReviewRating.easy);
-      expect(provider.isSessionFinished, isTrue);
-      expect(provider.ratingCounts, [1, 0, 1, 1]);
-      expect(env.reminders.rescheduleCount, 1);
-      expect(env.words.items.every((w) => w.nextReview != null), isTrue);
-
-      await provider.refresh();
-      expect(provider.newCount, 0);
-      expect(provider.todayCount, 2);
-    });
-
-    test('số từ mới bị giới hạn bởi mục tiêu mỗi ngày', () async {
+    test('phiên hôm nay: từ đến hạn trước, rồi từ mới cho đủ mục tiêu', () async {
       final env = await _envWithWords(8);
-      final provider = StudyProvider(
-        repository: env.studyRepository,
-        tracker: ProgressTracker(),
-        reminders: env.reminders,
-        dailyGoal: () => 3,
-        clock: () => _now,
+      env.words.items[5] = env.words.items[5].copyWith(
+        nextReview: _now.subtract(const Duration(days: 1)),
       );
+      final provider = build(env, goal: 3);
       await provider.refresh();
+      expect(provider.dueCount, 1);
       expect(provider.newCount, 3);
-
-      await provider.startSession();
-      expect(provider.sessionTotal, 3);
+      expect(
+        (await provider.todayWords()).map((w) => w.word),
+        ['word5', 'word0', 'word1', 'word2'],
+      );
     });
 
-    test('không có thẻ nào thì không bắt đầu phiên', () async {
-      final env = await _envWithWords(0);
-      final provider = StudyProvider(
-        repository: env.studyRepository,
-        tracker: ProgressTracker(),
-        reminders: env.reminders,
-        dailyGoal: () => 10,
-        clock: () => _now,
-      );
-      expect(await provider.startSession(), isFalse);
+    test('đã học một phần thì chỉ lấy thêm từ mới còn thiếu, đủ rồi thì thôi', () async {
+      final env = await _envWithWords(8);
+      final provider = build(env, goal: 3);
+      Future<void> learn(int i) => env.studyRepository.applyReview(
+            Sm2.apply(env.words.items[i], ReviewRating.good, _now),
+            rating: ReviewRating.good,
+            source: 'flashcard',
+            at: _now,
+          );
+      await learn(0);
+      await learn(1);
+      await provider.refresh();
+      expect(provider.newCount, 1);
+      expect((await provider.todayWords()).map((w) => w.word), ['word2']);
+
+      await learn(2);
+      await provider.refresh();
+      expect(provider.totalToStudy, 0);
+      expect(await provider.todayWords(), isEmpty);
     });
   });
 
   group('StatsProvider', () {
     test('tính streak và tiến độ mục tiêu từ lịch sử học', () async {
       final env = await _envWithWords(3);
-      final study = StudyProvider(
-        repository: env.studyRepository,
-        tracker: ProgressTracker(),
-        reminders: env.reminders,
-        dailyGoal: () => 4,
-        clock: () => _now,
-      );
-      await study.startSession();
-      await study.rate(ReviewRating.good);
-      await study.rate(ReviewRating.good);
+      for (final w in env.words.items.take(2).toList()) {
+        await env.studyRepository.applyReview(
+          Sm2.apply(w, ReviewRating.good, _now),
+          rating: ReviewRating.good,
+          source: 'flashcard',
+          at: _now,
+        );
+      }
 
       final stats = StatsProvider(
         repository: env.studyRepository,
@@ -195,6 +172,75 @@ void main() {
       await quiz.start();
       await quiz.submit(' ${quiz.current!.correct.toUpperCase()} ');
       expect(quiz.currentAnswer!.isCorrect, isTrue);
+    });
+
+    test('điền từ: từ đồng nghĩa ngoài phạm vi đề vẫn được tính đúng', () async {
+      final env = TestEnv();
+      await env.words.insert(_w('last', 'cuối cùng'));
+      await env.words.insert(_w('finally', 'cuối cùng').copyWith(deckId: 2));
+      await env.words.insert(_w('final', 'cuối cùng; trận chung kết').copyWith(deckId: 2));
+      await env.words.insert(_w('first', 'đầu tiên').copyWith(deckId: 2));
+      for (final (answer, ok) in [('Finally', true), ('final', true), ('first', false)]) {
+        final quiz = build(env)
+          ..setDeck(1, 'Bài 1')
+          ..setMode(QuizMode.typeWord)
+          ..setCount(1);
+        await quiz.start();
+        await quiz.submit(answer);
+        expect(quiz.currentAnswer!.isCorrect, ok, reason: answer);
+      }
+    });
+
+    test('ghép cặp sai: chỉ từ bị nhầm mới ghi "Quên"', () async {
+      final env = await _envWithWords(4);
+      final quiz = build(env)
+        ..setMode(QuizMode.matching)
+        ..setCount(5);
+      for (var i = 0; i < 2; i++) {
+        await quiz.start();
+        await quiz.submitMatching(wrongIds: {env.words.items[0].id!, env.words.items[1].id!});
+        expect(quiz.currentAnswer!.isCorrect, isFalse);
+      }
+      final hard = await env.studyRepository.getHardWords();
+      expect(hard.map((h) => h.word.word).toSet(), {'word0', 'word1'});
+      expect(hard.first.wrongCount, 2);
+    });
+  });
+
+  group('QuizBuilder', () {
+    test('không có hai đáp án đúng trong trắc nghiệm và ghép cặp', () {
+      var id = 0;
+      final pool = [
+        for (final (w, m) in [
+          ('last', 'cuối cùng'),
+          ('finally', 'cuối cùng'),
+          ('final', 'cuối cùng; trận chung kết'),
+          ('new', 'mới'),
+          ('old', 'cũ'),
+          ('hot', 'nóng'),
+          ('cold', 'lạnh'),
+        ])
+          _w(w, m).copyWith(id: ++id),
+      ];
+      const same = {'last', 'finally', 'final'};
+      for (var seed = 0; seed < 40; seed++) {
+        List<QuizQuestion> make(QuizMode mode) => QuizBuilder.build(
+              pool: pool,
+              mode: mode,
+              count: 10,
+              random: Random(seed),
+            );
+        for (final q in make(QuizMode.chooseWord)) {
+          expect(q.options.length, 4);
+          if (same.contains(q.correct)) {
+            expect(q.options.where(same.contains), [q.correct]);
+          }
+        }
+        for (final q in make(QuizMode.matching)) {
+          expect(q.pairs.map((w) => w.id).toSet().length, 4);
+          expect(q.pairs.where((w) => same.contains(w.word)).length, lessThanOrEqualTo(1));
+        }
+      }
     });
   });
 }

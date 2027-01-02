@@ -91,11 +91,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 controller: _controller,
                 itemCount: 3,
                 onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (context, i) => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                // Màn hình thấp hoặc chữ to thì cuộn được thay vì tràn.
+                itemBuilder: (context, i) => Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: Column(
+                      children: [
                       _Illustration(icon: _icons[i]),
                       const SizedBox(height: 36),
                       Text(
@@ -116,7 +117,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

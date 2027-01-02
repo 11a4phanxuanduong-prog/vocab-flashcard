@@ -19,9 +19,10 @@ import 'package:vocab_flashcard/data/services/tts_service.dart';
 import 'fake_repositories.dart';
 
 class _Log {
-  _Log(this.wordId, this.at);
+  _Log(this.wordId, this.rating, this.at);
 
   final int wordId;
+  final int rating;
   final DateTime at;
 }
 
@@ -58,6 +59,21 @@ class FakeStudyRepository implements StudyRepository {
           .toList();
 
   @override
+  Future<List<HardWord>> getHardWords({int minWrong = 2, int limit = 50}) async {
+    final wrong = <int, int>{};
+    for (final l in _logs.where((l) => l.rating == 0)) {
+      wrong[l.wordId] = (wrong[l.wordId] ?? 0) + 1;
+    }
+    return ([
+      for (final w in words.items)
+        if ((wrong[w.id] ?? 0) >= minWrong && w.mastery != MasteryLevel.mastered)
+          HardWord(w, wrong[w.id]!),
+    ]..sort((a, b) => b.wrongCount.compareTo(a.wrongCount)))
+        .take(limit)
+        .toList();
+  }
+
+  @override
   Future<void> markMemorized(int wordId, DateTime now) async {
     final i = words.items.indexWhere((w) => w.id == wordId);
     if (i < 0) return;
@@ -85,7 +101,7 @@ class FakeStudyRepository implements StudyRepository {
   }) async {
     final i = words.items.indexWhere((w) => w.id == updated.id);
     if (i >= 0) words.items[i] = updated;
-    _logs.add(_Log(updated.id!, at));
+    _logs.add(_Log(updated.id!, rating, at));
   }
 
   @override
@@ -163,14 +179,44 @@ class FakeBackupRepository implements BackupRepository {
   HistoryBackup history = const HistoryBackup();
 }
 
+/// Đám mây giả: giữ một bản sao lưu trong bộ nhớ.
+class FakeCloudSync implements CloudSyncService {
+  CloudBackupInfo? stored;
+  int backups = 0;
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  Future<CloudBackupInfo?> currentBackup(String uid) async => stored;
+
+  @override
+  Future<int> backup(String uid, {required String backupId}) async {
+    backups++;
+    stored = CloudBackupInfo(id: backupId, at: DateTime(2026, 12, 9), deckCount: 1);
+    return 1;
+  }
+
+  @override
+  Future<int> restore(String uid) async => 1;
+}
+
 /// Dịch vụ đăng nhập giả: có thể bắt đầu ở trạng thái đã hoặc chưa đăng nhập.
 class FakeAuthService implements AuthService {
-  FakeAuthService({bool signedIn = true, this.available = true, this.failWith})
+  FakeAuthService({
+    bool signedIn = true,
+    this.available = true,
+    this.failWith,
+    this.uidOf,
+  })
       : _user = signedIn ? const AppUser(uid: 'u1', email: 'hocvien@gmail.com') : null;
 
   AppUser? _user;
   final bool available;
   final String? failWith;
+
+  /// Cho mỗi email một mã tài khoản riêng, mặc định luôn là 'u1'.
+  final String Function(String email)? uidOf;
   int googleCalls = 0;
   final _changes = StreamController<AppUser?>.broadcast();
 
@@ -195,7 +241,7 @@ class FakeAuthService implements AuthService {
   @override
   Future<AppUser> signInWithEmail(String email, String password) async {
     if (failWith != null) throw AuthException(failWith!);
-    _user = AppUser(uid: 'u1', email: email);
+    _user = AppUser(uid: uidOf?.call(email) ?? 'u1', email: email);
     _changes.add(_user);
     return _user!;
   }
@@ -206,6 +252,14 @@ class FakeAuthService implements AuthService {
     _user = AppUser(uid: 'u1', email: email, displayName: name);
     _changes.add(_user);
     return _user!;
+  }
+
+  final List<String> resetEmails = [];
+
+  @override
+  Future<void> sendPasswordReset(String email) async {
+    if (failWith != null) throw AuthException(failWith!);
+    resetEmails.add(email);
   }
 
   @override

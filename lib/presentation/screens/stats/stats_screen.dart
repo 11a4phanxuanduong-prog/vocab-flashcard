@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/locale_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/stats_calculator.dart';
 import '../../providers/settings_provider.dart';
@@ -19,7 +20,7 @@ class StatsScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Thống kê')),
+      appBar: AppBar(title: Text(context.tr('Thống kê', 'Statistics'))),
       body: stats.isLoading
           ? const Center(child: CircularProgressIndicator())
           : stats.error != null
@@ -29,10 +30,10 @@ class StatsScreen extends StatelessWidget {
                     children: [
                       FeaturePlaceholder(
                         icon: Icons.error_outline,
-                        title: 'Có lỗi xảy ra',
+                        title: context.tr('Có lỗi xảy ra', 'Something went wrong'),
                         description: stats.error!,
                       ),
-                      FilledButton(onPressed: stats.load, child: const Text('Thử lại')),
+                      FilledButton(onPressed: stats.load, child: Text(context.tr('Thử lại', 'Try again'))),
                     ],
                   ),
                 )
@@ -52,20 +53,26 @@ class StatsScreen extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 20),
-                        Text('Số từ đã học', style: theme.textTheme.titleMedium),
+                        Text(context.tr('Số từ đã học', 'Words studied'), style: theme.textTheme.titleMedium),
                         const SizedBox(height: 8),
                         Row(
                           children: [
                             Expanded(
                               child: SegmentedButton<StatsPeriod>(
                                 showSelectedIcon: false,
-                                segments: const [
+                                segments: [
                                   ButtonSegment(
-                                      value: StatsPeriod.day, label: Text('Ngày')),
+                                    value: StatsPeriod.day,
+                                    label: Text(context.tr('Ngày', 'Day')),
+                                  ),
                                   ButtonSegment(
-                                      value: StatsPeriod.week, label: Text('Tuần')),
+                                    value: StatsPeriod.week,
+                                    label: Text(context.tr('Tuần', 'Week')),
+                                  ),
                                   ButtonSegment(
-                                      value: StatsPeriod.month, label: Text('Tháng')),
+                                    value: StatsPeriod.month,
+                                    label: Text(context.tr('Tháng', 'Month')),
+                                  ),
                                 ],
                                 selected: {stats.period},
                                 onSelectionChanged: (s) => stats.setPeriod(s.first),
@@ -91,14 +98,16 @@ class StatsScreen extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(12, 16, 16, 12),
                             child: stats.hasAnyStudy
                                 ? SimpleChart(
-                                    buckets: stats.buckets,
+                                    buckets: stats.buckets(
+                                      english: Localizations.localeOf(context).languageCode == 'en',
+                                    ),
                                     isLine: stats.lineChart,
                                   )
-                                : const SizedBox(
+                                : SizedBox(
                                     height: 160,
                                     child: Center(
                                       child: Text(
-                                        'Chưa có dữ liệu học.\nHãy học flashcard hoặc làm quiz để xem biểu đồ.',
+                                        context.tr('Chưa có dữ liệu học.\nHãy học flashcard hoặc làm quiz để xem biểu đồ.', 'No study data yet.\nStudy flashcards or take a quiz to see the chart.'),
                                         textAlign: TextAlign.center,
                                       ),
                                     ),
@@ -106,7 +115,7 @@ class StatsScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 20),
-                        Text('Tỉ lệ mức độ thuộc', style: theme.textTheme.titleMedium),
+                        Text(context.tr('Tỉ lệ mức độ thuộc', 'Mastery'), style: theme.textTheme.titleMedium),
                         const SizedBox(height: 8),
                         Card(
                           child: Padding(
@@ -114,17 +123,17 @@ class StatsScreen extends StatelessWidget {
                             child: RingPieChart(
                               slices: [
                                 PieSlice(
-                                  label: 'Đã thuộc',
+                                  label: context.tr('Đã thuộc', 'Mastered'),
                                   value: stats.mastery[2],
                                   color: theme.colorScheme.primary,
                                 ),
                                 PieSlice(
-                                  label: 'Đang học',
+                                  label: context.tr('Đang học', 'Learning'),
                                   value: stats.mastery[1],
                                   color: theme.colorScheme.tertiary,
                                 ),
                                 PieSlice(
-                                  label: 'Chưa học',
+                                  label: context.tr('Chưa học', 'New'),
                                   value: stats.mastery[0],
                                   color: theme.colorScheme.outline,
                                 ),
@@ -157,8 +166,8 @@ class _StreakCard extends StatelessWidget {
             Icon(Icons.local_fire_department,
                 color: streak > 0 ? Colors.deepOrange : theme.colorScheme.outline),
             const SizedBox(height: 8),
-            Text('$streak ngày', style: theme.textTheme.headlineSmall),
-            const Text('Chuỗi liên tiếp'),
+            Text(context.tr('$streak ngày', streak == 1 ? '1 day' : '$streak days'), style: theme.textTheme.headlineSmall),
+            Text(context.tr('Chuỗi liên tiếp', 'Current streak')),
           ],
         ),
       ),
@@ -186,7 +195,7 @@ class _GoalCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text('${stats.todayCount}/${stats.goal}',
                 style: theme.textTheme.headlineSmall),
-            const Text('Mục tiêu hôm nay'),
+            Text(context.tr('Mục tiêu hôm nay', 'Today\'s goal')),
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(6),

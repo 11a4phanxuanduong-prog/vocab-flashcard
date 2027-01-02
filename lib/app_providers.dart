@@ -56,24 +56,26 @@ class AppDependencies {
 List<SingleChildWidget> buildAppProviders({
   required ThemeProvider themeProvider,
   required AppDependencies deps,
-  Future<void>? initialImport,
+  Future<void> Function(String? uid, {void Function()? onImported})? openAccount,
+  Future<void> Function()? afterRestore,
 }) {
   final tracker = ProgressTracker();
-  final locale = LocaleProvider(deps.settingsRepository)..load();
+  final locale = LocaleProvider(
+    deps.settingsRepository,
+    onChanged: deps.reminderService.reschedule,
+  )..load();
 
-  final settings = SettingsProvider(deps.settingsRepository, deps.reminderService)
-    ..load();
+  final settings = SettingsProvider(deps.settingsRepository, deps.reminderService);
   final decks = DeckProvider(
     deps.deckRepository,
     deps.wordRepository,
     tracker: tracker,
-  )..load();
+  );
   final study = StudyProvider(
     repository: deps.studyRepository,
     tracker: tracker,
-    reminders: deps.reminderService,
     dailyGoal: () => settings.dailyGoal,
-  )..refresh();
+  );
   final quiz = QuizProvider(
     quizRepository: deps.quizRepository,
     studyRepository: deps.studyRepository,
@@ -84,21 +86,36 @@ List<SingleChildWidget> buildAppProviders({
     repository: deps.studyRepository,
     tracker: tracker,
     dailyGoal: () => settings.dailyGoal,
-  )..load();
-  final auth = AuthProvider(deps.authService);
+  );
+
+  void reload() {
+    decks.load();
+    study.refresh();
+    stats.load();
+  }
+
+  Future<void> onAccountChanged(String? uid) async {
+    if (openAccount != null) {
+      study.setPreparing(uid != null);
+      await openAccount(uid, onImported: () {
+        study.setPreparing(false);
+        reload();
+      });
+    }
+    quiz.reset();
+    await settings.load();
+    reload();
+  }
+
+  final auth = AuthProvider(deps.authService, onAccountChanged: onAccountChanged);
   final sync = SyncProvider(
     service: deps.syncService,
     auth: auth,
     settings: settings,
     decks: decks,
     tracker: tracker,
+    afterRestore: afterRestore,
   );
-
-  initialImport?.whenComplete(() {
-    decks.load();
-    study.refresh();
-    stats.load();
-  });
 
   return [
     ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),

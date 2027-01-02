@@ -38,7 +38,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kiểm tra')),
+      appBar: AppBar(title: Text(context.tr('Kiểm tra', 'Quiz'))),
       body: Center(
         child: ConstrainedBox(
           constraints:
@@ -46,11 +46,11 @@ class _QuizScreenState extends State<QuizScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppConstants.pagePadding),
             children: [
-              Text('Phạm vi', style: theme.textTheme.titleSmall),
+              Text(context.tr('Phạm vi', 'Scope'), style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
               _ScopePicker(quiz: quiz, deckProvider: deckProvider),
               const SizedBox(height: 20),
-              Text('Dạng câu hỏi', style: theme.textTheme.titleSmall),
+              Text(context.tr('Dạng câu hỏi', 'Question type'), style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -65,14 +65,14 @@ class _QuizScreenState extends State<QuizScreen> {
                 ],
               ),
               const SizedBox(height: 20),
-              Text('Số câu', style: theme.textTheme.titleSmall),
+              Text(context.tr('Số câu', 'Number of questions'), style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 children: [
                   for (final c in QuizProvider.countOptions)
                     ChoiceChip(
-                      label: Text('$c câu'),
+                      label: Text(context.tr('$c câu', '$c questions')),
                       selected: quiz.count == c,
                       onSelected: (_) => quiz.setCount(c),
                     ),
@@ -89,26 +89,26 @@ class _QuizScreenState extends State<QuizScreen> {
               FilledButton.icon(
                 onPressed: () => _start(quiz),
                 icon: const Icon(Icons.play_arrow),
-                label: const Text('Bắt đầu làm bài'),
+                label: Text(context.tr('Bắt đầu làm bài', 'Start quiz')),
               ),
               const SizedBox(height: 32),
               Row(
                 children: [
                   Expanded(
-                    child: Text('Lịch sử làm bài',
+                    child: Text(context.tr('Lịch sử làm bài', 'Quiz history'),
                         style: theme.textTheme.titleMedium),
                   ),
                   if (quiz.history.isNotEmpty)
                     TextButton(
                       onPressed: quiz.clearHistory,
-                      child: const Text('Xóa lịch sử'),
+                      child: Text(context.tr('Xóa lịch sử', 'Clear history')),
                     ),
                 ],
               ),
               const SizedBox(height: 8),
               if (quiz.history.isEmpty)
                 Text(
-                  'Chưa có bài kiểm tra nào.',
+                  context.tr('Chưa có bài kiểm tra nào.', 'No quizzes yet.'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -142,10 +142,10 @@ class _HistoryTile extends StatelessWidget {
               good ? theme.colorScheme.primaryContainer : theme.colorScheme.errorContainer,
           child: Text('$percent%', style: const TextStyle(fontSize: 12)),
         ),
-        title: Text('${result.deckName} • ${result.mode.label}',
+        title: Text('${result.deckName} • ${context.tr(result.mode.label, result.mode.labelEn)}',
             maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          'Đúng ${result.correct}/${result.total} • ${formatDateTime(result.takenAt)}',
+          context.tr('Đúng ${result.correct}/${result.total} • ${formatDateTime(result.takenAt)}', '${result.correct}/${result.total} correct • ${formatDateTime(result.takenAt)}'),
         ),
       ),
     );
@@ -182,7 +182,7 @@ class _ScopePickerState extends State<_ScopePicker> {
           runSpacing: 8,
           children: [
             ChoiceChip(
-              label: const Text('Tất cả'),
+              label: Text(context.tr('Tất cả', 'All')),
               selected: !_mine && quiz.deckId == null && quiz.groupName == null,
               onSelected: (_) {
                 setState(() => _mine = false);
@@ -200,9 +200,15 @@ class _ScopePickerState extends State<_ScopePicker> {
               ),
             if (mine.isNotEmpty)
               ChoiceChip(
-                label: const Text('Bộ của tôi'),
+                label: Text(context.tr('Bộ của tôi', 'My decks')),
                 selected: _mine,
-                onSelected: (_) => setState(() => _mine = true),
+                onSelected: (_) {
+                  setState(() => _mine = true);
+                  // Chọn sẵn một bộ, nếu không quiz vẫn lấy từ theo phạm vi cũ.
+                  if (!mine.any((d) => d.id == quiz.deckId)) {
+                    quiz.setDeck(mine.first.id, mine.first.name);
+                  }
+                },
               ),
           ],
         ),
@@ -211,13 +217,13 @@ class _ScopePickerState extends State<_ScopePicker> {
           DropdownButtonFormField<String>(
             initialValue: quiz.topic ?? '',
             isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Chủ đề',
+            decoration: InputDecoration(
+              labelText: context.tr('Chủ đề', 'Topic'),
               border: OutlineInputBorder(),
               isDense: true,
             ),
             items: [
-              const DropdownMenuItem(value: '', child: Text('Tất cả chủ đề')),
+              DropdownMenuItem(value: '', child: Text(context.tr('Tất cả chủ đề', 'All topics'))),
               for (final t in selectedGroup.topics)
                 if (t.name.isNotEmpty) DropdownMenuItem(value: t.name, child: Text(t.name)),
             ],

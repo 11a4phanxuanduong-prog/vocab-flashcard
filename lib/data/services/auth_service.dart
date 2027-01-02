@@ -37,6 +37,9 @@ abstract class AuthService {
   /// Tạo tài khoản mới bằng email và mật khẩu, đặt luôn tên hiển thị.
   Future<AppUser> signUpWithEmail(String email, String password, String name);
 
+  /// Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không.
+  Future<void> sendPasswordReset(String email);
+
   Future<void> signOut();
 
   Future<void> updateDisplayName(String name);
@@ -69,6 +72,12 @@ class NoopAuthService implements AuthService {
   Future<AppUser> signUpWithEmail(String email, String password, String name) async =>
       throw const AuthException(
         'Chưa cấu hình Firebase nên chưa thể tạo tài khoản. Xem README.md, mục "Cấu hình Firebase".',
+      );
+
+  @override
+  Future<void> sendPasswordReset(String email) async => throw const AuthException(
+        'Chưa cấu hình Firebase nên chưa thể gửi email đặt lại mật khẩu. '
+        'Xem README.md, mục "Cấu hình Firebase".',
       );
 
   @override
@@ -160,6 +169,17 @@ class FirebaseAuthService implements AuthService {
       }
       return _map(_auth.currentUser ?? user)!;
     } on FirebaseAuthException catch (e) {
+      throw AuthException(_message(e.code));
+    }
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      // Không để lộ email nào đã đăng ký: coi như đã gửi.
+      if (e.code == 'user-not-found') return;
       throw AuthException(_message(e.code));
     }
   }
